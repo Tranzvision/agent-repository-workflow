@@ -1,0 +1,13 @@
+{
+  "schemaVersion": 7,
+  "issueId": "issue:0178:01",
+  "exception": {
+    "confirmedAt": "2026-11-28T23:21:19Z",
+    "reason": "Main 在本轮分流中确认此修复无设计决定且单独成 effort, 适用 Source Checkout Baseline 常设例外."
+  },
+  "subject": {
+    "filePath": ".scratch/0178-reviewer-cold-recovery/issues/01-reviewer-cold-recovery.md",
+    "sha256": "beb96a444b524ac101c789d1ef3ddd92f02de5bcdd8b5afac93e973929fe494a"
+  },
+  "result": "not-applicable"
+}

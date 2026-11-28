@@ -532,6 +532,58 @@ test('a crashed saved running review becomes incomplete before explicit work res
     await restored.close();
 });
 
+test('cold recovery skips invalid candidates and requires exactly one matching run', async () => {
+    const fixture = createReviewerRuntimeFixture();
+    const {runtime, observed} = await start(fixture);
+    await runtime.close();
+    const managed = await managedBinding(fixture, observed, 'unknown');
+    const opened = await fixture.filesystem.open({root: reviewerHandoff.cwd});
+    assert.equal(opened.status, 'succeeded');
+    const filesystem = opened.scopedFilesystem;
+    const path = relative(reviewerHandoff.cwd, observed.recoveryPath).split('\\').join('/');
+    const directory = dirname(path).split('\\').join('/');
+    for (const [name, contents] of [['reviewer-0.json', '{'], ['reviewer-1.json', '{}']]) {
+        assert.equal((await filesystem.write({path: `${directory}/${name}`, bytes: Buffer.from(contents), mode: 'create'})).status, 'succeeded');
+    }
+
+    const restored = createReviewerRuntime(options(fixture));
+    const recovered = succeeded(await restored.inspect({runId: observed.runId, managed}));
+    assert.equal(recovered.threadId, observed.threadId);
+    assert.equal(recovered.recoveryPath, observed.recoveryPath);
+    await restored.close();
+
+    const missing = createReviewerRuntime(options(fixture));
+    const runId = 'unrelated-run';
+    const recoveryPath = backgroundAgentRecoveryPath({stateDirectory: reviewerHandoff.stateDirectory, runId});
+    failed(await missing.inspect({runId, managed: {...managed, runId, recoveryPath}}), 'recovery-identity-mismatch');
+    await missing.close();
+
+    const saved = await readReviewerSessionRecord(filesystem, observed.recoveryPath, path);
+    assert.ok(saved);
+    const duplicatePath = `${directory}/reviewer-2.json`;
+    const duplicate = {...saved, recoveryPath: join(reviewerHandoff.cwd, duplicatePath)};
+    await saveReviewerSessionRecord(filesystem, duplicate, duplicatePath);
+    const ambiguous = createReviewerRuntime(options(fixture));
+    failed(await ambiguous.inspect({runId: observed.runId, managed}), 'recovery-identity-mismatch');
+    await ambiguous.close();
+});
+
+test('cold recovery reports candidate read failures', async () => {
+    const directory = relative(reviewerHandoff.cwd, reviewerHandoff.stateDirectory).split('\\').join('/');
+    const path = `${directory}/reviewer-0.json`;
+    const fixture = createReviewerRuntimeFixture({filesystemFailures: [{operation: 'read', path,
+        result: {status: 'failed', diagnostics: [{code: 'filesystem-io-failed', message: 'Unable to read candidate.'}]}}]});
+    const {runtime, observed} = await start(fixture);
+    await runtime.close();
+    const managed = await managedBinding(fixture, observed, 'unknown');
+    const opened = await fixture.filesystem.open({root: reviewerHandoff.cwd});
+    assert.equal(opened.status, 'succeeded');
+    assert.equal((await opened.scopedFilesystem.write({path, bytes: Buffer.from('{}'), mode: 'create'})).status, 'succeeded');
+    const restored = createReviewerRuntime(options(fixture));
+    failed(await restored.inspect({runId: observed.runId, managed}), 'recovery-io-failed');
+    await restored.close();
+});
+
 test('cold inspection uses the exact saved managed binding and never opens a native session', async () => {
     const fixture = createReviewerRuntimeFixture();
     const {runtime, observed} = await start(fixture);
