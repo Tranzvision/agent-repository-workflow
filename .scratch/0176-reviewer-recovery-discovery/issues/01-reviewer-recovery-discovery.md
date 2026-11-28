@@ -1,6 +1,6 @@
 # 让 Reviewer 冷恢复的记录发现跳过无关的损坏记录
 
-Status: ready-for-agent
+Status: wontfix
 
 ## What to build
 
