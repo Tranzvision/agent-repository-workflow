@@ -1,0 +1,13 @@
+{
+  "schemaVersion": 7,
+  "issueId": "issue:0179:01",
+  "exception": {
+    "confirmedAt": "2026-11-02T00:00:00Z",
+    "reason": "用户常设确认 (2026-11-02): 不含设计决定且不依赖共用 spec 的 issue 单独成为只有一个实施 issue 的 effort, 见根 AGENTS.md 的 Source Checkout Baseline 例外."
+  },
+  "subject": {
+    "filePath": ".scratch/0179-codexhome-guard-and-run-fixtures/issues/01-codexhome-guard-and-run-fixtures.md",
+    "sha256": "8393f9cd3c6002acb61b4b2b9cb53223f4c77efa41f4f058aee4397321142f33"
+  },
+  "result": "not-applicable"
+}
