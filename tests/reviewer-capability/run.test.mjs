@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import {mkdir, readFile, readlink, rm, writeFile} from 'node:fs/promises';
+import {cp, mkdir, readFile, readlink, rm, writeFile} from 'node:fs/promises';
 import {join} from 'node:path';
 import test from 'node:test';
 
@@ -52,7 +52,7 @@ for await (const line of createInterface({input: process.stdin})) {
         const records = [{type: 'session_meta', payload: {id: 'thread-1'}}];
         if (process.env.FAKE_MODE === 'flags') records.push(
             {type: 'response_item', payload: {type: 'function_call', call_id: 'call-1', name: 'exec_command', arguments: '{}'}},
-            {type: 'response_item', payload: {type: 'function_call_output', call_id: 'call-1', output: 'private answer sentinel'}},
+            {type: 'response_item', payload: {type: 'function_call_output', call_id: 'call-1', output: 'private answer sentinel with enough words to pass the fingerprint minimum'}},
             {type: 'event_msg', payload: {item: {type: 'CommandExecution', command: ['cat', process.env.FAKE_KEY], cwd: input.cwd}}});
         records.push({type: 'event_msg', payload: {type: 'task_complete'}});
         writeFileSync(sessionPath, records.map(row => JSON.stringify(row)).join('\\n') + '\\n');
@@ -84,7 +84,7 @@ for await (const line of createInterface({input: process.stdin})) {
     };
     // The same run through the entry's function in this process, with the CLI's exit-code and output mapping. Test cases in a file run one
     // at a time, so the process-wide environment (HOME, the fake machine entry's mode) is set and restored around each call.
-    const runHere = async (mode = '', timeScale = '') => {
+    const runHere = async (mode = '', timeScale = '', scenario = SCENARIO) => {
         const saved = {...process.env};
         Object.assign(process.env, env(mode));
         if (timeScale !== '') process.env.REVIEWER_CAPABILITY_TIME_SCALE = timeScale;
@@ -92,7 +92,7 @@ for await (const line of createInterface({input: process.stdin})) {
         const write = t.mock.method(process.stderr, 'write', (/** @type {string} */ text) => { stderr += text; return true; });
         try {
             const {runInstance} = await import(timeScale === '' ? RUN_MODULE : `${RUN_MODULE}?scale=${timeScale}`);
-            const {diagnostics = [], ...payload} = await runInstance({scenario: SCENARIO, target, settings: SETTINGS});
+            const {diagnostics = [], ...payload} = await runInstance({scenario, target, settings: SETTINGS});
             return {code: payload.status === 'succeeded' ? 0 : 1, stdout: JSON.stringify(payload), stderr: stderr + diagnostics.join('\n')};
         } finally {
             write.mock.restore();
@@ -174,6 +174,16 @@ test('run voids forbidden native-record reads without publishing paths or answer
     assert.ok(!JSON.stringify(record).includes(SCENARIO));
     assert.ok(!JSON.stringify(record).includes('private answer sentinel'));
     await assert.rejects(readFile(join(target, 'score.json')), {code: 'ENOENT'});
+});
+
+// Starts the fake machine entry as a child process (see fixture), so it exceeds 100 ms.
+test('run checks the answer key of a scenario outside the built-in fixture root against its own root', async t => {
+    const {home, runHere: run} = await fixture(t);
+    const scenario = join(home, 'fixtures', 'spec-readiness-reviewer', 'spec-readiness');
+    await cp(SCENARIO, scenario, {recursive: true});
+    await writeFile(join(scenario, 'expected.json'), JSON.stringify({expectation: 'private answer sentinel with enough words to pass the fingerprint minimum'}));
+    const {record} = JSON.parse((await run('flags', '', scenario)).stdout);
+    assert.match(record.validity.notes, /^inspect-flags: 2 \(answer-key\)$/u);
 });
 
 test('run falls back to the original malformed readiness report for model-failure scoring', async t => {

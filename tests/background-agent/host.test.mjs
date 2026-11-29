@@ -6,6 +6,7 @@ import {Readable, Writable} from 'node:stream';
 import test from 'node:test';
 
 import {createBackgroundAgentHost, daemonEntryPoint, listBackgroundAgents, runBackgroundAgentMachine} from '../../lib/arw-background-agent-host.mjs';
+import {codexHomeLocation} from '../../lib/common/codex-home.mjs';
 import {isJsonObject} from '../../lib/common/json.mjs';
 import {createStrataTaskSupport} from '../../lib/background-agent/strata-work-policy.mjs';
 import {createUsage} from '../../lib/background-agent/usage.mjs';
@@ -16,6 +17,9 @@ import {strataTiers, writeStrataInstallation} from '../helpers/strata-installati
 
 /** @typedef {import('../../lib/background-agent/native-session.mjs').NativeSessions} NativeSessions */
 /** @typedef {import('../../lib/background-agent/native-session.mjs').NativeUserMessage} NativeUserMessage */
+
+/** The manager's own CODEX_HOME, which the Codex-run guard requires every caller to name. */
+const managerHome = () => codexHomeLocation(process.env, process.platform).directory;
 
 /** @param {import('../../lib/background-agent/machine.mjs').RuntimeResult} response */
 const succeeded = response => {
@@ -124,7 +128,7 @@ const fixture = async (t, providers, createStrataDriver, engineOptions = {}) => 
         async remove() {},
     };
     host = await createBackgroundAgentHost({installationDirectory, programDirectory, nativeSessions, modelCatalog, createStrataDriver});
-    const caller = {repositoryRoot, programDirectory};
+    const caller = {repositoryRoot, programDirectory, codexHome: managerHome()};
     const dispatch = (/** @type {string} */ operation, /** @type {Record<string, unknown>} */ input,
         /** @type {string} */ ownerId = 'main-session',
         /** @type {((value:unknown)=>Promise<void>)|undefined} */ emit = undefined) =>
@@ -214,7 +218,7 @@ test('two Engine callers select Reviewer settings and manager capacity changes o
     await writeFile(join(f.repositoryRoot, 'arw.config.json'), JSON.stringify({
         configVersion: 2, reviewers: {'requirements-reviewer': {model: 'repository-model'}},
     }));
-    const otherCaller = {repositoryRoot: f.repositoryRoot, programDirectory: otherProgramDirectory};
+    const otherCaller = {repositoryRoot: f.repositoryRoot, programDirectory: otherProgramDirectory, codexHome: managerHome()};
     const otherDispatch = (/** @type {Record<string, unknown>} */ input) => f.host.dispatch({
         ownerId: 'main-session', caller: otherCaller, operation: 'spawn_agent', input,
     });
@@ -435,7 +439,7 @@ test('resuming a paused Reviewer requires an absolute launching repository root'
     await finishEarly(f, t);
     await finishEarly(f, t);
     assert.equal((await pauseNotices(f)).length, 1);
-    const relative = await f.host.dispatch({ownerId: 'main-session', caller: {repositoryRoot: 'relative/repository', programDirectory: f.programDirectory},
+    const relative = await f.host.dispatch({ownerId: 'main-session', caller: {repositoryRoot: 'relative/repository', programDirectory: f.programDirectory, codexHome: managerHome()},
         operation: 'send_message', input: {runId: f.runId, message: 'Additional evidence is available.'}});
     assert.match(String(failed(relative).message), /requires its launching Git repository/u);
 });
@@ -728,7 +732,7 @@ test('cold Reviewer status restores exact reports and unfinished measurement wit
         programDirectory: f.programDirectory, nativeSessions: coldNative});
     try {
         const dispatch = (/** @type {string} */ operation, /** @type {string} */ runId) => cold.dispatch({
-            ownerId: 'main-session', caller: {repositoryRoot: f.repositoryRoot,programDirectory: f.programDirectory},
+            ownerId: 'main-session', caller: {repositoryRoot: f.repositoryRoot,programDirectory: f.programDirectory,codexHome: managerHome()},
             operation,input: {runId},
         });
         const completed = succeeded(await dispatch('list_agents', String(first.runId)));
@@ -929,7 +933,7 @@ test('a cold paused Reviewer retains its early-exit count and does not replay en
     const cold=await createBackgroundAgentHost({installationDirectory:f.installationDirectory,programDirectory:f.programDirectory,nativeSessions});
     try{
         f.dispatch=(operation,input,ownerId='main-session',emit=undefined)=>cold.dispatch({ownerId,
-            caller:{repositoryRoot:f.repositoryRoot,programDirectory:f.programDirectory},operation,input,emit});
+            caller:{repositoryRoot:f.repositoryRoot,programDirectory:f.programDirectory,codexHome:managerHome()},operation,input,emit});
         t.mock.timers.tick(10_000);
         const observed=succeeded(await f.dispatch('list_agents',{runId:f.runId}));
         assert.equal(observed.threadId,f.threadId);assert.equal(observed.completion,null);
@@ -1011,4 +1015,15 @@ test('a run asking for another CODEX_HOME than the manager fails instead of runn
     assert.equal(refused.status, 'failed');
     assert.match(String(failed(refused).message), new RegExp(`CODEX_HOME ${managerHome}.*asks for ${otherHome}`, 'u'));
     assert.equal((await spawn(linkedHome)).status, 'succeeded');
+});
+
+test('a Codex run without a caller codexHome is refused while a Claude run needs none', async t => {
+    const f = await fixture(t);
+    const spawn = (/** @type {Record<string, unknown>} */ input) => f.host.dispatch({ownerId: 'main-session',
+        caller: {repositoryRoot: f.repositoryRoot, programDirectory: f.programDirectory}, operation: 'spawn_agent', input});
+    const refused = await spawn(f.handoff);
+    assert.equal(refused.status, 'failed');
+    assert.match(String(failed(refused).message), /needs the caller codexHome/u);
+    const claude = await spawn({...f.handoff, role: 'worker', settings: {modelProvider: 'anthropic'}});
+    assert.doesNotMatch(String(failed(claude).message ?? ''), /codexHome/u);
 });

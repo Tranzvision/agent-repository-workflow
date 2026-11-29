@@ -5,6 +5,7 @@ import test from 'node:test';
 import {fileURLToPath} from 'node:url';
 
 import {createBackgroundAgentHost} from '../../lib/arw-background-agent-host.mjs';
+import {codexHomeLocation} from '../../lib/common/codex-home.mjs';
 import {createClaudeSessions} from '../../lib/background-agent/claude-sessions.mjs';
 import {readClaudeMainTitle} from '../../lib/background-agent/claude-consumption.mjs';
 import {claudeProcessIdentityPath} from '../../lib/background-agent/process-identity.mjs';
@@ -254,7 +255,7 @@ test('a Claude Code Main starts, waits for, follows up and messages a Claude Rev
     const nativeSessions = createClaudeSessions({executable, environment, runtimeDirectory});
     t.after(() => nativeSessions.close());
     const started = host = await createBackgroundAgentHost({installationDirectory: join(directory, 'installation'), programDirectory, nativeSessions});
-    const caller = {repositoryRoot, programDirectory, platform: 'claude-code'};
+    const caller = {repositoryRoot, programDirectory, platform: 'claude-code', codexHome: codexHomeLocation(process.env, process.platform).directory};
     const dispatch = async (/** @type {string} */ operation, /** @type {Record<string, unknown>} */ input) => {
         const response = await started.dispatch({ownerId: 'main-session', caller, operation, input});
         assert.equal(response.status, 'succeeded', JSON.stringify(response));

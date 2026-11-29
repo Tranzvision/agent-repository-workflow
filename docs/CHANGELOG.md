@@ -4,6 +4,7 @@
 
 ## Unreleased
 
+- A Codex run whose caller names no `codexHome` is refused by the Background Agent manager instead of skipping the account check, and Reviewer capability `run` checks the answer key of a scenario outside the built-in fixture root against that scenario's own root.
 - Reviewer cold recovery skips invalid session records when looking for the unique record for a run. Candidate read failures are still reported.
 - Reviewer capability runs report `instance-write` when a result path already holds a file or symlink, preserving existing data.
 - Reviewer capability inspection flags Claude writes and edits outside the instance, including writes to the Reviewer's transcript directory and system directories. Jira submodule operations pass option-shaped operands to Git as data. The Background Agent daemon recognizes startup through a symlinked path.
