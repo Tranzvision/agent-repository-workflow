@@ -2,13 +2,13 @@
 
 ## Implementation issue commit workflow
 
-1. 确定完整排序的 `authorizingIssueIds`, 按 `../code-review/result-reuse.md` 的 Completion records 节规则更新真实的 Status 和验收勾选, 暂存完整实施候选. 必要实施验证按 `validation` Skill, 可以与审核并行; 未完成的检查不提供通过事实.
+1. 确定完整排序的 `authorizingIssueIds`, 按 `../code-review/result-reuse.md` 的 Completion records 节规则更新真实的 Status 和验收勾选, 暂存完整实施候选. 必要实施验证按 `validation` Skill, 在 `prepare` 前对该候选取得当前有效结果并写入授权 issue 的 `## Validation`, 不与审核并行; 未完成的检查不提供通过事实. 修复改了实现或测试后, 再次 `prepare` 前重跑受影响的验证.
 2. 启动 Reviewer 前自查 (这些是复审的常见问题): 没有重新实现已有公共辅助函数; 无死代码, 文件内部导出已去掉; 测试名与断言相符, 测试回调耗时满足 `validation` Skill 的 Coverage 节规定的阈值; 审核对象是已暂存的真实树, 不审私有索引 (`git write-tree` 取树). 对已暂存候选先运行 `arw text check`, `arw terms check --include .scratch/<NNNN>-<effort-slug>/`, `git diff --cached --check` 和 `git diff --check`, 全部退出 `0` 才运行 `prepare`; 修改授权 issue 或 effort 文件后, 重新 `prepare` 前再运行这些检查.
 3. 按 Run 节准备审核轮, 并行运行 `requirements-reviewer` (要求符合审核) 和 `code-standards-reviewer`. 一次提交最多这两个并行 Reviewer.
 4. Reviewer 正常结束 (`ready`) 后, 按 `docs/agents/subagent-findings.md` 独立核对报告中的每个问题, 并按 `../reviewer-launch/SKILL.md` 抽查. 先结束的 Reviewer 的报告先核对并开始修复暂存, 不等另一个 (Reviewer 只读固定的 `tree`, 不受暂存影响); 另一个未结束时不 `prepare`, 两个都结束后再 `prepare`, 先修的内容与后到报告冲突按 `./fix-rounds.md` 的冲突裁决. Reviewer 返回 `incomplete` 时本轮结束, Main Agent 处理其原因后重新 `prepare`.
 5. 报告有问题需要修复或处置时, 读取 `./fix-rounds.md` 并按其执行 (复审, 台账, 轮次规则, 冲突裁决); 没有问题时跳过.
 6. 按 `../issue-tracking/SKILL.md` 的 Issue record sections 节规则统一暂存收尾记录, 用 `git diff <受审 tree> $(git write-tree)` 核对最终暂存树相对受审版本只有记录差异. 只有记录差异 (Validation, Comments, 含新增的台账) 不需要复审, 记完直接提交. `arw commit-audit verify` 只机械核对其中的路径和审核对象: 变化路径须都是授权 issue 文件, 且授权 issue 的 `Status` 和 What to build, Acceptance criteria 两段 (含验收勾选) 在 `prepare` 之后不得再改, 所以先勾选验收再 `prepare`; 失败时按提示重新 `prepare` 并复审.
-7. 提交门槛是两个 Reviewer 正常结束且报告中的问题都已处理 (修正, 按质疑规则证明无效, 按 `docs/agents/subagent-findings.md` 的 Triage by origin 节记入后续 issue, 或按台账记 "记录不修" 或 "冲突裁决"; Reviewer 违反 `docs/agents/reviewer.md` 的 Report 节而报出的低级问题 不修复, 记 "记录不修", 理由写 "低级", 任何轮次可用; 台账与轮次限制见 `./fix-rounds.md`). 只修改代码的修复不使 Spec Readiness 记录失效, 不重跑就绪审核. 未完成 issue 的问题只在确属计划中尚未完成的工作时保留. 运行 `arw commit-audit verify` 并取得空错误列表.
+7. 提交门槛是必要实施验证对最终暂存候选当前有效 (第 1 步; 修复改了实现或测试后已重跑受影响的验证), 两个 Reviewer 正常结束且报告中的问题都已处理 (修正, 按质疑规则证明无效, 按 `docs/agents/subagent-findings.md` 的 Triage by origin 节记入后续 issue, 或按台账记 "记录不修" 或 "冲突裁决"; Reviewer 违反 `docs/agents/reviewer.md` 的 Report 节而报出的低级问题 不修复, 记 "记录不修", 理由写 "低级", 任何轮次可用; 台账与轮次限制见 `./fix-rounds.md`). 只修改代码的修复不使 Spec Readiness 记录失效, 不重跑就绪审核. 未完成 issue 的问题只在确属计划中尚未完成的工作时保留. 运行 `arw commit-audit verify` 并取得空错误列表.
 8. 对每个授权 issue 先确认其 issue 文件没有未暂存修改 (`git diff --quiet -- <issue 文件>`), 再运行 `arw spec-readiness verify --subject-only --issue issue:<NNNN>:<NN>` 并取得 `0` (只核对 subject, 治理 Input 和 Reviewer Role 的变化不阻断), 然后提交. 只有按 `../implement/SKILL.md` 的 Entry 节的行为保持重构例外实施 (因而没有就绪记录) 的 issue 跳过 `verify`. 提交后建议用户运行 `$retro` 复盘本次工作.
 
 ## Commit Audit

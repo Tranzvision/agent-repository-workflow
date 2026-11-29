@@ -4,6 +4,7 @@
 
 ## Unreleased
 
+- The commit workflow requires the necessary validation to finish before the review starts, and its commit gate requires that validation to be current for the final staged candidate.
 - A Codex run whose caller names no `codexHome` is refused by the Background Agent manager instead of skipping the account check, and Reviewer capability `run` checks the answer key of a scenario outside the built-in fixture root against that scenario's own root.
 - Reviewer cold recovery skips invalid session records when looking for the unique record for a run. Candidate read failures are still reported.
 - Reviewer capability runs report `instance-write` when a result path already holds a file or symlink, preserving existing data.

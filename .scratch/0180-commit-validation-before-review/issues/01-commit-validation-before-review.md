@@ -1,6 +1,6 @@
 # 提交流程第 1 步改为验证先于审核, 第 7 步补验证门槛
 
-Status: ready-for-agent
+Status: completed
 
 ## What to build
 
@@ -22,9 +22,9 @@ Status: ready-for-agent
 
 ## Acceptance criteria
 
-- [ ] `grep -n "可以与审核并行" .agents/skills/commit/implementation-workflow.md .claude/skills/commit/implementation-workflow.md distribution/skills/commit/implementation-workflow.md` 无输出, 三份第 1 步均含 "在 `prepare` 前" 和 "不与审核并行", 第 7 步均以 "提交门槛是必要实施验证对最终暂存候选当前有效" 开头.
-- [ ] `node scripts/check-workflow-distribution.mjs`, `node scripts/project-claude-skills.mjs --check` 和 `node scripts/generate-install-arw.mjs --check` 退出 `0`.
-- [ ] 中英文变更日志的 `Unreleased` 各有该条记录.
+- [x] `grep -n "可以与审核并行" .agents/skills/commit/implementation-workflow.md .claude/skills/commit/implementation-workflow.md distribution/skills/commit/implementation-workflow.md` 无输出, 三份第 1 步均含 "在 `prepare` 前" 和 "不与审核并行", 第 7 步均以 "提交门槛是必要实施验证对最终暂存候选当前有效" 开头.
+- [x] `node scripts/check-workflow-distribution.mjs`, `node scripts/project-claude-skills.mjs --check` 和 `node scripts/generate-install-arw.mjs --check` 退出 `0`.
+- [x] 中英文变更日志的 `Unreleased` 各有该条记录.
 
 ## Blocked by
 
@@ -32,9 +32,25 @@ Status: ready-for-agent
 
 ## Validation
 
-(实施后填写)
+- `grep -n "可以与审核并行"` 对 `.agents/`, `.claude/`, `distribution/` 三份 `commit/implementation-workflow.md` 无输出; 三份第 1 步含 "在 `prepare` 前" 和 "不与审核并行", 第 7 步以 "提交门槛是必要实施验证对最终暂存候选当前有效" 开头.
+- `node scripts/check-workflow-distribution.mjs`, `node scripts/project-claude-skills.mjs --check`, `node scripts/generate-install-arw.mjs --check`, `arw text check`, `arw terms check --include .scratch/0180-commit-validation-before-review/`, `git diff --check` 均退出 0; 三份 Skill 副本由 `sync-workflow-distribution.mjs` 与 `project-claude-skills.mjs` 生成.
+- 中英文变更日志 `Unreleased` 各加一条.
+
+```text
+code: 0 lines (files: 0)
+documents: +641 characters (files: 5)
+  .agents/skills/commit/implementation-workflow.md +139
+  .claude/skills/commit/implementation-workflow.md +139
+  distribution/skills/commit/implementation-workflow.md +139
+  docs/CHANGELOG.md +183
+  docs/CHANGELOG.zh-CN.md +41
+tests: 0 lines (files: 0)
+```
 
 ## Comments
 
 - 与第 2 步一致: 快速检查 (`arw text check`, `arw terms check`, `git diff --check`) 本就在 `prepare` 前, 本改动把 `pnpm typecheck`, `pnpm test` 和三个投影检查补到同一位置. 第 1 步写入 `## Validation` 的体积摘要块仍由 `prepare` 后的 `warning:` 核对流程补入 (见 Run 第 1 条), 不变.
 - 失败率没有数据, 并行省下的时间按 11-14 walltime 报告的口径上限约 0.4%, 全套验证实测约 8 秒; 判断依据详见 `ARW/l1142-gate` 报告 (本机), 未入库.
+- 分类偏离: issue 写 "非实施提交", 但 `arw commit-audit verify --non-implementation` 拒绝候选 ("cannot move an issue with a readiness record into completed"), 本 issue 有 not-applicable 就绪记录, 故走实施工作流, 两个 Reviewer 照常启动.
+- 体积: 预计 +660 字符, 实际 +641 (见 Validation 摘要).
+- 台账: `## What to build` 末段 "分类与提交" 一句称本候选为非实施提交 记录不修 实施开始后只涉及 issue 措辞与一致性的问题, 不改 subject; 实际分类和审核流程已如实记在上一条 "分类偏离" 与 Validation.
