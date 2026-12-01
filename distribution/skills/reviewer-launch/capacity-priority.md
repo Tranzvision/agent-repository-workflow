@@ -1,5 +1,3 @@
----
----
 # Capacity and priority
 
 ## Capacity priority

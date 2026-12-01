@@ -8,7 +8,7 @@ The visible text of the report is written in the user's language. The `lang` att
 
 ```html
 <!doctype html>
-<html lang="zh-CN">
+<html lang="{{report language code}}">
   <head>
     <meta charset="utf-8" />
     <title>{{architecture review title in the report language}} - {{repo name}}</title>

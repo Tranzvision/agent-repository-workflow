@@ -1,5 +1,3 @@
----
----
 # Machine operations
 
 ## Machine operations
