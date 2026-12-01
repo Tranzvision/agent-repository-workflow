@@ -1,46 +1,46 @@
-# Module 修正
+# Module correction
 
-用户没有显式调用 `application-workflow` 时, Module 的共用规则只能读取这份引用文档. 读取它不授权任何 Application 工作.
+Without an explicit `application-workflow` invocation from the user, this reference is the only part of the shared Module rules to read. Reading it authorises no Application work.
 
 ## Governance gate
 
-只在以下条件同时满足时使用此路径:
+Use this path only when both of the following hold:
 
-- 已发布的 Module implementation issue 具有一个有效 `Application source issue:` 关联.
-- 受保护的 Module 内容存在真实问题, 且该问题阻止已经同意的实施范围继续.
+- The published Module implementation issue has a valid `Application source issue:` association.
+- The protected Module content has a real problem, and that problem blocks the implementation scope already agreed.
 
-解释问题和准确的拟议修改, 然后在编辑前取得用户对这些修改的明确授权.
+Explain the problem and the exact proposed change, then obtain the user's explicit authorisation for those changes before editing.
 
-软锁定包括以下内容:
+The soft-locked content is:
 
 - `## What to build`.
-- `## Acceptance criteria`, 但排除任务列表的复选框状态.
+- `## Acceptance criteria`, excluding the checkbox state of task lists.
 - `## Blocked by`.
-- 同一 effort 中现有且已由 Git 跟踪的 `spec.md`.
+- The `spec.md` in the same effort, when it exists and is tracked by Git.
 
-`Application source issue:` 关联是硬锁定. 不得更改它, 也不得建议新的关联目标. 软锁定和硬锁定之外的普通 issue 内容继续遵循普通 issue 工作流.
+The `Application source issue:` association is hard-locked. Do not change it, and do not suggest a new association target. Issue content outside the soft and hard locks continues to follow the ordinary issue workflow.
 
 ## Record the current correction
 
-获得授权后, 编辑实际的 Module issue 或已跟踪 spec. 在 issue 唯一的 `## Comments` 下维护位于末尾的唯一 `### Downstream changes` 子章节.
+After authorisation, edit the actual Module issue or the tracked spec. Maintain the single `### Downstream changes` subsection, which must be the last one, under the issue's single `## Comments` section.
 
-为当前修正添加一个列表项, 记录问题, 必要修改和用户授权. 只有旧列表项对应的修正被撤回或取代时, 才删除该列表项.
+Add one list item for the current correction, recording the problem, the necessary changes and the user's authorisation. Delete a list item only when the correction it describes has been withdrawn or superseded.
 
-列表遵循以下结构:
+The list follows this structure:
 
-- 只有空列表使用 `- None.`, 它不得与真实列表项共存.
-- 真实列表项从第 0 列的 `- ` 开始, 并在同一行包含非空内容.
-- 每个非空延续行, 嵌套列表行或围栏代码块行至少缩进 2 个 ASCII 空格或 1 个制表符.
-- 所有普通评论都保留在这个末尾子章节之前.
+- Only an empty list uses `- None.`, and it must not coexist with real list items.
+- A real list item starts with `- ` in column 0, and has non-empty content on the same line.
+- Every non-empty continuation line, nested list line or fenced code block line is indented by at least 2 ASCII spaces or 1 tab.
+- All ordinary comments stay before this final subsection.
 
-在把修正提交到普通审核工作流前, 运行以下只读机械检查:
+Before submitting the correction to the ordinary review workflow, run this read-only mechanical check:
 
 ```text
 arw module check-correction <local-module-issue-id>
 ```
 
-命令把 `HEAD` 中的 issue 和适用的已跟踪 spec 与文件系统中的当前字节进行比较. 当前字节可以同时包含已暂存和未暂存的修改.
+The command compares the issue and the applicable tracked spec in `HEAD` with the current bytes on the file system. The current bytes may contain both staged and unstaged changes.
 
-检查成功要求软锁定内容实际发生变化, 关联未变, `Downstream changes` 子章节已变, 并且至少包含一个当前存在的真实列表项.
+Success requires that the soft-locked content has actually changed, the association is unchanged, the `Downstream changes` subsection has changed, and it contains at least one real list item that currently exists.
 
-命令不判断问题是否真实, 修改是否已获授权, 或列表项是否在语义上描述了每项修改. 它不写文件, 不改变 Git 索引, 也不执行 Git 暂存或差异审核.
+The command does not judge whether the problem is real, whether the change is authorised, or whether each list item semantically describes each change. It writes no files, does not change the Git index, and does not perform Git staging or diff review.

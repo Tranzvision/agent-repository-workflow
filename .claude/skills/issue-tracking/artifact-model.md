@@ -1,16 +1,16 @@
-# Artifact model 与 Wayfinding
+# Artifact model and Wayfinding
 
 ## Artifact model
 
-- effort 使用 `.scratch/<NNNN>-<effort-slug>/`, `NNNN` 从 `0001` 到 `9999`. 新 effort 使用当前最大编号加 1; `9999` 已被占用时停止.
-- 实施 issue, Application Source Issue 和 Wayfinder issue 各使用一个 `.scratch/<NNNN>-<effort-slug>/issues/<NN>-<issue-slug>.md`, `NN` 从 `01` 到 `99`.
-- 可选的 `.scratch/<NNNN>-<effort-slug>/spec.md` 是行为合同, 不是 effort 要求清单. 只有 Wayfinder effort 具有 `map.md`.
-- 已注册的 ARW Artifact 类型是 `issue`, `map` 和 `spec`; 审计和就绪 JSON 是工作流记录. Local Canonical ID 是 `issue:<NNNN>:<NN>`, `map:<NNNN>` 和 `spec:<NNNN>`; Application 工作流可以使用限定引用 `issue:<application-or-module-name>:<NNNN>:<NN>`.
-- 编号是稳定身份. 普通工作流中不删除, 重新编号, 更改类型或重用已提交的 issue, map 或 spec 身份; 编号不变时可以更改 slug. 描述性 slug 只出现在已注册目录和 issue 文件名及其精确路径中; 派生目录, 伴随文件, 记录键和持久身份字段只使用编号. issue 只通过适用终态退役.
-- 旧 effort 清理目前没有流程; 将来定义的流程只能删除最旧的连续编号前缀, 保留较新 effort 和当前最大值, 使编号无法重用. 读取不从已清理的 effort 回退到 Git 历史.
-- 不为仅仅相关的工作重用已完成的 effort. 只有新工作精确修复原 issue 已要求的行为时才重新打开它; 否则使用下一个 effort 编号创建新 effort, issue 从 `01` 开始.
-- 一个 effort 只承载一个主要目标; 不相关的目标另建 effort. 按 `docs/agents/agent-writes.md` 的 Issue concurrency 节为减少审核轮次合并实施的小 issue 不受此限.
+- An effort uses `.scratch/<NNNN>-<effort-slug>/`, with `NNNN` from `0001` to `9999`. A new effort uses the current maximum number plus 1; stop when `9999` is already taken.
+- Each implementation issue, Application Source Issue and Wayfinder issue uses one `.scratch/<NNNN>-<effort-slug>/issues/<NN>-<issue-slug>.md`, with `NN` from `01` to `99`.
+- The optional `.scratch/<NNNN>-<effort-slug>/spec.md` is a behaviour contract, not a checklist of effort requirements. Only a Wayfinder effort has `map.md`.
+- The registered ARW Artifact types are `issue`, `map` and `spec`; audit and readiness JSON are workflow records. Local Canonical IDs are `issue:<NNNN>:<NN>`, `map:<NNNN>` and `spec:<NNNN>`; Application workflows may use the qualified reference `issue:<application-or-module-name>:<NNNN>:<NN>`.
+- Numbers are stable identities. In ordinary workflow, do not delete, renumber, change the type of, or reuse the identity of a committed issue, map or spec; the slug may change while the number stays the same. Descriptive slugs appear only in registered directories, issue file names and their exact paths; derived directories, companion files, record keys and persistent identity fields use the number only. An issue is retired only through an applicable terminal state.
+- There is no process yet for cleaning up old efforts; a future process may delete only the oldest contiguous run of number prefixes, keeping the newer efforts and the current maximum so that numbers can never be reused. Reading never falls back to Git history for a cleaned-up effort.
+- Do not reuse a completed effort for related work. Reopen an issue only when the new work exactly fixes the behaviour the original issue asked for; otherwise create a new effort with the next number, and its issues start at `01`.
+- An effort carries one main goal; create a separate effort for unrelated goals. Small implementation issues merged to reduce review rounds, as described in the Issue concurrency section of `docs/agents/agent-writes.md`, are not affected by this rule.
 
 ## Wayfinding
 
-Wayfinder map 包含 `Destination`, `Notes`, `Decisions so far`, `Not yet specified` 和 `Out of scope`. `Blocked by:` 中的全部标识符都引用已解决的 issue 时, 下级 issue 解除阻塞. 工作前领取一个最前沿 issue, 每个 Agent 会话最多解决一个, 附加 `## Answer`, 并更新 map 中的决定指针.
+A Wayfinder map contains `Destination`, `Notes`, `Decisions so far`, `Not yet specified` and `Out of scope`. A lower-level issue is unblocked when every identifier in its `Blocked by:` refers to a resolved issue. Before working, claim one frontmost issue; each Agent session resolves at most one, appends `## Answer`, and updates the decision pointer in the map.

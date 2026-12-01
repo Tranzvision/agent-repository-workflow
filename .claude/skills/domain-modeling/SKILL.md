@@ -1,21 +1,21 @@
 ---
-description: 探索不熟悉的领域, 命名持久领域概念, 决定架构边界或编写长期规范前读取领域文档; 在设计中统一领域术语及其含义, 记录架构决策, 或其他技能需要维护领域模型时使用.
+description: Explore an unfamiliar domain, name durable domain concepts, decide architecture boundaries, or write long-term specifications; read the domain documents first. Use when unifying domain terms and their meanings in a design, recording architecture decisions, or when another skill needs to maintain the domain model.
 name: domain-modeling
 ---
 
-# 领域建模
+# Domain modeling
 
-在设计过程中主动构建并细化项目的领域模型: 质疑术语, 构造边界情景, 并将用户明确确认的术语和决策记录到适用文档.
+During design, actively build and refine the project's domain model: challenge terms, construct boundary scenarios, and record in the applicable documents the terms and decisions the user has explicitly confirmed.
 
 ## Read domain documents
 
-探索不熟悉的领域, 命名持久领域概念或决定架构边界前, 读取已有的持久领域文档: 根目录存在 `CONTEXT-MAP.md` 时从它开始, 沿每个适用的 `CONTEXT-MAP.md` 读取它为当前区域标识的每个 `CONTEXT.md`; 没有适用的映射覆盖当前区域时, 直接读取每个适用的根目录或领域内部 `CONTEXT.md`. 相应文档存在时, 还读取 `docs/adr/` 下的适用决定和 `docs/specs/<domain>/spec.md` 中的适用长期规范.
+Before exploring an unfamiliar domain, naming a durable domain concept or deciding an architecture boundary, read the existing durable domain documents. If a `CONTEXT-MAP.md` exists at the root, start from it: follow each applicable `CONTEXT-MAP.md` to read the `CONTEXT.md` that identifies each context for the current area. When no applicable map covers the current area, read each applicable root or in-domain `CONTEXT.md` directly. When those documents exist, also read the applicable decisions under `docs/adr/` and the applicable long-term specification in `docs/specs/<domain>/spec.md`.
 
-`CONTEXT.md`, `CONTEXT-MAP.md`, `docs/specs/**` 和 `docs/adr/**` 是领域文档, 按 `docs/agents/writing.md` 的语言规则编写, 不按当前读者或作者身份分类. 复用已建立的词汇. 在负责持久决定的文档中记录该决定并明确显示冲突, 不默默覆盖. 只在有需要保存的持久决定或长期行为时创建 ADR 或 `docs/specs/<domain>/spec.md`; 缺少它们不形成就绪缺口, 空占位符也不履行任何责任.
+`CONTEXT.md`, `CONTEXT-MAP.md`, `docs/specs/**` and `docs/adr/**` are domain documents. They follow the language rules in `docs/agents/writing.md` and are not classified by the current reader or author. Reuse the vocabulary already established. For a decision that a durable document owns, record the decision there and show the conflict explicitly; do not overwrite it silently. Create an ADR or `docs/specs/<domain>/spec.md` only when a durable decision or long-term behavior needs to be kept. A missing one is not a readiness gap, and an empty placeholder fulfills no duty.
 
 ## File structure
 
-大多数仓库只有一个上下文:
+Most repositories have a single context:
 
 ```
 /
@@ -27,68 +27,68 @@ name: domain-modeling
 └── src/
 ```
 
-如果根目录存在 `CONTEXT-MAP.md`, 仓库就有多个上下文. 该映射指出每个上下文的位置:
+When `CONTEXT-MAP.md` exists at the root, the repository has several contexts. The map gives the location of each context:
 
 ```
 /
 ├── CONTEXT-MAP.md
 ├── docs/
-│   └── adr/                          ← 系统范围的决策
+│   └── adr/                          ← system-wide decisions
 ├── src/
 │   ├── ordering/
 │   │   ├── CONTEXT.md
-│   │   └── docs/adr/                 ← 上下文专属的决策
+│   │   └── docs/adr/                 ← decisions specific to the context
 │   └── billing/
 │       ├── CONTEXT.md
 │       └── docs/adr/
 ```
 
-ARW 仓库已经有选定的领域布局: 根目录的 `CONTEXT.md`, 或由其条目指出上下文文件的根目录 `CONTEXT-MAP.md`. 在第一个术语得到确定前, 上下文文件的 `## Language` 章节可以为空. 如果选定的布局缺失, 报告仓库设置缺口, 而不选择布局或创建上下文文件.
+The ARW repository already has a chosen domain layout: a root `CONTEXT.md`, or a root `CONTEXT-MAP.md` whose entries point to the context files. The `## Language` section of a context file may stay empty until the first term is settled. If the chosen layout is missing, report the repository setup gap; do not choose a layout or create context files.
 
 ## During the session
 
 ### Challenge against the glossary
 
-当用户使用的术语或其含义与适用上下文文件中已登记的术语及其含义冲突时, 立即指出. "你的术语表把 '取消' 定义为 X, 但你似乎指的是 Y. 两者中是哪一个?"
+When a term the user uses, or its meaning, conflicts with a term and meaning already registered in the applicable context file, point it out at once: "Your glossary defines 'cancel' as X, but you seem to mean Y. Which one is it?"
 
 ### Sharpen fuzzy language
 
-当用户使用模糊或一词多义的术语时, 提出精确的规范术语. "你说的是 '账户'. 你指的是客户还是用户? 它们是不同的概念."
+When the user uses a vague or overloaded term, propose a precise canonical term: "You said 'account'. Do you mean the customer or the user? They are different concepts."
 
 ### Discuss concrete scenarios
 
-讨论领域关系时, 用具体情景检验它们. 构造探查边界情况的情景, 促使用户精确说明概念之间的边界.
+When discussing domain relationships, test them against concrete scenarios. Construct scenarios that probe edge cases, so the user states exactly where the boundaries between concepts lie.
 
 ### Cross-reference with code
 
-当用户说明某项工作方式时, 检查代码是否一致. 如果发现矛盾, 指出它: "你的代码会取消整个订单, 但你刚才说可以部分取消. 哪一个是正确的?"
+When the user describes how something works, check the code for consistency. If you find a contradiction, point it out: "Your code cancels the whole order, but you just said partial cancellation is allowed. Which one is correct?"
 
 ### Update the applicable context file inline
 
-术语得到确定且用户明确确认后, 准备适用上下文文件的相应修改. 不要批量积压. 写入前遵循 `docs/agents/agent-writes.md` 和 `rule-and-design-changes` Skill. 使用 `./CONTEXT-FORMAT.md` 中的格式.
+Once a term is settled and the user has explicitly confirmed it, prepare the matching change to the applicable context file. Do not accumulate changes into a batch. Before writing, follow `docs/agents/agent-writes.md` and the `rule-and-design-changes` Skill. Use the format in `./CONTEXT-FORMAT.md`.
 
-上下文文件不得包含实现细节. 不要把它当作规范, 草稿本或保存实现决策的位置. 它只是术语表.
+A context file must not contain implementation details. It is not a specification, a scratch pad, or a place to store implementation decisions. It is only a glossary.
 
 ### Offer ADRs sparingly
 
-只有满足 `./ADR-FORMAT.md` 的 When to offer an ADR 节的全部三项条件时, 才提出创建 ADR, 并使用该文件中的格式.
+Offer to create an ADR only when all three conditions in the "When to offer an ADR" section of `./ADR-FORMAT.md` are met, and use the format in that file.
 
 ## Long-term specification boundary
 
-长期规范必须能够独立阅读, 并保存持久的产品行为. 它记录实现, 调用方, 测试和 Reviewer 必须保留的内容:
+A long-term specification must be readable on its own and must keep the product behavior that persists. It records what implementers, callers, tests and reviewers must preserve:
 
-- 产品边界和公开行为.
-- 安全限制.
-- 持久状态和状态转换.
-- 必要顺序和失败语义.
-- 跨文档责任关系.
+- Product boundaries and public behavior.
+- Security constraints.
+- Persistent state and state transitions.
+- Required ordering and failure semantics.
+- Responsibility relations across documents.
 
-不得在长期规范中放入实现文件导航, 辅助函数, 完整的依赖注入对象, 测试文件, 测试夹具细节, 穷尽式测试清单和载荷文件枚举.
+Do not put implementation file navigation, helper functions, complete dependency-injection objects, test files, test fixture details, exhaustive test lists, or payload file enumerations into a long-term specification.
 
-把导航放入 README 或开发者指南, 把实现细节放入代码和测试, 把专门操作放入适用的 Agent 指引, 并把载荷身份放入其规范清单. 如果精确身份是稳定公开合同或安全合同的一部分, 规范仍可指明文件, 命令, 字段或结果.
+Put navigation into the README or developer guide, implementation detail into code and tests, specific operations into the applicable Agent guidance, and payload identity into its specification manifest. If an exact identity is part of a stable public or security contract, the specification may still name the file, command, field or result.
 
-如果产品提供命令行接口, 在适用的公开行为章节中定义一次其精确命令行合同, 不得在命令附录中复制它.
+If the product provides a command-line interface, define its exact command-line contract once, in the applicable public behavior section. Do not copy it into a command appendix.
 
 ## Glossary removal
 
-删除术语表条目时, 检查适用的 `CONTEXT-MAP.md`, 当前和历史 issue, 研究资料, ADR, 规范和审计证据, 找出仍把术语表当作决定权威的引用. 在实际负责仍然有效的决定的文档中保存该决定, 并在术语仍有用时在该文档中解释它.
+When removing a glossary entry, check the applicable `CONTEXT-MAP.md`, current and past issues, research material, ADRs, specifications and audit evidence. Find the references that still treat the glossary as the authority for a decision. Keep the decision in the document that actually owns the still-valid decision, and, while the term is still useful, explain it in that document.

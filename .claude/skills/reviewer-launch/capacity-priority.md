@@ -1,5 +1,7 @@
-# 容量与优先级
+---
+---
+# Capacity and priority
 
 ## Capacity priority
 
-关卡 Reviewer (Spec Readiness, 提交审核) 优先于基准, 批量和能力验证运行. 同一提供者的并行实例上限由用户配置的 `backgroundAgent.providers.<provider>.maxInstances` 决定, 管理进程在上限用尽时对新的启动请求直接返回 `capacity is exhausted`, 不排队, 所以批量或基准运行同时占用的某提供者实例数不超过上限减 2, 为提交审核的两个并行 Reviewer 留出名额. 关卡 Reviewer 启动因容量用尽失败, 或启动后 2 分钟内没有回合开始时, 排队等待: 用一次 `list_agents` 找出占用名额的运行, 用 `wait_agent` 等其中一个结束后重发同一请求, 不反复轮询 `list_agents`; 同时第一时间向用户报告是哪些运行占用名额, 不静默等待. 提交审核的两个 Reviewer 只得到一个名额时先运行一个, 其 `<id>:done` 后再运行另一个, 不为凑齐并行而等待.
+Gate Reviewers (Spec Readiness, commit review) take precedence over benchmark, batch and capability-verification runs. The number of parallel instances per provider is capped by the user's `backgroundAgent.providers.<provider>.maxInstances`. When that cap is reached, the management process returns `capacity is exhausted` to a new start request directly and does not queue it. So batch or benchmark runs must occupy no more than the cap minus 2 instances of a provider, leaving slots for the two parallel commit-review Reviewers. When a gate Reviewer's start fails with a capacity exhaustion, or no turn starts within 2 minutes of launch, queue and wait: run `list_agents` once to find the runs holding slots, use `wait_agent` until one of them ends, then resend the same request. Do not poll `list_agents` repeatedly. At the same time, report to the user at once which runs hold the slots; do not wait silently. When a commit review gets only one slot, run one Reviewer first and the other after its `<id>:done`; do not wait to fill both in parallel.

@@ -1,30 +1,30 @@
 ---
-description: 构建可丢弃原型以回答设计问题. 当用户希望确认状态模型或逻辑是否合理, 或探索 UI 应如何呈现时使用.
+description: Build a throwaway prototype to answer a design question. Use when the user wants to sanity-check whether a state model or logic feels right, or explore what a UI should look like.
 name: prototype
 ---
 
-# 原型
+# Prototype
 
-原型是回答一个设计问题的可丢弃代码, 问题决定其形态. Main Agent 分配原型任务和写入范围. 写入前遵循 `docs/agents/subagent-allocation.md` 和 `docs/agents/agent-writes.md`.
+A prototype is throwaway code that answers one design question; the question determines its shape. The Main Agent allocates the prototype task and its write scope. Before writing, follow `docs/agents/subagent-allocation.md` and `docs/agents/agent-writes.md`.
 
-原型作者把验证结果和未解决的重要决定交回 Main Agent, 不自行把原型合入正式代码或决定长期设计.
+The prototype author returns the verified result and any unresolved important decisions to the Main Agent. The author does not merge the prototype into production code on their own, and does not decide the long-term design.
 
 ## Pick a branch
 
-识别要回答的问题, 可以来自用户请求, 周围代码或 Main Agent 提供的上下文:
+Identify the question to answer; it may come from the user's request, the surrounding code, or context the Main Agent provides:
 
-- `逻辑或状态模型是否合适?` -> `./LOGIC.md`.
-- `它应当如何呈现?` -> `./UI.md`.
+- `Is the logic or state model right?` -> `./LOGIC.md`.
+- `How should it look and behave?` -> `./UI.md`.
 
-两种分支产生不同产物. 问题确实不明确时, 把需要用户决定的选择交回 Main Agent.
+The two branches produce different artifacts. When the question is genuinely unclear, hand the choices that need the user's decision back to the Main Agent.
 
 ## Shared rules
 
-1. 从一开始就标明可丢弃. 将原型放在接近其探索对象的位置, 并以名称表明它不是正式代码. 可丢弃 UI 路由遵循已有路由约定, 不创建新的顶层结构.
-2. 保持易于运行. UI 原型从项目任务运行器的一条命令启动, 例如 `pnpm <name>`, `python <path>` 或 `bun <path>`. 逻辑演示是可直接打开的单个 HTML 文件.
-3. 默认不持久化. 状态保留在内存中. 持久化应是原型要检验的问题, 而不是原型运行的前提. 如果问题明确检查数据库, 使用带有 `PROTOTYPE - wipe me` 清楚标记的临时数据库或本地文件.
-4. 不追求正式代码的完整度. 只保留原型可运行所需的错误处理, 不添加测试或抽象.
-5. 每次逻辑操作或变体切换后显示完整相关状态, 使用户能看到变化.
-6. 原型回答问题后, 把它解决的问题, 结论和理由返回 Main Agent. Main Agent 核对结论, 按重要决定规则处理需要用户确认的选择, 并安排将已验证的决定落实到正式代码.
+1. Mark it as throwaway from the start. Put the prototype close to the thing it explores, and name it so it is clearly not production code. Throwaway UI routes follow the existing route convention and do not create a new top-level structure.
+2. Keep it easy to run. A UI prototype starts with one command from the project's task runner, such as `pnpm <name>`, `python <path>` or `bun <path>`. A logic demo is a single HTML file that can be opened directly.
+3. Do not persist by default. State stays in memory. Persistence should be the question the prototype tests, not a precondition for running it. If the question explicitly concerns the database, use a temporary database or local file clearly marked `PROTOTYPE - wipe me`.
+4. Do not aim for production completeness. Keep only the error handling needed for the prototype to run; add no tests or abstractions.
+5. After every logic operation or variant switch, show the full relevant state so the user can see the change.
+6. When the prototype has answered its question, return to the Main Agent the question it solved, the conclusion and the reasons. The Main Agent checks the conclusion, handles any choice that needs user confirmation under the important-decision rules, and arranges for the verified decision to be carried into production code.
 
-   随后将原型本身作为一手资料保留在对应 effort 的 `.scratch/<NNNN>-<effort-slug>/prototype/<name>/` 下. Main Agent 在 issue 或提交说明中记录问题和结论, 并按仓库正常流程及已有提交授权, 将原型与适用的 effort 记录一起提交.
+   Then keep the prototype itself as a primary source under the matching effort at `.scratch/<NNNN>-<effort-slug>/prototype/<name>/`. The Main Agent records the question and the conclusion in the issue or commit message, and commits the prototype together with the applicable effort record, following the repository's normal flow and the existing commit authorization.

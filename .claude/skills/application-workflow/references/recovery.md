@@ -1,25 +1,25 @@
-# 恢复
+# Recovery
 
-除非当前状态证明某项已报告完成的操作并未生效, 否则把它的结果视为持久状态. 不得虚构跨操作回滚.
+Treat the result of any operation that reported completion as persistent state, unless the current state proves that it did not take effect. Do not invent cross-operation rollbacks.
 
 ## Association files
 
-Application 关联使用每个仓库的 Git 索引作为文件恢复基线. 写入失败时, 检查每项已报告完成的操作和恢复结果. 恢复失败表示具名工作树路径可能与其 Git 索引不同. 在用户审查实际字节前, 不得暂存或继续发布.
+Application association uses each repository's Git index as the file recovery baseline. When a write fails, check each operation that reported completion and the recovery result. A failed recovery means the named working-tree paths may differ from their Git index. Do not stage or continue publishing until the user has reviewed the actual bytes.
 
 ## Branch switching and synchronization
 
-子模块分支切换会预检所有 Module, 并在切换失败后按相反顺序尝试恢复. 检查每个 Module 最终报告的分支和提交.
+Submodule branch switching pre-checks all Modules, and after a failed switch it attempts recovery in reverse order. Check the final branch and commit that each Module reports.
 
-同步操作保留在后续 Module 失败前已经完成的 Module 快进, 不得向后移动该分支. 修正后续阻断项后, 从当前状态重试.
+Synchronisation keeps the Module fast-forwards that completed before a later Module failed, and never moves that branch backwards. After correcting the later blocker, retry from the current state.
 
-失败的 Application issue 事务会报告已完成的文件操作和每项回滚结果. 重试前, 把未恢复的路径与 Application Git 索引基线进行比较.
+A failed Application issue transaction reports the file operations that completed and the rollback result of each. Before retrying, compare any unrecovered path with the Application Git index baseline.
 
 ## Git publication
 
-成功的提交或推送保持有效. 如果后续操作失败, 检查本地 `HEAD`, 上游分支, Application 子模块 gitlink 和 Module 分发分支. 从已确认的状态继续向前, 不得只因响应结果不确定就假设推送失败.
+Successful commits and pushes remain valid. If a later operation fails, check the local `HEAD`, the upstream branch, the Application submodule gitlink and the Module distribution branch. Continue forward from the confirmed state. Do not assume a push failed merely because its response was uncertain.
 
 ## JIRA convergence
 
-JIRA 接受和完成操作会在更改状态前创建准确的评论. 如果评论创建成功但状态转换失败, 保留该评论. 修正阻断项后重试同一命令, 命令会找到现有的准确评论, 并且只执行缺失的状态转换.
+The JIRA acceptance and completion operations create the exact comment before changing the status. If the comment is created but the status transition fails, keep the comment. After correcting the blocker, retry the same command: it finds the existing exact comment and performs only the missing status transition.
 
-当 HTTP 结果不确定时, 在再次写入前重新读取 Git 和 JIRA. 不得把删除有效评论或反转有效状态作为自动恢复方法. 任何新的提交, 推送, JIRA 写入或破坏性修复仍需要普通授权.
+When an HTTP result is uncertain, re-read Git and JIRA before writing again. Do not use deleting a valid comment or reversing a valid status as an automatic recovery method. Any new commit, push, JIRA write or destructive fix still needs ordinary authorisation.
