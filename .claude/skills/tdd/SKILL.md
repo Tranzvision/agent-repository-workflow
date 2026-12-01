@@ -1,38 +1,38 @@
 ---
-description: 测试驱动开发. 用户想先写测试再开发功能或修复 bug, 提到 "red-green-refactor" (红-绿-重构), 或想要集成测试时使用.
+description: Test-driven development. Use when the user wants to build a feature or fix a bug test-first, mentions "red-green-refactor", or wants integration tests.
 name: tdd
 ---
 
-# 测试驱动开发
+# Test-driven development
 
-TDD 就是红 → 绿循环. 这个 Skill 是让该循环产出值得保留的测试的参考: 好测试是什么, 测试放在哪里, 反模式, 以及循环的规则. 每个章节在每个周期都适用, 在循环之前和期间查阅, 不要事后才看.
+TDD is a red → green cycle. This Skill is the reference for making the cycle produce tests worth keeping: what a good test is, where tests go, anti-patterns, and the rules of the loop. Every section applies in every cycle; consult it before and during the loop, not after.
 
-探索代码库时, 阅读 `CONTEXT.md` (如果存在), 使测试名称和 Interface 词汇与项目的领域语言一致, 并遵守你所改动区域的 ADR.
+When exploring the codebase, read `CONTEXT.md` (if it exists) so that test names and Interface vocabulary match the project's domain language, and follow the ADRs of the area you are changing.
 
 ## What a good test is
 
-测试通过公开 Interface 验证行为, 不验证实现细节. 代码可以整个改写, 测试不该变. 好测试读起来像规格说明, "user can checkout with valid cart" 准确说明存在什么能力, 并且因为不关心内部结构而经得起重构.
+A test verifies behaviour through the public Interface, not implementation details. The code can be rewritten entirely and the test should not change. A good test reads like a specification: "user can checkout with valid cart" states exactly what capability exists, and because it does not depend on internal structure, it survives refactoring.
 
-示例见 `./tests.md`, mock 准则见 `./mocking.md`.
+Examples are in `./tests.md`; mocking guidance is in `./mocking.md`.
 
 ## Seams: where tests go
 
-**Seam** 是你进行测试的公开边界: 在该 Interface 处观察行为, 不深入内部. 测试放在 Seam 上, 绝不针对内部实现.
+A **seam** is the public boundary you test through: observe behaviour at that Interface without reaching into the internals. Tests sit on a seam, never against internal implementation.
 
-**只在事先约定的 Seam 上测试.** 编写任何测试之前, 写下被测的 Seam 并与用户确认. 不在未确认的 Seam 上写测试. 不可能什么都测, 事先约定 Seam 才能让测试投入落在关键路径和复杂逻辑上, 而不是每个边缘情况.
+**Test only on seams agreed in advance.** Before writing any test, write down the seam under test and confirm it with the user. Do not write tests on unconfirmed seams. Not everything can be tested; agreeing seams in advance keeps the test effort on critical paths and complex logic rather than every edge case.
 
-问: "公开 Interface 是什么, 应当测试哪些 Seam?" 为每个提出的候选 Seam 附一行说明: 它能抓到什么, 抓不到什么.
+Ask: "What is the public Interface, and which seams should be tested?" Give a one-line note for each candidate seam: what it catches, and what it does not catch.
 
-当 Interface 的形状本身存疑 (Module 有多深, Seam 该放哪里, Interface 该暴露什么) 时, 使用 `/codebase-design` Skill 获取词汇. 它是 module, interface, depth, seam, adapter, leverage 和 locality 这些术语的共同来源, 是用来查阅的参考, 不是要运行的会话.
+When the shape of the Interface itself is in doubt (how deep a module is, where a seam should be, what the Interface should expose), use the `/codebase-design` Skill for vocabulary. It is the shared source for the terms module, interface, depth, seam, adapter, leverage and locality; it is a reference to consult, not a session to run.
 
 ## Anti-patterns
 
-- **与实现耦合**: mock 内部协作者, 测试私有方法, 或通过旁路验证 (查询数据库而不是使用 Interface). 判断迹象: 重构时测试坏了, 行为却没变.
-- **同义反复**: 断言按代码的算法重新计算期望值 (`expect(add(a, b)).toBe(a + b)`, 以同样方式手工推导的快照, 与自身相等的常量), 因此天然通过, 永远不会与代码不一致. 期望值必须来自独立的真实来源: 已知正确的字面量, 手算示例, 规格.
-- **水平切片**: 先写完所有测试, 再写完所有实现. 批量测试验证的是 _想象出来的_ 行为: 你测的是事物的 _形状_, 不是面向用户的行为, 测试对真实变化变得不敏感, 并且在理解实现之前就承诺了测试结构. 改用 **垂直切片**: 一个测试 → 一个实现 → 重复, 每个测试都是一颗 **曳光弹** (tracer bullet), 回应上一个周期教给你的东西.
+- **Coupling to implementation**: mocking internal collaborators, testing private methods, or verifying through a side channel (querying the database instead of using the Interface). Sign: the test breaks when you refactor, though the behaviour did not change.
+- **Tautology**: the assertion recomputes the expected value the way the code does (`expect(add(a, b)).toBe(a + b)`, a snapshot derived by hand the same way, a constant equal to itself), so it always passes and never disagrees with the code. The expected value must come from an independent source: a known-correct literal, a hand-computed example, or the specification.
+- **Horizontal slicing**: writing all the tests first, then all the implementation. Batch tests verify _imagined_ behaviour: you test the _shape_ of things, not user-facing behaviour, the tests become insensitive to real change, and you commit to a test structure before understanding the implementation. Use **vertical slices** instead: one test → one implementation → repeat, each test a **tracer bullet** that responds to what the previous cycle taught you.
 
 ## Rules of the loop
 
-- **先红后绿.** 先写失败的测试, 再只写刚好能通过它的代码. 不要预判未来的测试, 也不要添加推测性的功能.
-- **一次一个切片.** 每个周期一个 Seam, 一个测试, 一个最小实现.
-- **重构不属于这个循环.** 它属于审核阶段 (见 `code-review` Skill), 不属于红 → 绿的实现周期.
+- **Red before green.** Write the failing test first, then only the code that just makes it pass. Do not anticipate future tests or add speculative features.
+- **One slice at a time.** One seam, one test, one minimal implementation per cycle.
+- **Refactoring is not part of this loop.** It belongs to the review stage (see the `code-review` Skill), not to the red → green implementation cycle.

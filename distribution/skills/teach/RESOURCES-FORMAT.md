@@ -1,32 +1,32 @@
-# RESOURCES.md 格式
+# RESOURCES.md format
 
-`RESOURCES.md` 是该主题下精选的可信来源. 讲解所用的知识应取自这里, 而不是参数化猜测. 智慧来自这里列出的社群.
+`RESOURCES.md` is the curated list of trusted sources for this topic. Knowledge used in teaching should come from here, not from parametric guessing. The wisdom comes from the communities listed here.
 
 ## Structure
 
 ```md
-# {主题}资源
+# {Topic} resources
 
 ## Knowledge
 
-- [书: _The Science and Practice of Strength Training_ — Zatsiorsky & Kraemer](https://example.com)
-  力量训练编排与适应的基础文本. 用于: 周期化, 恢复, 强度区间相关的一切.
-- [文章: "How Much Should I Train?" — Greg Nuckols (Stronger By Science)](https://example.com)
-  对训练量界标的循证综述. 用于: 每个肌群的每周组数目标.
+- [Book: _The Science and Practice of Strength Training_ — Zatsiorsky & Kraemer](https://example.com)
+  Foundational text on how strength training is organized and how the body adapts. Use for: periodization, recovery, anything about intensity zones.
+- [Article: "How Much Should I Train?" — Greg Nuckols (Stronger By Science)](https://example.com)
+  Evidence-based review of volume benchmarks. Use for: weekly set targets per muscle group.
 
 ## Wisdom (Communities)
 
 - [r/weightroom](https://reddit.com/r/weightroom)
-  高信号子版块, 管理上抵制 "健身房迷信". 用于: 计划点评, 平台期排查.
-- 本地: {健身房名称}周二力量课
-  用于: 对动作的实时指导反馈.
+  High-signal subreddit that resists "gym folklore". Use for: program reviews, plateau troubleshooting.
+- Local: {gym name} Tuesday strength class
+  Use for: real-time coaching feedback on technique.
 ```
 
 ## Rules
 
-- **只收高可信来源.** 优先一手资料, 公认专家, 同行评审的工作和管理严格的社群. 把营销包装成教育的资源不要收.
-- **每条都要注释.** 三个月后一个光秃秃的链接毫无用处. 加一行: 涵盖什么, 何时查阅.
-- **按 Knowledge / Wisdom 分组.** 与 `./SKILL.md` 中的理念一致. 一个资源只出现在一组也可以.
-- **明确暴露缺口.** 使命需要的某个领域没有好资源时, 写一个 `## Gaps` 章节列出缺什么, 推动后续搜索.
-- **毫不留情地修剪.** 被证明有误, 肤浅或偏离使命的资源要删除, 不要埋没. 五个锋利的来源胜过三十个平庸的.
-- **记录社群偏好.** 用户选择不加入社群时, 在此注明, 避免后续会话反复建议.
+- **Accept only high-trust sources.** Prefer primary material, recognized experts, peer-reviewed work and communities with strict moderation. Do not add resources that dress marketing up as education.
+- **Annotate every entry.** A bare link is useless three months later. Add one line: what it covers and when to consult it.
+- **Group by Knowledge / Wisdom.** This matches the philosophy in `./SKILL.md`. A resource may appear in only one group.
+- **Expose gaps openly.** When the mission needs an area that has no good resource, add a `## Gaps` section listing what is missing, to drive later searches.
+- **Prune ruthlessly.** Remove resources that prove wrong, shallow or off-mission; do not let them pile up. Five sharp sources beat thirty mediocre ones.
+- **Record community preferences.** When the user chooses not to join a community, note it here so later sessions do not keep suggesting it.

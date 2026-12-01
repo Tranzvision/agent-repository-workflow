@@ -1,46 +1,46 @@
-# 关联和分发
+# Association and distribution
 
-此阶段用于关联一个 Application Source Issue 和一个 Module 实施 issue, 并按依赖顺序发布生成的记录.
+This stage associates one Application Source Issue with one Module implementation issue, and publishes the generated records in dependency order.
 
 ## Prepare the pair
 
-在两个仓库中分别创建一个普通 issue. 关联前必须满足以下条件:
+Create one ordinary issue in each of the two repositories. Before associating, the following must hold:
 
-- 两个 issue 都处于非终态, 并具有相同的 `Status:`.
-- 两个仓库中的预期 issue 字节已经审查并暂存, 使 Git 索引成为恢复基线.
-- 每个已配置的 Module 都位于 `application.submoduleDistributionBranch`.
-- 可能被关联操作归一化的 effort 不包含未暂存或未跟踪的内容.
+- Both issues are in a non-terminal state and have the same `Status:`.
+- The expected issue bytes in both repositories have been reviewed and staged, so the Git index is the recovery baseline.
+- Every configured Module is on `application.submoduleDistributionBranch`.
+- Efforts that the association operation may normalise contain no unstaged or untracked content.
 
-在 Application 类型仓库中运行:
+Run in the Application-type repository:
 
 ```text
 arw application associate issue:<application-effort-number>:<application-issue-number> issue:<module-name>:<module-effort-number>:<module-issue-number>
 ```
 
-命令会先分析所有已配置的 Module, 再执行以下操作:
+The command first analyses all configured Modules, then performs these operations:
 
-- 在 Application 端写入 `Module implementation issue:`, 在 Module 端写入 `Application source issue:`.
-- 可能归一化受影响的阻断项引用.
-- 成功后使替换内容保持未暂存状态.
+- Writes `Module implementation issue:` on the Application side and `Application source issue:` on the Module side.
+- May normalise the affected blocker references.
+- On success, leaves the replaced content unstaged.
 
-命令不执行 Git 暂存, 提交或推送, 这些操作由 Main Agent 在用户审查后另行完成.
+The command does not stage, commit or push. Main Agent does these separately after the user has reviewed the result.
 
-发布关联后, 任何一方都不得更改关联字段, 也不得建议更换关联目标. Application Source Issue 不是本地实施 issue. 同步操作负责镜像 Application Source Issue 的状态和 `Downstream changes`.
+Once the association is published, neither side may change the association fields or suggest a different association target. The Application Source Issue is not a local implementation issue. The synchronisation operation is responsible for mirroring the status and `Downstream changes` of the Application Source Issue.
 
 ## Publish in dependency order
 
-用户审查完整的关联结果后:
+After the user has reviewed the complete association result:
 
-1. 在每个受影响的 Module 类型仓库中暂存并提交已批准的关联文件.
-2. 获取单独的推送授权, 并把这些提交推送到已配置的 Module 远程仓库和分发分支.
-3. 验证远程分支包含每个 Module 提交.
-4. 在 Application 类型仓库中审查并暂存 Application issue 的替换内容和受影响的子模块 gitlink.
-5. 只通过普通提交工作流提交 Application 类型仓库中的结果.
+1. Stage and commit the approved association files in each affected Module-type repository.
+2. Obtain separate push authorisation, and push those commits to the configured Module remote and distribution branch.
+3. Verify that the remote branch contains each Module commit.
+4. In the Application-type repository, review and stage the replaced Application issue content and the affected submodule gitlinks.
+5. Commit the Application-type repository's result only through the ordinary commit workflow.
 
-如果所有已配置的 Module 必须一起切换分支, 使用:
+If all configured Modules must switch branch together, use:
 
 ```text
 arw submodule switch-branch <branch>
 ```
 
-用户可以使用简写 `arw ssb <branch>`. 命令要求每个 Module 具有干净的工作树和 Git 索引. 它会预检每个 Module, 不获取远程更新, 并在切换或恢复失败时报告最终分支和提交状态.
+Users may use the shorthand `arw ssb <branch>`. The command requires each Module to have a clean working tree and Git index. It pre-checks every Module, does not fetch remote updates, and reports the final branch and commit state when a switch or recovery fails.

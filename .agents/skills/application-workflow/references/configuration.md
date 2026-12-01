@@ -1,33 +1,33 @@
-# 配置
+# Configuration
 
-只在用户明确调用 `application-workflow`, 并明确请求初始化或设置 Application 类型仓库的配置后, 才使用此阶段.
+Use this stage only after the user explicitly invokes `application-workflow` and explicitly asks to initialise or set up the configuration of an Application-type repository.
 
 ## Repository role
 
-Application 类型仓库的根 `arw.config.json` 包含完整的 `application` 对象. 没有该对象的仓库属于 `module` 类型. 角色映射见 `../SKILL.md`.
+The root `arw.config.json` of an Application-type repository contains a complete `application` object. A repository without that object is of the `module` type. For the role mapping, see `../SKILL.md`.
 
 ## Required configuration
 
-按以下要求准备由用户维护的 `arw.config.json`:
+Prepare the user-maintained `arw.config.json` to these requirements:
 
 - `configVersion: 2`.
-- `application.name`, 使用小写字母, 数字和连字号.
-- `application.submoduleRemote` 和 `application.submoduleDistributionBranch`.
-- `application.modules`, 包含 Module 类型仓库的唯一名称, 以及相对于仓库根目录的唯一安全路径, 任意两个路径不得相同或互相包含.
-- `application.jira.baseUrl`, `projectKey`, `issueType`, `candidateStatus`, `acceptedStatus` 和 `completedStatus`.
+- `application.name`, using lowercase letters, digits and hyphens.
+- `application.submoduleRemote` and `application.submoduleDistributionBranch`.
+- `application.modules`, containing the unique names of the Module-type repositories, and for each a unique safe path relative to the repository root. No two paths may be equal or contain one another.
+- `application.jira.baseUrl`, `projectKey`, `issueType`, `candidateStatus`, `acceptedStatus` and `completedStatus`.
 
-不得在上述配置文件中存储认证信息. 除打开浏览器外, JIRA 操作的令牌读取方式见 `./jira-acceptance.md`.
+Do not store credentials in the configuration file above. For how JIRA operations read their token, apart from opening the browser, see `./jira-acceptance.md`.
 
 ## Setup boundary
 
-创建或更改配置前, 先向用户解释建议的内容, 并请求仓库规则要求的写文件授权.
+Before creating or changing the configuration, explain the proposed content to the user and request the file-write authorisation the repository rules require.
 
-配置请求不授权运行 `arw workflow init`. 只有初始化自身的要求和授权都已满足后, 才运行该命令.
+A configuration request does not authorise running `arw workflow init`. Run that command only after the requirements and authorisation for initialisation itself are met.
 
-对已初始化的 Application 类型仓库, 以下命令只读验证现有配置, 且不访问 JIRA:
+For an Application-type repository that is already initialised, the following command verifies the existing configuration read-only, and does not access JIRA:
 
 ```text
 arw workflow verify
 ```
 
-配置验证通过不能证明已配置的远程仓库, 分支或子模块确实存在. 在依赖这些事实的生命周期操作前, 单独检查它们.
+Passing configuration verification does not prove that the configured remotes, branches or submodules actually exist. Check those facts separately before any lifecycle operation that depends on them.

@@ -1,46 +1,46 @@
-# 何时 Mock
+# When to mock
 
-只在 **系统边界** 处 mock:
+Mock only at **system boundaries**:
 
-- 外部 API (支付, 邮件等)
-- 数据库 (有时, 优先用测试数据库)
-- 时间/随机性
-- 文件系统 (有时)
+- External APIs (payments, email, etc.)
+- Databases (sometimes; prefer a test database where possible)
+- Time and randomness
+- The file system (sometimes)
 
-不要 mock:
+Do not mock:
 
-- 你自己的类/模块
-- 内部协作者
-- 任何你能控制的东西
+- Your own classes/modules
+- Internal collaborators
+- Anything you control
 
-## Designing for Mockability
+## Designing for mockability
 
-在系统边界处, 设计易于 mock 的 Interface:
+At system boundaries, design Interfaces that are easy to mock:
 
-**1. 使用依赖注入**
+**1. Use dependency injection**
 
-把外部依赖传进来, 而不是在内部创建 (见 `../codebase-design/SKILL.md` 的 Designing for testability 节第 1 条).
+Pass external dependencies in, rather than creating them inside (see point 1 of the Designing for testability section of `../codebase-design/SKILL.md`).
 
-**2. 优先 SDK 风格的 Interface, 而不是通用的 fetcher**
+**2. Prefer SDK-style Interfaces over a generic fetcher**
 
-为每个外部操作创建专门的函数, 而不是一个带条件逻辑的通用函数:
+Create a dedicated function for each external operation, rather than one generic function with conditional logic:
 
 ```typescript
-// GOOD: 每个函数都可以独立 mock
+// GOOD: each function can be mocked independently
 const api = {
   getUser: (id) => fetch(`/users/${id}`),
   getOrders: (userId) => fetch(`/users/${userId}/orders`),
   createOrder: (data) => fetch('/orders', { method: 'POST', body: data }),
 };
 
-// BAD: mock 时需要在 mock 内部写条件逻辑
+// BAD: the mock needs conditional logic inside it
 const api = {
   fetch: (endpoint, options) => fetch(endpoint, options),
 };
 ```
 
-SDK 方式意味着:
-- 每个 mock 只返回一种特定形状
-- 测试准备中没有条件逻辑
-- 更容易看出某个测试用到了哪些端点
-- 每个端点各自具备类型安全
+The SDK style means:
+- Each mock returns one specific shape
+- No conditional logic in test setup
+- Easier to see which endpoints a test uses
+- Each endpoint is individually type-safe

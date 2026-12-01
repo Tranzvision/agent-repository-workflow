@@ -1,30 +1,30 @@
 ---
-description: 协调 Application 类型仓库, Module 类型仓库和 JIRA 中的任务, 并保留显式授权边界.
+description: Coordinate tasks across Application-type repositories, Module-type repositories and JIRA, keeping explicit authorisation boundaries.
 name: application-workflow
 disable-model-invocation: true
 ---
 
-# Application 工作流
+# Application workflow
 
-普通 Application 操作的前提是当前仓库的 `arw.config.json` 包含完整且有效的 `application` 对象. 只有用户明确请求配置 Application 类型仓库时, 才能在该对象存在前使用配置指引. 配置指引不授权写入 `arw.config.json` 或运行 `arw workflow init`.
+Normal Application operations require the current repository's `arw.config.json` to contain a complete, valid `application` object. Only when the user explicitly asks to configure an Application-type repository may the configuration guide be used before that object exists. The configuration guide does not authorise writing `arw.config.json` or running `arw workflow init`.
 
-仓库类型决定当前仓库采用的工作流角色:
+The repository type determines the workflow role the current repository takes:
 
-- `application` 类型仓库使用 Application Leader 角色.
-- `module` 类型仓库使用 Application Member 角色.
+- An `application` repository uses the Application Leader role.
+- A `module` repository uses the Application Member role.
 
-ARW 验证仓库状态和命令输入, 不验证操作仓库的人员身份, 也不把某个人固定绑定到上述角色.
+ARW validates repository state and command input. It does not validate the identity of the person operating the repository, and it does not bind a person to the roles above.
 
-本技能说明完整工作流, 不授予任何操作权限. 文件写入, Git 暂存, 提交, 推送, JIRA 写入, 浏览器动作和其他外部影响, 都需要仓库规则要求的相应授权.
+This skill describes the complete workflow and grants no operating permission. File writes, Git staging, commits, pushes, JIRA writes, browser actions and other external effects each need the authorisation the repository rules require.
 
 ## Lifecycle routing
 
-- 配置或初始化 Application 类型仓库时, 阅读 `./references/configuration.md`.
-- 检查 JIRA 候选任务, 为选中的任务创建并发布 Application effort, 然后在 JIRA 中接受该任务时, 阅读 `./references/jira-acceptance.md`.
-- 创建 issue 后, 建立并发布跨仓库关联时, 阅读 `./references/association-and-distribution.md`.
-- 发布 issue 后, 修正 Module 类型仓库中 issue 的受保护内容时, 阅读 `./references/module-correction.md`.
-- 在 Application 类型仓库中收敛每个已配置的 Module 类型仓库, 并同步已分发 issue 的当前状态时, 阅读 `./references/synchronization.md`.
-- 验证 Application effort 的完成状态并将结果同步到 JIRA 时, 阅读 `./references/jira-completion.md`.
-- 遇到部分完成或结果不确定的操作时, 阅读 `./references/recovery.md`.
+- To configure or initialise an Application-type repository, read `./references/configuration.md`.
+- To check JIRA candidate tasks, create and publish the Application effort for a selected task, and then accept that task in JIRA, read `./references/jira-acceptance.md`.
+- After an issue is created, to establish and publish cross-repository associations, read `./references/association-and-distribution.md`.
+- After an issue is published, to correct the protected content of an issue in a Module-type repository, read `./references/module-correction.md`.
+- To converge each configured Module-type repository from an Application-type repository and synchronise the current state of distributed issues, read `./references/synchronization.md`.
+- To verify the completion state of an Application effort and sync the result to JIRA, read `./references/jira-completion.md`.
+- When an operation is partly complete or its outcome is uncertain, read `./references/recovery.md`.
 
-只读取当前生命周期阶段需要的引用文档. 行动前遵循所有适用的仓库规则.
+Read only the reference documents the current lifecycle stage needs. Before acting, follow every applicable repository rule.

@@ -1,47 +1,47 @@
-# ADR 格式
+# ADR format
 
-ADR 位于 `docs/adr/`, 并使用连续编号: `0001-slug.md`, `0002-slug.md` 等.
+ADRs live in `docs/adr/` and use sequential numbers: `0001-slug.md`, `0002-slug.md`, and so on.
 
-仅在首次需要 ADR 时按需创建 `docs/adr/` 目录.
+Create the `docs/adr/` directory only when the first ADR is needed.
 
 ## Template
 
 ```md
-# {决策的简短标题}
+# {Short title of the decision}
 
-{用一到三句话说明: 上下文是什么, 做出了什么决定, 以及原因.}
+{One to three sentences: the context, the decision that was made, and why.}
 ```
 
-仅此而已. ADR 可以只有一个段落. 它的价值在于记录*做出了*什么决定及其*原因*, 而不是填满各个章节.
+That is all. An ADR can be a single paragraph. Its value is recording what decision was _made_ and _why_, not filling in sections.
 
 ## Optional sections
 
-只在确实能增加价值时加入以下章节. 大多数 ADR 都不需要它们.
+Add the following sections only when they add real value. Most ADRs do not need them.
 
-- **Status** 前置元数据 (`proposed | accepted | deprecated | superseded by ADR-NNNN`) - 在重新审视决策时有用
-- **Considered Options** - 只在被否决的替代方案值得保留时加入
-- **Consequences** - 只在需要指出不明显的下游影响时加入
+- **Status** front matter (`proposed | accepted | deprecated | superseded by ADR-NNNN`) - useful when the decision is revisited
+- **Considered Options** - add only when the rejected alternatives are worth keeping
+- **Consequences** - add only when a non-obvious downstream impact needs to be stated
 
 ## Numbering
 
-扫描 `docs/adr/`, 找到已有的最大编号并加一.
+Scan `docs/adr/` for the highest existing number and add one.
 
 ## When to offer an ADR
 
-必须同时满足以下三项:
+All three conditions must hold:
 
-1. **难以撤销** - 日后改变主意的代价不可忽略.
-2. **没有上下文就会令人意外** - 未来读者看着代码会问: "他们为什么这样做?"
-3. **真实取舍的结果** - 存在真正的替代方案, 并因具体理由选定其中一个.
+1. **Hard to reverse** - the cost of changing one's mind later is not negligible.
+2. **Surprising without context** - a future reader looking at the code will ask: "Why did they do it this way?"
+3. **The result of a real trade-off** - real alternatives existed, and one was chosen for specific reasons.
 
-如果决策容易撤销, 不创建 ADR, 因为以后只需撤销它. 如果它并不令人意外, 没有人会追问原因. 如果不存在真实替代方案, 除了"我们采用了显而易见的方案"以外, 就没有需要记录的内容.
+If the decision is easy to reverse, do not create an ADR, since it can simply be reversed later. If it is not surprising, nobody will ask why. If no real alternative existed, there is nothing to record beyond "we used the obvious option".
 
 ### What qualifies
 
-- **架构形态.** "我们使用单一仓库." "写入模型采用事件溯源, 读取模型投影到 Postgres."
-- **上下文之间的集成模式.** "订单和计费通过领域事件通信, 而不使用同步 HTTP."
-- **具有锁定效应的技术选择.** 数据库, 消息总线, 认证提供方, 部署目标. 不包括每个库, 只包括需要一个季度才能替换的选择.
-- **边界和范围决策.** "客户数据由客户上下文拥有; 其他上下文只能通过 ID 引用它." 明确的否定与肯定同样有价值.
-- **有意偏离显而易见的路径.** "由于 X, 我们使用手写 SQL, 而不使用 ORM." 包括任何合理读者会预期相反做法的情形. 这些记录可避免下一位工程师"修复"本来有意做出的选择.
-- **代码中不可见的约束.** "由于合规要求, 我们不能使用 AWS." "由于合作方 API 合同, 响应时间必须低于 200 ms."
-- **否决原因不明显的替代方案.** 如果因细微理由考虑 GraphQL 后选择 REST, 记录它, 否则六个月后会有人再次建议 GraphQL.
+- **Architectural shape.** "We use a single repository." "The write model is event-sourced; the read model is projected to Postgres."
+- **Integration patterns between contexts.** "Ordering and Billing communicate through domain events, not synchronous HTTP."
+- **Technology choices that lock you in.** Databases, message buses, auth providers, deployment targets. Not every library, only choices that would take a quarter to replace.
+- **Boundary and scope decisions.** "Customer data is owned by the Customer context; other contexts reference it only by ID." Explicit negatives are as valuable as positives.
+- **Deliberate departures from the obvious path.** "We use hand-written SQL instead of an ORM because of X." Include any case where a reasonable reader would expect the opposite. These records stop the next engineer from "fixing" a choice that was made on purpose.
+- **Constraints not visible in the code.** "We cannot use AWS because of compliance requirements." "Response time must stay under 200 ms because of the partner API contract."
+- **Rejected alternatives whose reasons are not obvious.** If GraphQL was considered and REST chosen for a subtle reason, record it, or six months later someone will propose GraphQL again.

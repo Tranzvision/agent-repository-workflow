@@ -1,72 +1,72 @@
 ---
-description: 将计划, 规范或当前对话拆分为一组纵向切片 issue, 每项声明阻断关系并写入当前 effort 的 issues 目录.
+description: Split a plan, spec or the current conversation into a set of vertical-slice issues, each declaring its blocking relations, and write them into the current effort's issues directory.
 name: to-tickets
 disable-model-invocation: true
 ---
 
-# 任务拆分
+# Ticket splitting
 
-将计划, 规范或当前对话拆分为一组纵向切片 issue, 每项声明阻断它的其他 issue. 编写前遵循 `docs/agents/subagent-allocation.md` 与 `docs/agents/agent-writes.md`.
+Split a plan, spec or the current conversation into a set of vertical-slice issues, each declaring which other issues block it. Before writing, follow `docs/agents/subagent-allocation.md` and `docs/agents/agent-writes.md`.
 
 ## Process
 
 ### 1. Gather context
 
-使用已在对话中的信息. 用户传入 spec 或 issue 路径时, 读取其完整正文.
+Use the information already in the conversation. When the user passes a spec or issue path, read its full body.
 
 ### 2. Explore the codebase
 
-尚未探索代码库时, 调查当前代码状态. issue 标题和正文使用项目术语表词汇, 并遵循所涉区域的 ADR. 先安排使实现更容易的预先重构, 再安排其余切片.
+If you have not yet explored, investigate the current state of the codebase. Use the project glossary vocabulary in issue titles and bodies, and follow the ADRs of the areas involved. Schedule any preparatory refactoring that makes the implementation easier before the remaining slices.
 
 ### 3. Draft vertical slices
 
-- 每个切片覆盖数据模式, API, UI 和测试等各层的一条狭窄且完整的路径, 而不是只覆盖单层.
-- 已完成切片可以独立演示或验证, 并适合在一个新的上下文窗口内完成.
-- 粒度宁粗勿细. 每个实施 issue 都有自己的 Spec Readiness 与提交审核开销 (只改规则和文档的 issue 除外, 行为保持重构 issue 没有 Spec Readiness 开销, 见 `implement` Skill), 太小的 issue 让审核开销超过改动本身. 合并规则见 `docs/agents/agent-writes.md` 的 Issue concurrency 节; 只在超出一个上下文窗口, 或确需独立验证与独立回退时才拆开.
+- Each slice covers one narrow but complete path through every layer (data schema, API, UI and tests), not only a single layer.
+- A completed slice can be demonstrated or verified on its own and fits within one new context window.
+- Prefer coarse granularity over fine. Every implementation issue carries its own Spec Readiness and commit review overhead (except issues that only change rules and docs; a behaviour-preserving refactoring issue has no Spec Readiness overhead, see the `implement` Skill). An issue that is too small makes the review overhead exceed the change itself. Merge rules are in the Issue concurrency section of `docs/agents/agent-writes.md`; split only when the work exceeds one context window, or when it must be verified or rolled back independently.
 
-为每个 issue 给出其阻断关系, 即必须先完成的其他 issue. 没有阻断项的 issue 可以立即开始.
+For each issue, state its blocking relations: the other issues that must be completed first. An issue with no blockers can start immediately.
 
-大范围重构是纵向切片的例外. 一次机械改动, 如重命名列或改变共享标识符的类型, 可能同时破坏遍布代码库的大量调用点, 使任何单个纵向切片都无法通过测试. 此时按以下顺序安排:
+Large-scope refactoring is the exception to vertical slicing. A single mechanical change, such as renaming a column or changing the type of a shared identifier, may break a large number of call sites across the codebase at once, so that no single vertical slice can pass its tests. In that case schedule the work in this order:
 
-1. 扩展: 加入新形式并保留旧形式, 保证现有调用不受影响.
-2. 迁移: 按影响范围分批迁移调用点, 例如按包或目录分批. 每批一个 issue, 依赖扩展步骤, 利用仍保留的旧形式使每批都能通过 `validation` Skill 要求的验证.
-3. 收缩: 用一个依赖全部迁移批次的 issue, 在没有调用方使用旧形式后删除它.
+1. Expand: add the new form and keep the old form, so existing calls are unaffected.
+2. Migrate: migrate call sites in batches by impact area, for example by package or directory. Each batch is one issue that depends on the expand step, and it uses the old form that is still present so that each batch can pass the verification required by the `validation` Skill.
+3. Contract: one issue that depends on all migration batches deletes the old form once no caller uses it.
 
-如果某批迁移无法单独通过验证, 把它与相邻批次合并为一个 issue, 而不是推迟到最后一起验证.
+If a migration batch cannot pass verification on its own, merge it with the adjacent batch into one issue rather than deferring all verification to the end.
 
 ### 4. Confirm with the user
 
-以编号列表展示拟议拆分. 每个 issue 说明:
+Show the proposed split as a numbered list. For each issue, state:
 
-- **Title**: 简短描述标题.
-- **Blocked by**: 必须先完成的 issue.
-- **What it delivers**: 从用户视角交付的端到端行为.
+- **Title**: a short descriptive title.
+- **Blocked by**: the issues that must be completed first.
+- **What it delivers**: the end-to-end behaviour delivered, from the user's perspective.
 
-询问用户粒度是否合适, 每条阻断关系是否确实阻断该 issue, 是否应合并或拆分. 迭代直到用户批准拆分.
+Ask whether the granularity is right, whether each blocking relation really blocks that issue, and whether any issues should be merged or split. Iterate until the user approves the split.
 
 ### 5. Write the issues
 
-issue 写入对话已建立的 effort; 需要新 effort 时按 `issue-tracking` Skill 创建. 每项一个文件, 路径, 编号和结构遵循 `issue-tracking` Skill, 按依赖顺序编号. 正文使用中文, H1 为中文标题, 下列 H2 保持英文, 内容避免 `../to-spec/SKILL.md` 所禁止的文件路径和代码片段.
+Write the issues into the effort the conversation has already established; when a new effort is needed, create it per the `issue-tracking` Skill. Each issue is one file; its path, number and structure follow the `issue-tracking` Skill, numbered in dependency order. The H1 is a descriptive title in the user's document language; the H2 headings below stay in English, and the body avoids the file paths and code snippets that `../to-spec/SKILL.md` prohibits.
 
 ```markdown
-# <issue 标题>
+# <issue title>
 
 Status: ready-for-agent
 
 ## What to build
 
-从用户视角说明此 issue 实现的端到端行为, 不按实现层次罗列.
+Describe the end-to-end behaviour this issue implements, from the user's perspective, not as a list of implementation layers.
 
 ## Acceptance criteria
 
-- [ ] 标准 1
-- [ ] 标准 2
+- [ ] Criterion 1
+- [ ] Criterion 2
 
 ## Blocked by
 
-- <编号> - <标题>
+- <number> - <title>
 ```
 
-没有阻断项时 `## Blocked by` 准确写 `- None - can start immediately`.
+When there are no blockers, `## Blocked by` says exactly `- None - can start immediately`.
 
-`## What to build` 和验收标准的写法 (写到最终状态, 对照用户原话) 见 `../issue-tracking/SKILL.md` 的 Issue structure 节.
+For how to write `## What to build` and the acceptance criteria (written to the final state, checked against the user's own words), see the Issue structure section of `../issue-tracking/SKILL.md`.

@@ -1,35 +1,35 @@
-# GLOSSARY.md 格式
+# GLOSSARY.md format
 
-`GLOSSARY.md` 是本教学工作区的规范语言, 所有讲解, 练习和学习记录都应遵守其术语. 构建术语表本身就是学习的一部分: 把概念压缩成精炼的定义, 证明用户理解了它.
+`GLOSSARY.md` is the canonical language of this learning workspace. All explanations, exercises and learning records must follow its terms. Building the glossary is itself part of learning: compressing a concept into a precise definition shows the user has understood it.
 
 ## Structure
 
 ```md
-# {主题}术语表
+# {Topic} glossary
 
-{一两句话说明本术语表涵盖的主题.}
+{One or two sentences on what this glossary covers.}
 
 ## Terms
 
-**肌肥大**:
-重复训练中, 由机械张力和代谢压力驱动的肌肉增长.
-_避免使用_: 增肌, 变大块
+**Hypertrophy**:
+Muscle growth from repeated training, driven by mechanical tension and metabolic stress.
+_Avoid_: bulking up, getting big
 
-**渐进超负荷**:
-随时间系统地提高肌肉承受的要求, 通过负荷, 容量或强度.
-_避免使用_: 更用力, 升级
+**Progressive overload**:
+Systematically raising the demand placed on a muscle over time, through load, volume or intensity.
+_Avoid_: lifting harder, leveling up
 
-**RPE (主观用力程度)**:
-对一组动作感觉有多费力的 1-10 自评, 10 为力竭, 8 表示还剩两次.
-_避免使用_: 用力评分, 强度评级
+**RPE (rate of perceived exertion)**:
+A 1-10 self-rating of how hard a set felt, where 10 is failure and 8 means two reps left in reserve.
+_Avoid_: effort score, intensity rating
 ```
 
 ## Rules
 
-- **用户理解了才加入术语.** 术语表记录压缩后的知识, 不是供用户学习的词典. 用户刚接触某概念时, 等他能正确使用后再收入.
-- **有主见.** 同一概念有多个词时, 选最好的一个, 其余列为应避免的别名, 语言就是这样被压缩的.
-- **定义要精炼.** 一两句话, 定义术语是什么, 不写它做什么或怎么做.
-- **定义中使用术语表自己的术语.** 术语一旦收入, 处处优先使用, 包括在其他定义内部, 这会让复杂术语日后更易掌握.
-- **自然形成聚类时用小标题分组** (如 `## Anatomy`, `## Programming`), 术语本身连贯时平铺即可.
-- **明确标注歧义.** 术语在更广的领域中用法宽松时, 写明本工作区的取舍: "在本工作区中, 'set' 始终指正式组, 热身另行记录."
-- **随理解加深而修订.** 用户第一周写的定义到第六周可能是错的, 原地更新, 不留过时条目.
+- **Add a term only once the user understands it.** The glossary holds compressed knowledge, not a dictionary for the user to study. Wait until the user uses a concept correctly before adding it.
+- **Take a stance.** When several words name one concept, pick the best one and list the others as aliases to avoid. This is how language gets compressed.
+- **Keep definitions tight.** One or two sentences that say what the term _is_, not what it _does_ or how to do it.
+- **Use the glossary's own terms inside definitions.** Once a term is in, prefer it everywhere, including inside other definitions. This makes complex terms easier to master later.
+- **Group terms under subheadings when natural clusters appear** (for example `## Anatomy`, `## Programming`). A flat list is enough when the terms form one coherent area.
+- **Flag ambiguity explicitly.** When a term is used loosely in the wider field, state this workspace's choice: "In this workspace, 'set' always means a working set; warm-ups are recorded separately."
+- **Revise as understanding deepens.** A definition the user wrote in week one may be wrong by week six. Update it in place; do not leave outdated entries behind.

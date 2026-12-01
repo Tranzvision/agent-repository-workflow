@@ -1,14 +1,14 @@
-# 结论复用与复审
+# Result reuse and re-review
 
-没有未解决问题且同时满足以下条件时, 复用一个轴完整的通过结果, 不调用 Reviewer:
+When no problem is open and the following conditions hold, reuse a fully passed result of an axis and do not call the Reviewer:
 
-- 该轴实际依赖的比较内容, 关联代码上下文, 授权, 适用 Agent 指令和已完成验证事实与其受审版本相同; Completion records 节和 `../issue-tracking/SKILL.md` 的 Issue record sections 节的机械核对差异除外. 只改变治理要求而不涉及 Standards 的候选, 规则或上下文时, 保留 Standards 结果. 不按文档路径或名称猜测依赖.
-- 没有新的失败或相反证据削弱已有结论.
+- The comparison content, the related code context, the authorisation, the applicable Agent instructions and the completed verification facts that the axis actually depends on are the same as in the reviewed version. The only exception is the mechanical check difference in the Completion records section and the Issue record sections of `../issue-tracking/SKILL.md`. For a candidate, rule or context that changes only the governance requirements and not the Standards, keep the Standards result. Do not guess dependencies from document paths or names.
+- No new failure or contrary evidence weakens the existing conclusion.
 
-需要新判断时只对受影响的轴复审: 准备新的空报告, 按 `docs/agents/reviewer.md` 的 Re-review 节交付变化及影响范围和该 Reviewer 的前轮报告, 用同一身份经 `reviewer-launch` 的 `followup_task` 复用原线程. 先前问题和修复位置只提示需要核对之处, 不替代当前证据. 重复提交请求或再次记录未变候选不使结果失效; 缺失或不完整结果不能证明覆盖.
+When a new judgement is needed, re-review only the affected axis: prepare a new empty report, deliver the change, its scope of impact and the previous round's report of that Reviewer according to the Re-review section of `docs/agents/reviewer.md`, and reuse the original thread with the same identity through `followup_task` of `reviewer-launch`. Previous problems and fix locations only point out what must be checked; they do not replace current evidence. A repeated submission request, or recording an unchanged candidate again, does not invalidate the result; a missing or incomplete result cannot prove coverage.
 
-审查期间 Main Agent 可以读取绑定报告的中途结果, 对需要处理的问题独立核对后再请求必要的用户决定 (按 `docs/agents/subagent-findings.md`). 每条结论只适用于其受审版本.
+During a review, the Main Agent may read interim results of the bound report, and independently verify a problem that needs handling before requesting a necessary user decision (according to `docs/agents/subagent-findings.md`). Each conclusion applies only to its reviewed version.
 
 ## Completion records
 
-审查开始前, Main Agent 可以仅根据已经完成的工作设置 `Status: completed` 并勾选已满足的验收项, 不改变其文字. 记录章节按 `../issue-tracking/SKILL.md` 的 Issue record sections 节更新, 其中的成功声明不是独立审核通过. 新要求, 范围变化, 用户例外或验收文字变化不属于完成标记例外.
+Before the review starts, the Main Agent may set `Status: completed` based only on work already finished, and tick the acceptance items that are satisfied, without changing their text. The record sections are updated according to the Issue record sections of `../issue-tracking/SKILL.md`; a success claim in them is not an independent review pass. New requirements, scope changes, user exceptions or changes to the acceptance text are not covered by the completion-marking exception.

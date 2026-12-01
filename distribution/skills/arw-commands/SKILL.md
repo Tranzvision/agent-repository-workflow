@@ -1,11 +1,11 @@
 ---
-description: 编写或运行 `arw` 命令, 查询 issue, map, spec 或后台 Agent 列表, 处理仓库发现, 或在 `arw workflow init` 后执行 Post-init Handoff 审计时使用.
+description: Write or run `arw` commands, query issues, maps, specs or the background Agent list, handle repository discovery, or run the Post-init Handoff audit after `arw workflow init`.
 name: arw-commands
 ---
 
-# ARW 命令
+# ARW commands
 
-在 Agent 编写的输出中使用完整的规范命令. 命令从当前目录发现最近的 Git 工作树根目录, 嵌套仓库绝不回退到外层仓库. 所有命令的退出码 `0` 表示成功或已接受的空操作, `1` 表示发现问题或操作失败, `2` 表示命令用法无效.
+Use the full canonical command form in Agent-written output. A command discovers the nearest Git worktree root from the current directory; a nested repository never falls back to the outer repository. For all commands, exit code `0` means success or an accepted no-op, `1` means a problem was found or the operation failed, and `2` means invalid command usage.
 
 ## Commands
 
@@ -36,26 +36,26 @@ arw commit-audit verify [--non-implementation]
 arw --version
 ```
 
-`--transform-existing-agent-docs` 和 `--orphan-code-map-readmes` 仅在适用时必填, 不适用时省略.
+`--transform-existing-agent-docs` and `--orphan-code-map-readmes` are required only where they apply, and are omitted otherwise.
 
-非交互 `arw workflow init` 要么用 `--reuse-profile`, 要么给出完整 Profile 替换: `--platform`, `--domain-layout` 和三个 `--code-map-*` 必须一起给出, 选项不带值表示空列表, 例如:
+A non-interactive `arw workflow init` either uses `--reuse-profile`, or gives a complete Profile replacement: `--platform`, `--domain-layout` and the three `--code-map-*` options must be given together. An option given without a value means an empty list, for example:
 
 ```text
 arw workflow init --non-interactive --platform codex --platform claude-code --domain-layout single-context --code-map-root --code-map-include --code-map-exclude
 ```
 
-会写入的命令是 `arw workflow init`, `arw workflow update` (不带 `--dry-run`), `arw workflow remove`, `arw text fix`, `arw migrate artifacts`, `arw spec-readiness prepare`, `arw spec-readiness generate`, `arw spec-readiness promote` 和 `arw commit-audit prepare`; 只在相应的独立授权工作流中运行它们. 其余命令只读. `arw migrate artifacts` 只迁移旧版 ARW Artifact 格式. 领取和解决是 ARW Artifact 工作流规则, 不是命令.
+The commands that write are `arw workflow init`, `arw workflow update` (without `--dry-run`), `arw workflow remove`, `arw text fix`, `arw migrate artifacts`, `arw spec-readiness prepare`, `arw spec-readiness generate`, `arw spec-readiness promote` and `arw commit-audit prepare`. Run them only in their own separately authorised workflows. The rest are read-only. `arw migrate artifacts` migrates only the legacy ARW Artifact format. Claiming and resolving are ARW Artifact workflow rules, not commands.
 
-供用户使用的短别名是 `li`, `lm`, `ls` 和 `lba`; Agent 编写的指令使用上面的规范形式.
+The short aliases for users are `li`, `lm`, `ls` and `lba`. Agent-written instructions use the canonical forms above.
 
 ## Command notes
 
-- `arw list issues` 默认返回当前最前沿的 issue. 带参数使用时, 尽量结合 `rg` 等过滤工具验证期望条目或统计条目数 (排除表头和分隔行), 保留 `arw` 自身的退出码和诊断, 并区分过滤未匹配与命令失败. 只有确实需要逐项查看时才返回完整列表. `li`, `lm`, `ls`, `lba` 和 `jl` 默认按 100 列截断名称列 (`Title`, `lba` 为会话标题); 过滤, 计数或读取完整名称时加 `--full | -f`.
-- `arw list background-agents` 只读查询当前用户跨仓库尚未确认退出的后台环境, 不启动管理进程或模型, 也不授予分派或控制权限; 管理进程未运行时显示 `The manager process is not running; ...` 并返回 `0`. `arw background-agent` 是供 Agent 工具连接的机器入口, 不属于面向用户的命令清单; 使用方式见 `reviewer-launch` Skill. 经它启动普通 Agent 时: 普通 Agent 的 `spawn_agent` 须提供含 `model`, `modelProvider`, `reasoningEffort`, `serviceTier` 和 `config` 的 `settings`; 缺失或无效时返回 `background-agent-operation-failed`, 消息为 `Background Agent settings require model, modelProvider, reasoningEffort, serviceTier and config.`. `--wait` 在普通 Agent 的任务回合结束时返回 `<id>:done`.
-- `print` 把原始 ARW Artifact 内容写到标准输出, 诊断写到标准错误; `open` 是供用户使用的便捷操作. 两者只接受本地 `issue:<NNNN>:<NN>`, `map:<NNNN>` 或 `spec:<NNNN>`, 拒绝限定的 issue ID, 不读取其他仓库或 Git 历史.
-- `arw terms check` 使用最近的 Git 仓库根目录和即时模式的工作树, `--strict` 使用发布模式的保留要求; 两者都不写入仓库状态. 默认排除仓库根目录下的 `.scratch/**`; 重复使用 `--include` 只覆盖这一项排除, 仍受 Git 忽略规则, `.arwignore` 和其他通用排除约束. 结果按 `validation` Skill 处理.
-- `arw language inspect` 只分析显式文件或目录中的 Markdown 语言组成, 不判断预期语言. 它递归展开目录, 不受 Git 跟踪状态或 `.arwignore` 限制, 不跟随符号链接, 始终排除 `.git`; 任一目标无效时整次调用失败且不显示部分结果.
+- `arw list issues` returns the current frontier issues by default. When used with arguments, verify the expected entries, or count the entries (excluding the header and separator lines), preferably with a filter tool such as `rg`. Keep `arw`'s own exit code and diagnostics, and distinguish a filter that matched nothing from a failed command. Return the full list only when each item really needs to be inspected. `li`, `lm`, `ls`, `lba` and `jl` truncate the name column to 100 columns by default (`Title`, and the session title for `lba`). When filtering, counting or reading full names, add `--full | -f`.
+- `arw list background-agents` is a read-only query of the background environments of the current user, across repositories, that have not yet been confirmed as exited. It starts no manager process or model, and grants no dispatch or control permission. When the manager process is not running, it prints `The manager process is not running; ...` and returns `0`. `arw background-agent` is the machine entry point for the Agent tool to connect to, not part of the user-facing command list; for how to use it, see the `reviewer-launch` skill. When starting an ordinary Agent through it: the `spawn_agent` of an ordinary Agent must provide `settings` containing `model`, `modelProvider`, `reasoningEffort`, `serviceTier` and `config`. When these are missing or invalid, it returns `background-agent-operation-failed` with the message `Background Agent settings require model, modelProvider, reasoningEffort, serviceTier and config.`. `--wait` returns `<id>:done` when the ordinary Agent's task turn ends.
+- `print` writes the raw ARW Artifact content to standard output and diagnostics to standard error. `open` is the convenience operation for users. Both accept only a local `issue:<NNNN>:<NN>`, `map:<NNNN>` or `spec:<NNNN>`, reject qualified issue IDs, and do not read other repositories or the Git history.
+- `arw terms check` uses the nearest Git repository root and the live worktree; `--strict` uses the release-mode reserved requirements. Neither writes repository state. By default it excludes `.scratch/**` at the repository root. Repeating `--include` overrides only this one exclusion, and it remains subject to Git ignore rules, `.arwignore` and the other general exclusions. Handle the results according to the `validation` skill.
+- `arw language inspect` analyses the Markdown language composition only of the explicit files or directories given, and does not judge the expected language. It expands directories recursively, is not limited by Git tracking state or `.arwignore`, does not follow symbolic links, and always excludes `.git`. If any target is invalid, the whole call fails and shows no partial results.
 
 ## Post-init handoff
 
-`arw workflow init` 成功后, 读取 `./post-init-handoff.md` 并按它审计.
+After `arw workflow init` succeeds, read `./post-init-handoff.md` and audit according to it.

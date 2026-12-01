@@ -1,16 +1,16 @@
-# 机器接口操作
+# Machine operations
 
 ## Machine operations
 
-| 操作 | 用法 |
+| Operation | Usage |
 | --- | --- |
-| `list_agents` | 按 `runId` 观察状态, 原生线程与回合身份, 保留期内的通知, 待处理请求, `cursor`, `completion` 和 `measurement`; 查询不启动审核 |
-| `wait_agent` | `runId`, 已取得的 `cursor` 和可选 `timeout_ms`; 有更新即返回, 超时不代表 Reviewer 失败, 取消等待不停止审核 |
-| `followup_task` | 向可靠原线程交付新一轮完整任务, 更新输入与报告绑定; 原线程已卸载时由管理进程内部恢复后开始新回合 |
-| `send_message` | 向 `runId` 排入消息, 活动回合提供准确 `turnId`; 不唤醒空闲 Reviewer, 回合已变化时处理错误, 不改投替代线程 |
-| `messages` | `runId` 和可选的 `direction`, `limit`, `beforeMessageId`; 回复不确定时据此决定等待, 重发或报告不确定 |
-| `interrupt_agent` | `runId` 与当前 `turnId`; 中断活动工作或结束等待用户的暂停任务, 保留运行环境与原线程 |
+| `list_agents` | Observe status by `runId`: native thread and turn identity, notices within the retention period, pending requests, `cursor`, `completion` and `measurement`. A query does not start a review. |
+| `wait_agent` | `runId`, the `cursor` already obtained, and an optional `timeout_ms`. Returns as soon as there is an update; a timeout does not mean the Reviewer failed, and cancelling the wait does not stop the review. |
+| `followup_task` | Delivers a new complete round of work to a reachable original thread, updating the input and binding the report. If the original thread has been unloaded, the management process restores it internally and starts a new turn. |
+| `send_message` | Queues a message to a `runId`; an active turn requires its exact `turnId`. Does not wake an idle Reviewer. If the turn has changed, handle the error; do not redirect to a replacement thread. |
+| `messages` | `runId` with optional `direction`, `limit` and `beforeMessageId`. When a reply is uncertain, use it to decide whether to wait, resend, or report the outcome as uncertain. |
+| `interrupt_agent` | `runId` and the current `turnId`. Interrupts active work, or ends a paused task waiting for the user, keeping the runtime environment and the original thread. |
 
-- 回执超时或连接失败时, 不自动重发: 用 `messages` 查询发给该 Reviewer 的最近消息, 再决定等待, 重发或报告结果不确定. 查不到记录不能单独证明发送失败.
-- `--wait` 命令在输出 `<id>:done` 前返回 (读到回执后工具超时或进程被终止) 不表示审核结束, 审核仍在运行; 工具会话丢失后重新连接同理: 用回执中的 `runId` 调 `list_agents` 取 `cursor` 观察, 再按需 `wait_agent` 续等, 直到 `completion` 非空. 原线程或原有路径与设置无法恢复时明确失败, 不静默新建线程.
-- 从 `completion` 取得结果后读取绑定报告 (有效性见 `docs/agents/reviewer.md` 的 Review handoff 节); 收尾失败时按具体原因处理.
+- When a receipt times out or the connection fails, do not resend automatically. Use `messages` to query the most recent messages sent to that Reviewer, then decide whether to wait, resend, or report the result as uncertain. Finding no record does not by itself prove that sending failed.
+- A `--wait` command that returns before printing `<id>:done` (the tool times out after a receipt has been read, or the process is killed) does not mean the review has ended; the review is still running. The same applies when the tool session is lost and reconnected: use the `runId` from the receipt to call `list_agents` and take a `cursor` to observe, then `wait_agent` again as needed, until `completion` is non-empty. If the original thread or its original path and settings cannot be restored, fail explicitly; do not silently create a new thread.
+- After obtaining a result from `completion`, read the bound report (its validity is set by the Review handoff section of `docs/agents/reviewer.md`). If finalisation fails, handle the specific cause.

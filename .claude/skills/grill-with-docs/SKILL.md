@@ -1,11 +1,11 @@
 ---
-description: 持续追问以完善计划或设计, 并在讨论过程中记录已确认的术语和架构决定.
+description: Keep questioning to refine a plan or design, and record the terms and architecture decisions confirmed during the discussion.
 name: grill-with-docs
 disable-model-invocation: true
 ---
 
-使用 `/grilling` 组织讨论, 并使用 `/domain-modeling` 梳理领域模型和记录已确认的内容.
+Use `/grilling` to organize the discussion, and `/domain-modeling` to work out the domain model and record what has been confirmed.
 
-用户明确确认某项术语或决定后, 在发送下一轮问题前, 可以准备仅记录该项已确认内容的文档修改. 修改内容必须不依赖尚未解决的决定. 写入前遵循 `docs/agents/agent-writes.md` 规则和 `rule-and-design-changes` Skill. 文档类型和记录条件由 `domain-modeling` 负责.
+Once the user explicitly confirms a term or a decision, before sending the next round of questions you may prepare a documentation change that records only that confirmed item. The change must not depend on decisions that are still open. Before writing, follow the `docs/agents/agent-writes.md` rules and the `rule-and-design-changes` Skill. The document types and the conditions for recording are owned by `domain-modeling`.
 
-这些讨论记录可以在整体共识前准备. 所讨论计划的实施仍等待用户确认整体共识.
+These discussion records may be prepared before overall consensus. Implementation of the plan under discussion still waits for the user's confirmation of overall consensus.

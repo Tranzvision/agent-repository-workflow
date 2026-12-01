@@ -1,54 +1,54 @@
 ---
-description: 以降低现有测试套件耗时为目标进行优化时使用.
+description: Use when optimizing to reduce the runtime of an existing test suite.
 name: test-performance-optimization
 ---
 
-# 测试性能优化流程
+# Test performance optimization procedure
 
-本流程适用于以降低现有测试套件耗时为目标的优化工作. 单个测试回调的耗时阈值, 以及创建或语义变更测试案例后的测量, 由 `../validation/SKILL.md` 的 Coverage 节拥有. 使用目标仓库已有的测试命令, 报告器或性能分析功能, 不预设语言, 运行时或测试框架.
+This procedure applies to optimization work whose goal is to reduce the runtime of an existing test suite. The runtime threshold for a single test callback, and the measurement after creating or semantically changing a test case, are owned by the Coverage section of `../validation/SKILL.md`. Use the target repository's existing test command, reporter or profiling feature. Do not presume a language, runtime or test framework.
 
 ## Baseline
 
-开展现有测试套件的性能优化前, 先按 `implement` Skill 的 Entry 确认覆盖该工作的已授权 issue. 在第一次修改前运行一次完整测试套件, 记录套件总耗时和单个测试回调耗时前 10 名. 记录测量命令, 运行环境和统计单位, 使后续结果可以按相同口径比较.
+Before starting performance optimization of an existing test suite, first confirm the authorized issue covering this work, using the Entry of the `implement` Skill. Before the first change, run the complete test suite once. Record the total suite runtime and the top 10 single test callbacks by runtime. Record the measurement command, the run environment and the unit of measurement, so later results can be compared on the same basis.
 
-优先使用仓库已有的测试命令, 报告器或性能分析功能. 如果它们无法提供单个回调耗时, 建立临时且可移除的测量入口; 完成测量后移除该入口, 除非 issue 明确要求把它作为长期能力交付.
+Prefer the repository's existing test command, reporter or profiling feature. If they cannot report the runtime of single callbacks, build a temporary and removable measurement entry point. Remove it after measuring, unless the issue explicitly requires it as a long-term capability.
 
-如果存在已知较快的历史版本, 或者性能变化与一批新增测试的范围相符, 把相应版本或变更范围作为结构对照. 比较测试声明与实际回调数量, 共享准备和生命周期调用, 参数矩阵, 实例数量及真实外部边界, 定位从何处开始重复工作. 历史对照不替代当前候选的完整套件基线.
+If a known faster historical version exists, or the change in performance matches the scope of a batch of new tests, use that version or change scope as a structural control. Compare test declarations with actual callback counts, shared preparation and lifecycle calls, parameter matrices, instance counts and real external boundaries, to locate where repeated work starts. A historical control does not replace the complete-suite baseline of the current candidate.
 
-当前 10 名由彼此独立的慢案例构成时, 继续逐例处理. 如果单个文件或测试组主导套件耗时, 或大量新增案例共享同一准备和验证成本, 对该文件或测试组进行一次剖析, 按共享根因统一重构. 共享重构可以影响本批列表外的案例; 下一批仍只使用本批结束后的完整套件排名选择目标.
+When the current top 10 are independent slow cases, handle them one by one. If a single file or test group dominates the suite's runtime, or many new cases share the same preparation and verification cost, profile that file or group once and refactor it by the shared root cause. A shared refactor may affect cases outside this batch's list. The next batch still selects targets only from the complete-suite ranking taken after this batch ends.
 
 ## Optimization methods
 
-优化前先读取长期规格和适用验证规则, 提取必须证明的每个可观察结果. 既有兼容或行为合同即使没有在一份文档中逐字重述, 仍赋予相应结果保留责任; 先根据公开 Interface, 对外结果及失败与恢复承诺判断合同, 不得把文档没有逐字列出某项行为理解为可以删除该产品行为.
+Before optimizing, read the long-term specification and the applicable verification rules, and extract each observable result that must be proven. Existing compatibility or behavior contracts keep their responsibility to retain the corresponding results even when no single document restates them word for word. First judge the contract from the public Interface, the external results, and the failure and recovery commitments. Do not treat a behavior that a document does not list word for word as deletable product behavior.
 
-为每个必须证明的结果保留一个最小代表. 现有测试回调, fixture, 测试数据和参数矩阵只是验证实现, 不构成独立的保留依据; 只有既有兼容或行为合同及适用文档要求能够赋予测试点保留责任. 一个案例能够证明多个必要结果时可以保留这些断言, 不根据内部步骤为它增加额外测试边界.
+Keep one minimal representative for each result that must be proven. Existing test callbacks, fixtures, test data and parameter matrices are only verification implementation. They are not an independent basis for keeping anything. Only an existing compatibility or behavior contract, or a requirement of an applicable document, can give a test point the responsibility to be kept. When one case can prove several necessary results, keep those assertions in it. Do not add extra test boundaries to it based on internal steps.
 
-- 区分真实边界接线与语义组合. 文件系统, 进程, 命令行入口, 安装和发布链路通常先保留 1 至 2 个能够证明成功结果或关键失败结果的真实边界案例. 这个数量是寻找最少充分集的常见起点, 不是跨仓库上限; 每项独立边界责任都必须有对应案例.
-- 缩小每个真实边界案例自身. 使用能够证明接线结果的最小代表数据, 创建最少的文件, 启动最少的进程, 并执行最少的完整生命周期调用. 只有真实边界合同本身要求的参与者, 场景, 实例和数据才留在该案例; 参数, 格式, 失败, 多实例, 多角色和聚合组合使用内存数据调用正式生产解析, 绑定, 评分或聚合 Interface.
-- 把同一生产入口的参数, 格式和错误等价类放入一个表格驱动的测试回调. 根据不同的可观察结果, 失败影响或恢复结果选择代表输入, 不以穷举参数为目标.
-- 复用共享且不可变的准备结果. 当多个案例需要相同输入时, 一次完成源码检出, 安装, Git 操作, 复制, 发布构建或准备/验证, 再为会被修改的数据创建隔离副本. 不得让复用把案例顺序变成通过条件.
-- 删除与断言责任无关的准备, 数据和生命周期阶段. 如果下层正式 Interface 已由一个真实边界案例证明接线, 语义组合案例直接调用该 Interface, 不重复更外层的完整链路.
-- 对彼此独立的读取或准备工作使用批量 Interface, 或在资源上限内并发执行. 保留确定顺序, 首个错误, 并发上限, 失败影响和恢复结果; 这些结果要求顺序执行时继续顺序执行.
-- 命令行, 安装和发布测试保留能够证明真实入口, 参数传递, 输出, 退出状态及最终文件结果的最少端到端案例. 其余错误和组合通过正式模块 Interface 定向验证.
+- Distinguish real boundary wiring from semantic combination. File systems, processes, command-line entry points, installation and release paths usually keep one or two real boundary cases that prove a success result or a key failure result. This number is a common starting point for finding the smallest sufficient set, not a cross-repository cap. Each independent boundary responsibility must have a corresponding case.
+- Narrow each real boundary case itself. Use the smallest representative data that proves the wiring result, create the fewest files, start the fewest processes, and run the fewest complete lifecycle calls. Only the participants, scenarios, instances and data that the real boundary contract itself requires stay in that case. Parameters, formats, failures, multiple instances, multiple roles and aggregate combinations call the formal production parsing, binding, scoring or aggregation Interface with in-memory data.
+- Place the equivalence classes of parameters, formats and errors for one production entry point into a single table-driven test callback. Choose representative inputs by the different observable results, failure impacts or recovery results. Do not aim for exhaustive parameters.
+- Reuse shared and immutable preparation results. When several cases need the same input, do the source checkout, installation, Git operations, copying, release build or prepare/verify step once. Then create isolated copies for data that will be modified. Reuse must not turn case order into a passing condition.
+- Remove preparation, data and lifecycle stages that are unrelated to the assertion's responsibility. If a formal lower-level Interface is already proven wired by one real boundary case, a semantic combination case calls that Interface directly and does not repeat the outer complete chain.
+- For mutually independent reads or preparation work, use batch Interfaces, or run concurrently within resource limits. Keep a deterministic order, the first error, the concurrency limit, the failure impact and the recovery result. Where the results require sequential execution, keep it sequential.
+- Command-line, installation and release tests keep the fewest end-to-end cases that prove the real entry point, parameter passing, output, exit status and the final file results. Verify other errors and combinations in a targeted way through the formal module Interface.
 
-统一重构后, 同时核对声明和实际回调数量. 普通保留覆盖的优化, 对每个删除或合并项指出原责任由哪个保留案例或表格行证明. 用户触发价值清理时, 经本次明确接受的低风险独立观察损失按 `../test-value-cleanup/SKILL.md` 的 Value and authorization 节如实记录, 不要求不存在的完全替代. 核心保证始终保留, 不把未说明损失当成耗时优化.
+After a unified refactor, check the declared and actual callback counts together. For ordinary optimizations that keep coverage, state for each deleted or merged item which kept case or table row proves its original responsibility. In a value cleanup triggered by the user, low-risk independent observation losses that this run explicitly accepted are recorded honestly under the Value and authorization section of `../test-value-cleanup/SKILL.md`. Full replacement that does not exist is not required. Core guarantees are always kept. An unstated loss must not be counted as a timing optimization.
 
 ## Iteration
 
-每个批次以一次完整测试套件测量开始, 记录总耗时和当前单回调前 10 名, 并冻结这份最多包含 10 个案例的本批列表. 首个批次使用基线测量; 后续批次直接使用上一批结束时取得的完整套件结果, 不重复运行相同的边界测量.
+Each batch starts with one complete test-suite measurement. Record the total runtime and the current top 10 single callbacks by runtime. Freeze this batch's list of at most 10 cases. The first batch uses the baseline measurement. Later batches use directly the complete-suite result obtained when the previous batch ended, and do not repeat the same boundary measurement.
 
-依次处理本批列表中的每个案例:
+Work through each case in the batch list in turn:
 
-1. 编辑前对目标案例进行定向测量. 如果本批前面的共享优化可能已经影响该案例, 以这次结果替代批次开始时的耗时; 已不超过阈值的案例记录结果后跳过.
-2. 分析仍然超出阈值的案例的主要成本和独立覆盖责任, 然后实施一个保留必要语义覆盖的改进. 通过减少重复准备, 不必要的文件或进程操作, 或跨边界重复工作降低成本, 不为达到阈值拆分测试案例.
-3. 对修改后的目标案例进行定向测量, 并运行该变更需要的相邻验证.
+1. Before editing, take a targeted measurement of the target case. If shared optimizations earlier in this batch may already have affected the case, use this result in place of the runtime at the start of the batch. A case that is already within the threshold records its result and is skipped.
+2. For a case still over the threshold, analyze its main cost and its independent coverage responsibility. Then implement one improvement that keeps the necessary semantic coverage. Reduce cost by cutting repeated preparation, unnecessary file or process operations, or repeated work across boundaries. Do not split a test case just to reach the threshold.
+3. Take a targeted measurement of the modified target case, and run the adjacent verification that the change requires.
 
-批次中途只有在定向验证失败, 测量口径失效或变更风险要求时才运行更广的验证; 完整测试套件不是每个案例的固定步骤. 处理或跳过本批全部案例后, 运行一次完整测试套件, 记录新的总耗时和单回调前 10 名, 并把结果作为下一批基线.
+During a batch, run broader verification only when a targeted verification fails, the measurement basis becomes invalid, or the risk of the change requires it. The complete test suite is not a fixed step for each case. After all cases in the batch are handled or skipped, run the complete test suite once, record the new total runtime and the top 10 single callbacks, and use that result as the baseline for the next batch.
 
-目标案例在修改前和修改后都要定向测量. 只有当结果接近阈值, 排名不稳定或波动明显时, 才至少测量 3 次并使用中位数作出判断; 其他情况默认各测量 1 次.
+Measure the target case both before and after the change, in a targeted way. Only when the result is near the threshold, the ranking is unstable, or the fluctuation is clear, measure at least 3 times and judge by the median. Otherwise measure once each by default.
 
-Agent 可以自主实施容易撤销, 没有外部影响, 不改变产品语义或独立覆盖合同的优化. 低风险独立损失按清理流程取得本次准确范围授权, 已获授权的批次不重复请求. 新的独立损失, 公开 Interface 或架构变化, 长期依赖及阈值例外仍按重要决定规则处理, 不扩大既有取舍.
+The agent may on its own implement optimizations that are easy to revert, have no external effect, and change neither product semantics nor an independent coverage contract. Low-risk independent losses obtain authorization for this run's exact scope under the cleanup procedure, and an authorized batch does not request it again. A new independent loss, a public Interface or architecture change, a long-term dependency or a threshold exception is still handled under the important-decision rules, and does not expand an existing trade-off.
 
 ## Completion
 
-以单案例性能达标为目标时, 批次结束的新前 10 名均满足仓库阈值或准确实测例外后, 结束单案例循环. 总耗时尚需降低时, 使用当前 issue 已明确的总耗时目标继续分析共享准备, 进程启动, 并发和测试组成本; 没有该目标时先记录并取得适用决定. 价值清理按 `../test-value-cleanup/SKILL.md` 的 Delete and optimize 节判断默认完整命令目标和优化结束时点, 不要求重复设定目标, 也不把未修改的慢回调自动纳入额外目标. 各新建或语义修改回调的测量及阈值例外责任保留. 不能把回调达标当作尚未达成的完整命令目标已经完成.
+When the goal is single-case performance, end the single-case loop once the new top 10 at the end of a batch all meet the repository threshold or an exact measured exception. When the total runtime still needs to fall, continue with the total-runtime goal the current issue has explicitly set, analyzing shared preparation, process startup, concurrency and the cost of test groups. Without such a goal, first record it and obtain the applicable decision. For value cleanup, judge the default complete-command goal and the end point of optimization by the Delete and optimize section of `../test-value-cleanup/SKILL.md`. Do not require a goal to be set again, and do not add unmodified slow callbacks to the extra targets. Keep the measurement and threshold-exception responsibility for each newly created or semantically changed callback. Do not treat callback-level compliance as completion of a complete-command goal that has not been reached.

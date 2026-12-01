@@ -1,31 +1,31 @@
-# MISSION.md 格式
+# MISSION.md format
 
-`MISSION.md` 位于工作区根目录, 记录用户学习该主题的 _原因_. 每个教学决定 (下一步教什么, 提供哪些资源, 设计哪些练习) 都应追溯到这份文档.
+`MISSION.md` sits at the workspace root and records _why_ the user is learning this topic. Every teaching decision (what to teach next, which resources to offer, which exercises to design) should trace back to this document.
 
 ## Template
 
 ```md
-# 使命: {主题}
+# Mission: {Topic}
 
 ## Why
-{1-3 句话. 用户追求的具体现实目标. 掌握这项技能后, 他的生活或工作会发生什么变化? 避免 "为了理解 X" 这类抽象表述, 追问到底层结果.}
+{1-3 sentences. The concrete real-world goal the user is pursuing. What changes in their life or work once they have the skill? Avoid abstract phrasing like "to understand X"; keep asking until you reach the underlying outcome.}
 
 ## Success looks like
-- {用户将能做到的一件具体, 可观察的事}
-- {另一件具体的事}
+- {One concrete, observable thing the user will be able to do}
+- {Another concrete thing}
 - {...}
 
 ## Constraints
-- {时间, 预算, 既有承诺, 学习偏好, 任何限定方法的因素}
+- {Time, budget, existing commitments, learning preferences, anything that limits the approach}
 
 ## Out of scope
-- {用户明确表示暂时不想追的相邻主题, 以保护最近发展区}
+- {Adjacent topics the user has explicitly said they do not want to pursue for now, to protect the zone of proximal development}
 ```
 
 ## Rules
 
-- **每个工作区一个使命.** 用户想学两件不相关的事, 就是两个工作区.
-- **具体胜过抽象.** "十月前跑完半程马拉松" 胜过 "变得更健康", "向团队交付一个 Rust 命令行工具" 胜过 "学 Rust".
-- **抵制含糊.** 用户说不清为什么时, 先访谈再动笔. 糟糕的使命比没有使命更糟.
-- **现实变化时修订.** 使命会变. 用户目标移动时更新此文件 (先按 `SKILL.md` 的 `The Mission` 与用户确认), 不要让过时的使命继续引导后续会话.
-- **保持简短.** `MISSION.md` 超过一屏, 就从指南针变成了计划.
+- **One mission per workspace.** If the user wants to learn two unrelated things, that is two workspaces.
+- **Concrete beats abstract.** "Finish a half marathon by October" beats "get healthier"; "ship a Rust command-line tool to my team" beats "learn Rust".
+- **Resist vagueness.** When the user cannot say why, interview them before writing. A bad mission is worse than no mission.
+- **Revise when reality changes.** Missions shift. When the user's goal moves, update this file (confirm with the user first, as described in the `The Mission` section of `SKILL.md`). Do not let an outdated mission keep steering later sessions.
+- **Keep it short.** If `MISSION.md` runs past one screen, it has become a plan rather than a compass.
