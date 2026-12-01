@@ -52,7 +52,7 @@ Complete all applicable checks in the first round; re-review follows the Re-revi
 
 ## Output
 
-Deliver the complete current conclusion as the Report section of `../reviewer.md` requires. Do not add a summary, re-rank severity, add praise, or include historical problems or problems that require conformance with the review.
+Deliver the complete current conclusion as the Report section of `../reviewer.md` requires. Do not add a summary, re-rank severity, add praise, or include historical problems or problems that belong to the requirement-conformance review.
 
 ## Constraints
 
