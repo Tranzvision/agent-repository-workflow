@@ -1,86 +1,86 @@
 <!-- arw:managed:start -->
-# 仓库写作规则
+# Repository Writing Rules
 
-遵循以下由仓库拥有的语言, 格式, 编码和文档约定. 保留逐字来源和字面语法. 保持术语与 `CONTEXT.md` 和适用 ADR 一致.
+Follow the language, format, encoding and documentation conventions owned by this repository. Keep literal source text and literal syntax as they are. Keep terms consistent with `CONTEXT.md` and the applicable ADRs.
 
-仓库自己编写的文档默认使用中文普通自然语言, Agent 规则文档也必须使用中文. 每份文档的普通自然语言必须完整使用中文或英文之一, 不得混用.
+Documents the repository writes for itself use plain natural language in Chinese by default, and Agent rule documents must also be written in Chinese. The plain natural language of each document must be written entirely in one of Chinese or English, and must not mix the two.
 
-新建或大幅改写文档后, 运行 `arw language inspect <文件或目录>` 查看各文档的 Chinese, English 和 Other 字符比例. 该命令只报告比例, 不判定是否合格; 由 Agent 对照上述规则判断, 精确文字会降低主要语言的比例, 属正常现象, 比例明显偏离该文档应使用的语言时修正. 外部原样拷贝文档的来源合同继续决定内容是否允许改写; 允许改写时, 修改后的普通自然语言仍须统一使用同一种语言.
+After creating or substantially rewriting a document, run `arw language inspect <file or directory>` to see the Chinese, English and Other character proportions of each document. The command only reports proportions and does not judge whether a document qualifies; the Agent judges against the rules above. Exact text lowers the proportion of the main language, which is normal; correct the document only when its proportions clearly deviate from the language it should use. The source-contract of a document copied verbatim from outside still decides whether its content may be rewritten; where rewriting is allowed, the modified plain natural language must still use one language throughout.
 
-长期文档必须独立表达当前有效的规则, 设计和必要理由. 不得把 `.scratch` 下的短期工作记录作为引用目标, 依据或理解其含义所必需的上下文 (长期文档可以描述 `.scratch` 的通用结构, 路径语法和操作合同, 也可以使用不对应真实工作记录的示例路径). 如果短期工作记录中的决定需要长期保留, 把该决定及其必要理由写入拥有相应责任的长期文档, 不保留指向短期记录的引用.
+Long-term documents must state the currently valid rules, design and necessary reasons independently. Do not cite short-term work records under `.scratch` as a reference target, basis, or context required to understand their meaning. (Long-term documents may describe the general structure, path syntax and operating contracts of `.scratch`, and may use example paths that do not correspond to real work records.) If a decision in a short-term work record must be kept long-term, write that decision and its necessary reasons into the long-term document that owns the relevant responsibility, and do not keep a reference to the short-term record.
 
-已跟踪的仓库文本, 包括 `.scratch` 下的 ARW Artifact 和工作记录, 不记录只在某台机器上成立的内容, 如含用户名或主机名的绝对路径和本机服务地址; 改用仓库相对路径, 平台通用写法 (如 `~/.codex`, `CODEX_HOME`) 或占位符. 逐字引用的命令输出或日志含有这类内容时, 先替换为占位符.
+Tracked repository text, including the ARW Artifacts and work records under `.scratch`, must not record content that holds only on one machine, such as absolute paths containing a user name or host name, and local service addresses. Replace them with repository-relative paths, platform-general notation (such as `~/.codex` or `CODEX_HOME`) or placeholders. When a command output or log quoted verbatim contains such content, first replace it with placeholders.
 
-在中文或英文文档中, 保留必须精确且不属于普通自然语言的文字. 这包括已在治理文档中建立的身份名称, 命令, 字段, 状态值, 路径, 代码标识符, 外部平台名称, 代码, 测试夹具, 逐字来源, 以及已建立的模块或 Interface 名称.
+In Chinese or English documents, keep text that must be exact and is not plain natural language. This includes identity names already established in governance documents, commands, fields, status values, paths, code identifiers, external platform names, code, test fixtures, verbatim sources, and established module or Interface names.
 
-在中文文档中, 只有属于这类精确文字的英文内容才保留原文. 一个词来自常见技术领域或工作流, 不足以使它成为精确文字. 如果中文能够在不损失合同含义的情况下表达普通叙述, 则使用中文.
+In Chinese documents, only English content that is such exact text is kept in its original form. A word that comes from a common technical field or workflow does not by itself make it exact text. If Chinese can express an ordinary narrative without losing the contractual meaning, use Chinese.
 
-这些精确文字不决定文档语言, 也不构成中英文混写. 文档语言选择与标题合同相互独立. 模板或公共标题合同要求的精确英文标题不会使中文文档变成混合语言文档.
+These exact texts do not determine the document language, and they do not constitute mixed-language writing. The choice of document language is independent of the heading contract. An exact English heading required by a template or a common heading contract does not turn a Chinese document into a mixed-language document.
 
-对于由 ARW 安装的规则, 以目标仓库内安装的版本为准. 安装后的 Agent 指引必须能够独立使用, 不得依赖仓库外的全局文档, 也不得为每份文档重复记录来源信息. Repository-owned 区域只记录本仓库新增的规则或对 Baseline 的明确例外, 不得重复 Baseline 内容.
+For rules installed by ARW, the version installed in the target repository governs. Agent guidance after installation must be usable on its own and must not depend on global documents outside the repository, nor repeat source information for each document. The Repository-owned section records only the rules this repository adds or the explicit exceptions to the Baseline, and must not repeat Baseline content.
 
-除非有明确的仓库例外, 所有由 Agent 管理的文本必须是没有 BOM 的有效 UTF-8, 并使用 LF 换行符.
+Unless the repository has an explicit exception, all Agent-managed text must be valid UTF-8 without a BOM and use LF line endings.
 
-编写或修改会创建临时文件或目录的仓库代码前, 读取 `./environment.md`.
+Before writing or modifying repository code that creates temporary files or directories, read `./environment.md`.
 
-在 Agent 责任内的文件中创建或重命名文件或目录时, 不得在任何新路径组件中使用 `#` 或 `:`. 选择新路径时应用这项规则.
+When creating or renaming a file or directory in a file within the Agent's responsibility, do not use `#` or `:` in any new path component. Apply this rule when choosing new paths.
 
-由 Agent 管理的文档和规划产物使用英文文件名. 该规则不适用于引入的第三方资源. `.scratch` 下的 ARW Artifact 还必须遵循跟踪器路径语法, 当后者更具体时以它为准.
+Agent-managed documents and planning artifacts use English file names. This rule does not apply to introduced third-party resources. ARW Artifacts under `.scratch` must also follow the tracker path syntax, and where the latter is more specific it governs.
 
-不得手动强制换行 Markdown 散文. 在源码中让每个段落保持自然的一行, 由渲染器负责换行.
+Do not manually wrap Markdown prose. In the source, keep each paragraph on one natural line and leave line wrapping to the renderer.
 
 ## Minimal sufficient contracts
 
-遵循根 Agent 指令的效率与精简最高原则 (`Efficiency First`). 此外:
+Follow the highest principle of the root Agent instructions, `Efficiency First`. In addition:
 
-- 多个方法都满足验收标准时, 选择规则, 状态, 数据源和机制更少的方法.
-- 模块, 工作流, 验证和实施过程只承担已确认的责任. 不得仅因内部步骤还能继续拆分, 就为这些步骤新增独立协议, 关卡, 记录或证据链.
-- 删除没有当前使用者或兼容责任的机制.
-- 每个事实只保留一个权威来源. 在拥有某项责任的文档中陈述规则, 其他文档引用该规则, 不得复制它.
-- 规则文档, 长期规范和 ADR 等面向 Agent 的文档的引用使用反引号路径, 不用 Markdown 链接 (指向目录或无扩展名文件时保留 Markdown 链接; 同文件章节写成普通文字 "X 节"); 专为人类读者编写的文档 (如 README, 用户手册) 保留 Markdown 链接. 引用章节时写 "`路径` 的 <标题> 节", 不使用锚点. 以 `./` 或 `../` 开头时相对所在文件解析, 否则相对仓库根 (`docs/agents/`, `.agents/skills/`); 两种形式都可用时选字节数更少的一种, 相同时选仓库根形式.
+- When several methods all meet the acceptance criteria, choose the method with fewer rules, states, data sources and mechanisms.
+- Modules, workflows, validation and implementation processes take on only confirmed responsibilities. Do not add separate protocols, gates, records or evidence chains for internal steps merely because those steps can be split further.
+- Delete any mechanism that has no current user or compatibility responsibility.
+- Keep only one authoritative source for each fact. State a rule in the document that owns the responsibility for it, and have other documents reference that rule rather than copy it.
+- In Agent-facing documents such as rule documents, long-term specifications and ADRs, cite references as backtick-quoted paths, not as Markdown links (when a link points to a directory or to a file without an extension, keep the Markdown link; within the same file, write a section as plain text "X section"). Documents written for human readers, such as the README and user manuals, keep Markdown links. When citing a section, write "the <heading> section of `path`" and do not use anchors. A path starting with `./` or `../` resolves relative to the file it is in; otherwise it resolves relative to the repository root (`docs/agents/`, `.agents/skills/`). When both forms are available, choose the one with fewer bytes; if the byte counts are equal, choose the repository-root form.
 
 ## Common capabilities
 
-- 编写代码前, 检查现有公共模块和公共方法, 能复用的尽量复用.
-- 不依赖当前业务语义的通用功能必须放入公共模块, 不以已有多个调用方为前提.
-- 不得创建只转发调用且没有隐藏任何复杂性的公共包装器.
-- 公共能力仍须遵循最小充分合同. 不得仅因能力通用, 就在没有已确认需求时为方法和模块增加选项或扩展点.
+- Before writing code, check existing common modules and common methods, and reuse them where possible.
+- Common functions that do not depend on current business semantics must be placed in a common module, and must not require multiple existing callers as a precondition.
+- Do not create a common wrapper that only forwards calls without hiding any complexity.
+- Common capabilities still follow the minimal sufficient contract. Do not add options or extension points to methods and modules merely because a capability is general, without a confirmed need.
 
 ## Baseline exceptions
 
-Repository-owned 规则可以增加, 收紧或专门化 Baseline. 任何放宽 Baseline 要求的规则, 都必须在拥有该规则的文档的 Repository-owned 区域中明确声明为 Baseline 例外.
+Repository-owned rules may add to, tighten or specialise the Baseline. Any rule that relaxes a Baseline requirement must be explicitly declared as a Baseline exception in the Repository-owned section of the document that owns that rule.
 
 ## Batch operations
 
-多个数据项需要执行相同的文件系统, 进程, 数据库或远程服务操作时, 优先判断能否批量处理. 如果批处理能够减少重复访问, 且保留授权, 顺序, 可观察结果, 失败处理, 事务和资源边界, 就合并为一次操作, 或按资源上限分批处理. 只读操作也可以一次取得完整数据后在内存中处理.
+When several data items need the same file system, process, database or remote service operation, first judge whether they can be handled in batch. If batching reduces repeated access while preserving authorisation, order, observable results, failure handling, transaction and resource boundaries, merge them into one operation, or process them in batches within resource limits. Read-only operations may also obtain complete data once and then process it in memory.
 
-只有当多个写入共享同一次授权和同一个事务时, 才批量写入. 批量写入必须保留原有的失败报告, 重试和恢复结果. 如果操作需要独立授权, 逐项隔离失败, 保持语义顺序, 或缺少安全的批处理 Interface, 则分别执行.
+Batch writes only when several writes share the same authorisation and the same transaction. A batched write must preserve the original failure reporting, retry and recovery results. If an operation needs independent authorisation, isolates failures item by item, keeps semantic order, or lacks a safe batch Interface, execute it separately.
 
 ## Code comments
 
-只为复杂或不明显的行为添加注释. 只有当行为, 设置, 返回结果或重要边界情况无法从代码和 Interface 中清楚看出时, 才为公开方法使用详细的 `/** ... */` 注释块.
+Add comments only for complex or non-obvious behaviour. Use a detailed `/** ... */` comment block for a public method only when its behaviour, settings, return results or important edge cases cannot be clearly seen from the code and Interface.
 
 ## Markdown structure
 
-模板规定的标题结构和固定文字必须保持不变, 其中的占位符则替换为当前文档的实际值. 当没有固定模板时, H1 跟随文档语言, H2 和更深的标题全部使用英文.
+Heading structures and fixed text prescribed by a template must remain unchanged; placeholders in them are replaced with the actual values of the current document. When there is no fixed template, H1 follows the document language, and H2 and deeper headings are all in English.
 
-`CONTEXT.md` 在 H1 中替换其上下文名称, 并精确保留 `## Language`.
+In `CONTEXT.md`, replace its context name in H1, and keep `## Language` exactly as written.
 
 ## Specification and terminology
 
-- 编写或修改 effort spec 或长期规范前, 读取 `./specification-presentation.md`.
-- 使用含义不明显的保留术语, 或根 `Output Text` 允许的新名称前, 读取 `./repository-terminology.md`.
+- Before writing or modifying an effort spec or a long-term specification, read `./specification-presentation.md`.
+- Before using a reserved term whose meaning is not obvious, or a new name allowed by the root `Output Text`, read `./repository-terminology.md`.
 <!-- arw:managed:end -->
 <!-- arw:repository-owned:start -->
-# Source Checkout 读者文档
+# Source Checkout Reader Documentation
 
-编写根 `README.md`, 根 `README.zh-CN.md` 或 `docs/manuals/` 下的任何文档前, 读取 `../specs/arw-reader-documentation/spec.md`. 作为 Baseline 例外, 本节用户文档的全部普通标题跟随文档语言; 模板固定标题和已建立的精确名称保持原文.
+Before writing any document under the root `README.md`, the root `README.zh-CN.md`, or `docs/manuals/`, read `../specs/arw-reader-documentation/spec.md`. As a Baseline exception, all ordinary headings of user documents in this section follow the document language; template-fixed headings and established exact names remain in their original form.
 
-# Source Checkout 分发副本
+# Source Checkout Distribution Copy
 
-`distribution/` 下的文件会安装到目标仓库, 必须自包含: 不含 `distribution/`, `node scripts/`, `README.zh-CN.md`, `readIssueSubject` 以及 Source Checkout 和 Workflow Distribution 这两个名称; Markdown 链接, `docs/agents/`, `.agents/skills/` 路径和 `./`, `../` 文件相对路径须在分发载荷内解析, 目标仓库自有约定 (清单见开发规范的 `Workflow Distribution` 一节) 除外. `node scripts/check-workflow-distribution.mjs` 的生产检查强制这条规则. 作为 Baseline 例外, 分发副本的语言只由发布流程中 `release` Skill 调用 `arw language inspect` 检查, 改写这些副本时不运行该命令.
+The files under `distribution/` are installed into target repositories and must be self-contained: they must not contain `distribution/`, `node scripts/`, `README.zh-CN.md`, `readIssueSubject`, or the two names Source Checkout and Workflow Distribution. Markdown links, `docs/agents/` and `.agents/skills/` paths, and `./` and `../` file-relative paths must resolve within the distribution payload, except for the target repository's own conventions (the list is in the `Workflow Distribution` section of the development specification). The production check of `node scripts/check-workflow-distribution.mjs` enforces this rule. As a Baseline exception, the language of the distribution copies is checked only by the `release` Skill calling `arw language inspect` in the release process; this command is not run when rewriting these copies.
 
-# Source Checkout JavaScript 样式
+# Source Checkout JavaScript Style
 
-使用描述性名称和输入输出清晰的小函数. 除非外部 Interface 要求, 否则避免使用 `class`.
+Use descriptive names and small functions with clear inputs and outputs. Avoid `class` unless an external Interface requires it.
 <!-- arw:repository-owned:end -->

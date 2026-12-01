@@ -1,70 +1,70 @@
 <!-- arw:managed:start -->
-# Subagent 分配
+# Subagent Allocation
 
 ## Scope
 
-本文件负责任务委派, 实例创建和复用, 以及非预定义 subagent 的模型和推理强度. 与用户沟通的 Main Agent 和其他非 Reviewer 运行环境的 Main Agent 管理各自的子 Agent. 独立 Reviewer 按 `./reviewer.md` 的 Single-agent execution 节执行; 本文件以下的委派和模型映射规则不用于 Reviewer. 并发数量, 容量和空闲线程由 harness 与用户级配置管理. 其他预定义角色使用其已有完整配置; 共同决定 Reviewer 的 spec 修改意见的 subagent (`rule-and-design-changes` Skill) 是预定义角色, 使用与所属 Main Agent 相同的模型和推理强度.
+This document governs task delegation, instance creation and reuse, and the model and reasoning effort of non-predefined subagents. The Main Agent that talks with the user and the Main Agent of other non-Reviewer runtime environments each manage their own subagents. Independent Reviewers follow the Single-agent execution section of `./reviewer.md`; the delegation and model-mapping rules below do not apply to them. Concurrency, capacity and idle threads are managed by the harness and by user-level configuration. Other predefined roles use their existing complete configuration. The subagent that jointly decides the Reviewer's spec change suggestions (the `rule-and-design-changes` Skill) is a predefined role and uses the same model and reasoning effort as its owning Main Agent.
 
 ## Delegation and reuse
 
-各运行环境的 Main Agent 在不影响工作质量的前提下尽量把工作委派给合适的 subagent, 自己集中负责协调, 决策和必须亲自执行的操作. 与用户沟通的 Main Agent 需要停下来向用户提问时, 已委派的独立工作仍可推进, 减少等待对整体进度的影响. 与用户沟通的 Main Agent 可以转发少量用户沟通, 不阻止普通任务委派. Reviewer 输入缺失或工作阻塞时, 按 `./reviewer.md` 的 Communication and observation 节交付不完整状态, 不向用户或与用户沟通的 Main Agent 提问. 用户的新消息改变已委派工作的依据, 授权或顺序时, 与用户沟通的 Main Agent 及时通知受影响的 subagent.
+Each runtime environment's Main Agent delegates work to suitable subagents where this does not reduce work quality, and keeps for itself the coordination, decisions and operations that it must perform personally. When the Main Agent that talks with the user must stop to ask the user a question, delegated work that is independent can still proceed, so that waiting does not hold back overall progress. That Main Agent may forward a small amount of user communication and does not block ordinary task delegation. When a Reviewer's input is missing or its work is blocked, it delivers an incomplete status as described in the Communication and observation section of `./reviewer.md`; it does not ask the user or the Main Agent that talks with the user. When a new user message changes the basis, authorisation or order of delegated work, the Main Agent that talks with the user promptly notifies the affected subagents.
 
-各运行环境的 Main Agent 可以把会污染自身上下文, 无谓地大量占用上下文, 或不值得使用自身智力和努力程度处理的工作委派出去. 委派后, 该 Main Agent 负责协调, 由受派 Agent 完成执行过程; 同领域复用则保留已经获得的理解.
+Each runtime environment's Main Agent may delegate work that would pollute its own context, take up a large amount of context for no purpose, or does not justify using its own reasoning capacity and effort. After delegating, that Main Agent coordinates, and the delegated Agent carries out the execution. Reuse within the same domain keeps the understanding already gained.
 
-各运行环境的 Main Agent 统一创建和分配自身运行环境中的所有实例, 优先复用已经掌握同领域上下文的合适实例. 以下情况可以构成另建实例的理由:
+Each runtime environment's Main Agent creates and assigns all instances in its own runtime environment, and prefers reusing a suitable existing instance that already holds context in the same domain. The following situations can justify creating a new instance:
 
-- 工作要求独立审查.
-- 现有实例的上下文已经混杂或过长.
-- 工作确实需要并行执行.
+- The work requires an independent review.
+- The existing instance's context is already mixed or too long.
+- The work truly needs parallel execution.
 
-新建的实例从全新上下文启动, 不 fork 创建者的上下文, 以免沿用其未经检验的假设.
+A new instance starts from a fresh context and does not fork the creator's context, so that it does not carry over the creator's untested assumptions.
 
-独立 Reviewer 的身份, 初始上下文隔离和原线程复用遵循 `reviewer-launch` Skill, 结论有效性遵循 `./reviewer.md` 的 Review handoff 节.
+The identity of an independent Reviewer, its initial context isolation and the reuse of its original thread follow the `reviewer-launch` Skill. The validity of its conclusions follows the Review handoff section of `./reviewer.md`.
 
-subagent 可以向所属运行环境的 Main Agent 申请协作者, 不自行创建下级实例. 该 Main Agent 提供获分配实例的标识和任务关系, 使双方可以直接沟通.
+A subagent may request a collaborator from its owning runtime environment's Main Agent, and does not create its own subordinate instances. That Main Agent provides the identifier of the assigned instance and the task relationship, so that the two can communicate directly.
 
-直接沟通不授予改变任务范围, 分配写入责任或决定重要问题的权限. 文件交付使用 `./agent-writes.md`, 不要求 subagent 只返回建议再由 Main Agent 重写.
+Direct communication does not grant permission to change the task scope, assign write responsibility or decide important questions. File delivery uses `./agent-writes.md`, and a subagent is not required to return only advice for the Main Agent to rewrite.
 
 ## Task assessment
 
-分别评估任务的智力需求和努力程度. 智力需求衡量需要的判断能力, 努力程度衡量需要的推理投入.
+Assess the intellectual demand and the effort demand of a task separately. Intellectual demand measures the judgement required; effort demand measures the reasoning investment required.
 
-| 档位 | 智力需求 | 努力程度 |
+| Tier | Intellectual demand | Effort demand |
 | --- | --- | --- |
-| 低 | 按明确步骤查找, 提取或核对事实 | 少量直接推导即可完成 |
-| 中 | 结合上下文判断, 分析局部问题 | 需要多步推导, 比较或交叉核对 |
-| 高 | 处理歧义, 跨领域约束或开放式设计 | 需要深入探索多条路径, 检验假设和反例 |
+| Low | Find, extract or check facts by following explicit steps | Can be completed with a few direct deductions |
+| Medium | Judge in context, analyse local problems | Needs multi-step deduction, comparison or cross-checking |
+| High | Handle ambiguity, cross-domain constraints or open-ended design | Needs deep exploration of several paths, testing of assumptions and counterexamples |
 
-文件数量和机械重复量不直接提高档位. 从大量文件提取明确字段可以只需低档判断和推理, 而简短的开放式架构问题可能需要高档判断和深入推理.
+The number of files and the amount of mechanical repetition do not by themselves raise a tier. Extracting explicit fields from many files may need only low-tier judgement and deduction, while a short open-ended architecture question may need high-tier judgement and deep reasoning.
 
 ## Allocation
 
-每次创建非预定义 subagent 前读取本文件, 按以下顺序选择参数:
+Before creating each non-predefined subagent, read this document and select the parameters in this order:
 
-1. 读取 repository owned 区域的当前仓库配置. 尚未配置时, 先按 `./subagent-model-setup.md` 完成首次配置.
-2. 根据任务的智力档位选择模型, 再根据努力档位选择该模型对应的推理强度. 所属运行环境的 Main Agent 的配置不作为参考.
-3. 使用选定参数创建 subagent. Codex 的创建 Interface 不能逐次设置 Fast, 因此本规则不把 Fast 状态作为可配置映射或创建承诺; Claude Code 通过 Agent 工具的 `model` 和 `effort` 参数传递所选映射.
+1. Read the current repository configuration in the repository-owned section. If it is not yet configured, first complete the initial configuration according to `./subagent-model-setup.md`.
+2. Select the model from the task's intellectual tier, then select the reasoning effort for that model from the effort tier. The configuration of the owning runtime environment's Main Agent is not used as a reference.
+3. Create the subagent with the selected parameters. Codex's creation interface cannot set Fast per call, so this rule does not treat Fast state as a configurable mapping or a creation promise; Claude Code passes the selected mapping through the `model` and `effort` parameters of the Agent tool.
 
-Agent 默认不开启 Fast 模式. 可以设置服务层级的位置 (Reviewer 配置的 `serviceTier`, Codex 的 `service_tier`, Claude Code 的 `/fast`) 使用标准层级; 只有用户明确要求时才开启, 且只用于用户指定的范围.
+Agents do not enable Fast mode by default. Where a service tier can be set (the Reviewer configuration's `serviceTier`, Codex's `service_tier`, Claude Code's `/fast`), use the standard tier; enable Fast only when the user explicitly asks for it, and only for the scope the user names.
 <!-- arw:managed:end -->
 <!-- arw:repository-owned:start -->
 ## Repository model mapping
 
-本仓库使用以下 Codex 模型映射. 先按智力需求选择模型, 再按努力需求选择该行的推理强度.
+This repository uses the following Codex model mapping. First select the model by intellectual demand, then select the reasoning effort in that row by effort demand.
 
-| 智力需求 | 模型 | 低努力 | 中努力 | 高努力 |
+| Intellectual demand | Model | Low effort | Medium effort | High effort |
 | --- | --- | --- | --- | --- |
-| 低 | `gpt-6-luna` | `low` | `medium` | `xhigh` |
-| 中 | `gpt-6.1-terra` | `low` | `medium` | `high` |
-| 高 | `gpt-6.1-sol` | `low` | `medium` | `high` |
+| Low | `gpt-6-luna` | `low` | `medium` | `xhigh` |
+| Medium | `gpt-6.1-terra` | `low` | `medium` | `high` |
+| High | `gpt-6.1-sol` | `low` | `medium` | `high` |
 
-Claude Code 使用以下映射; 用户级规则另有模型选择要求时以用户级规则为准.
+Claude Code uses the following mapping. Where user-level rules set other model-selection requirements, the user-level rules take precedence.
 
-| 智力需求 | 模型 | 低努力 | 中努力 | 高努力 |
+| Intellectual demand | Model | Low effort | Medium effort | High effort |
 | --- | --- | --- | --- | --- |
-| 低 | `haiku` | `low` | `medium` | `high` |
-| 中 | `sonnet` | `low` | `medium` | `high` |
-| 高 | `opus` | `low` | `medium` | `high` |
+| Low | `haiku` | `low` | `medium` | `high` |
+| Medium | `sonnet` | `low` | `medium` | `high` |
+| High | `opus` | `low` | `medium` | `high` |
 
-作为 Baseline 例外, 本仓库不开启 Fast 模式: 上述位置一律使用标准层级, 不适用用户要求时开启的例外.
+As a Baseline exception, this repository does not enable Fast mode: the positions above always use the standard tier and do not apply the exception that enables Fast when the user asks for it.
 <!-- arw:repository-owned:end -->
