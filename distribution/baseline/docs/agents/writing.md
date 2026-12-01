@@ -3,7 +3,7 @@
 
 Follow the language, format, encoding and documentation conventions owned by this repository. Keep literal source text and literal syntax as they are. Keep terms consistent with `CONTEXT.md` and the applicable ADRs.
 
-Documents the repository writes for itself use plain natural language in Chinese by default, and Agent rule documents must also be written in Chinese. The plain natural language of each document must be written entirely in one of Chinese or English, and must not mix the two.
+Agent rule documents are written entirely in English, and no Chinese copy of them is kept. Other documents the repository writes for itself, such as design documents, reports and task files, use the language set by the user. User manuals are kept in two languages: `X.md` in English and `X.zh-CN.md` in Simplified Chinese, each linking to the other. The plain natural language of each document must be written entirely in one language and must not mix two. Agent rule documents must not quote user statements or record their dates.
 
 After creating or substantially rewriting a document, run `arw language inspect <file or directory>` to see the Chinese, English and Other character proportions of each document. The command only reports proportions and does not judge whether a document qualifies; the Agent judges against the rules above. Exact text lowers the proportion of the main language, which is normal; correct the document only when its proportions clearly deviate from the language it should use. The source-contract of a document copied verbatim from outside still decides whether its content may be rewritten; where rewriting is allowed, the modified plain natural language must still use one language throughout.
 
