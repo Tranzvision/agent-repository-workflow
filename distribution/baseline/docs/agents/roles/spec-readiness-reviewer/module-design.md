@@ -28,7 +28,7 @@ If the Input identifies an Adapter but explicitly leaves Interface conformance u
 
 ### `MODULE-DESIGN-DEPENDENCIES-DATA-FLOW`
 
-Check dependency direction, the source of specifications, the responsible party for mutable state, transformations, failure and recovery propagation, cycles, and cross-section consistency. For a long-term specification, require a single authoritative source table in `Dependencies and Data Flow`, with other locations using references rather than duplicated responsibility tables, and with an explicit final commit point. Trace each declared authority to its source, responsible party, transformations, propagation, failure and recovery behaviour, and final commit point. Unless an applicable governance rule requires it, the fenced `mermaid` diagram is optional. Prose remains normative.
+Check dependency direction, the canonical source, the responsible party for mutable state, transformations, failure and recovery propagation, cycles, and cross-section consistency. For a long-term specification, require a single authoritative source table in `Dependencies and Data Flow`, with other locations using references rather than duplicated responsibility tables, and with an explicit final commit point. Trace each declared authority to its source, responsible party, transformations, propagation, failure and recovery behaviour, and final commit point. Unless an applicable governance rule requires it, the fenced `mermaid` diagram is optional. Prose remains normative.
 
 ### `MODULE-DESIGN-RATIONALE`
 
