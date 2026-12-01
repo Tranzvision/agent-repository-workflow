@@ -1,11 +1,11 @@
-# 好测试与坏测试
+# Good and bad tests
 
 ## Good Tests
 
-**集成风格**: 通过真实的 Interface 测试, 不 mock 内部部分.
+**Integration style**: test through the real Interface; do not mock internal parts.
 
 ```typescript
-// GOOD: 测试可观察的行为
+// GOOD: tests observable behaviour
 test("user can checkout with valid cart", async () => {
   const cart = createCart();
   cart.add(product);
@@ -14,20 +14,20 @@ test("user can checkout with valid cart", async () => {
 });
 ```
 
-特征:
+Characteristics:
 
-- 测试用户/调用方关心的行为
-- 只使用公开 API
-- 经得起内部重构
-- 描述做什么 (WHAT), 不描述怎么做 (HOW)
-- 每个测试一个逻辑断言
+- Tests the behaviour the user/caller cares about
+- Uses only the public API
+- Survives internal refactoring
+- Describes WHAT, not HOW
+- One logical assertion per test
 
 ## Bad Tests
 
-**实现细节测试**: 与内部结构耦合.
+**Implementation-detail tests**: coupled to internal structure.
 
 ```typescript
-// BAD: 测试实现细节
+// BAD: tests implementation details
 test("checkout calls paymentService.process", async () => {
   const mockPayment = jest.mock(paymentService);
   await checkout(cart, payment);
@@ -35,24 +35,24 @@ test("checkout calls paymentService.process", async () => {
 });
 ```
 
-危险信号:
+Warning signs:
 
-- mock 内部协作者
-- 测试私有方法
-- 对调用次数/顺序做断言
-- 重构时测试坏了, 行为却没变
-- 测试名称描述的是怎么做 (HOW), 不是做什么 (WHAT)
-- 通过外部手段验证, 而不是通过 Interface
+- Mocking internal collaborators
+- Testing private methods
+- Asserting call counts or order
+- Tests break on refactoring while behaviour is unchanged
+- The test name describes HOW, not WHAT
+- Verifies through an external channel instead of the Interface
 
 ```typescript
-// BAD: 绕过 Interface 验证
+// BAD: bypasses the Interface to verify
 test("createUser saves to database", async () => {
   await createUser({ name: "Alice" });
   const row = await db.query("SELECT * FROM users WHERE name = ?", ["Alice"]);
   expect(row).toBeDefined();
 });
 
-// GOOD: 通过 Interface 验证
+// GOOD: verifies through the Interface
 test("createUser makes user retrievable", async () => {
   const user = await createUser({ name: "Alice" });
   const retrieved = await getUser(user.id);
@@ -60,17 +60,17 @@ test("createUser makes user retrievable", async () => {
 });
 ```
 
-**同义反复的测试**: 期望值复述了实现, 所以测试天然通过.
+**Tautological tests**: the expected value restates the implementation, so the test always passes.
 
 ```typescript
-// BAD: 期望值按代码的计算方式重新计算
+// BAD: expected value recomputed the way the code computes it
 test("calculateTotal sums line items", () => {
   const items = [{ price: 10 }, { price: 5 }];
   const expected = items.reduce((sum, i) => sum + i.price, 0);
   expect(calculateTotal(items)).toBe(expected);
 });
 
-// GOOD: 期望值是独立的, 已知的字面量
+// GOOD: expected value is an independent, known literal
 test("calculateTotal sums line items", () => {
   expect(calculateTotal([{ price: 10 }, { price: 5 }])).toBe(15);
 });

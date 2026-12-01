@@ -1,64 +1,64 @@
 ---
-description: 扫描代码库中的加深机会, 以可视化 HTML 报告呈现, 再对你选中的那一项展开追问 (grill).
+description: Scan the codebase for deepening opportunities, present them as a visual HTML report, then grill the one you pick.
 name: improve-codebase-architecture
 disable-model-invocation: true
 ---
 
-# 改进代码库架构
+# Improve Codebase Architecture
 
-发现架构上的摩擦, 并提出 **加深机会** (deepening opportunities), 即把浅 Module 变成深 Module 的重构. 目标是可测试性和便于 AI 导航.
+Find architectural friction and propose **deepening opportunities**: refactors that turn shallow modules into deep ones. The aim is testability and AI navigability.
 
-这个命令以项目的领域模型为依据, 建立在共享的设计词汇之上:
+This command is grounded in the project's domain model and built on a shared design vocabulary:
 
-- 运行 `$codebase-design` Skill, 获取架构词汇 (**module**, **interface**, **depth**, **seam**, **adapter**, **leverage**, **locality**) 及其原则 (删除测试, "Interface 就是测试面", "一个 Adapter = 假想的 Seam, 两个 = 真正的 Seam").
-- `CONTEXT.md` 中的领域语言为好的 Seam 命名; `docs/adr/` 中的 ADR 记录了该命令不应重新争论的决定.
+- Run the `$codebase-design` Skill to get the architectural vocabulary (**module**, **interface**, **depth**, **seam**, **adapter**, **leverage**, **locality**) and its principles (the deletion test, "the interface is the test surface", "one adapter = hypothetical seam, two adapters = real seam").
+- The domain language in `CONTEXT.md` names good seams; ADRs in `docs/adr/` record decisions this command should not re-litigate.
 
 ## Process
 
 ### 1. Explore
 
-**先划定范围再扫描, YAGNI.** 加深一个 Module 的回报在于让今后对它的改动更容易, 所以对最近改动过的部分要额外加重权重. 在查看之前先决定 _看哪里_:
+**Scope first, YAGNI.** The payoff of deepening a module is making future changes to it easier, so weight recently changed areas more heavily. Decide _where to look_ before looking:
 
-- 如果用户指明了方向 (某个 Module, 子系统, 痛点), 就按它走, 跳过下面的推断.
-- 否则, 回溯相当一段提交历史 (`git log --oneline`), 找出代码库的热点, 即反复出现的文件和区域, 让这些路径最先吸引你的注意. 如果改动分散, 没有清晰的热点, 就扩大范围.
+- If the user named a direction (a module, a subsystem, a pain point), follow it and skip the inference below.
+- Otherwise, walk back through a meaningful stretch of history (`git log --oneline`) and find the codebase's hotspots: the files and areas that keep reappearing, so that those paths draw your attention first. If changes are scattered and no clear hotspot emerges, widen the scope.
 
-先阅读适用的上下文文件, 以及你所改动区域的任何 ADR.
+Read the applicable context files first, along with any ADRs for the area you are changing.
 
-由 Main Agent 依据 `docs/agents/subagent-allocation.md` 创建或复用一个协作者来遍历代码库. 如果你是 subagent, 向 Main Agent 请求该协作者并等待分配. Main Agent 检查容量并分配任务范围. 自然地探索, 并记下你感到摩擦的地方:
+The Main Agent creates or reuses a collaborator to walk the codebase, per `docs/agents/subagent-allocation.md`. If you are a subagent, ask the Main Agent for that collaborator and wait for the allocation. The Main Agent checks capacity and assigns the scope. Explore naturally, and note where you feel friction:
 
-- 理解一个概念需要在许多小 Module 之间来回跳转的地方在哪里?
-- 哪些 Module 是 **浅** 的, 即 Interface 几乎与实现一样复杂?
-- 哪里为了可测试性而抽出了纯函数, 但真正的 bug 藏在它们如何被调用中 (没有 **locality**)?
-- 哪些紧耦合的 Module 在其 Seam 处发生了泄漏?
-- 代码库的哪些部分没有测试, 或很难通过现有 Interface 测试?
+- Where does understanding one concept require bouncing between many small modules?
+- Where are modules **shallow**, that is, the interface is nearly as complex as the implementation?
+- Where have pure functions been extracted for testability, while the real bugs hide in how they are called (no **locality**)?
+- Where do tightly coupled modules leak across their seams?
+- Which parts of the codebase are untested, or hard to test through the existing interface?
 
-对任何你怀疑是浅的东西应用 **删除测试**: 删掉它会让复杂性集中, 还是只是转移? 答案为 "会集中" 就是你想要的信号.
+Apply the **deletion test** to anything you suspect is shallow: would deleting it concentrate complexity, or just move it? "Concentrates" is the signal you want.
 
 ### 2. Present candidates as an HTML report
 
-把一个依赖 CDN 的 HTML 文件写到会话工作区 (见 `docs/agents/environment.md`), 使仓库的受跟踪路径里不留任何东西. 写入 `<workspace>/architecture-review-<timestamp>.html`, 使每次运行得到新文件. 替用户打开它 (Linux 用 `xdg-open <path>`, macOS 用 `open <path>`, Windows 用 `start <path>`), 并告诉他绝对路径.
+Write a CDN-dependent HTML file to the session workspace (see `docs/agents/environment.md`), so nothing is left in the repo's tracked paths. Write it to `<workspace>/architecture-review-<timestamp>.html`, so each run gets a new file. Open it for the user (`xdg-open <path>` on Linux, `open <path>` on macOS, `start <path>` on Windows), and tell them the absolute path.
 
-报告用 **Tailwind (CDN)** 做布局和样式, 在用图/流程/时序能可靠表达结构的地方用 **Mermaid (CDN)** 画图. 把 Mermaid 与手工制作的 CSS/SVG 视觉混用: 关系呈图状 (调用图, 依赖, 时序) 时用 Mermaid, 想要更有编辑感的东西 (质量图, 剖面, 折叠动画) 时用手工搭的 div/SVG. 每个候选都有一个 **前后对比可视化**. 要有视觉感.
+The report uses **Tailwind (CDN)** for layout and styling, and **Mermaid (CDN)** for diagrams wherever a graph, flow or sequence expresses the structure reliably. Mix Mermaid with hand-crafted CSS/SVG visuals: use Mermaid where the relationships are graph-shaped (call graphs, dependencies, sequences), and hand-built divs/SVG where you want something more editorial (quality diagrams, cross-sections, collapsing animations). Each candidate gets a **before/after visualisation**. Make it visual.
 
-为每个候选渲染一张卡片, 字段见 `./HTML-REPORT.md` 的 Candidate card 节; 收益用 locality 和 leverage 解释, 并说明测试将如何改善.
+Render one card per candidate, with the fields described in the Candidate card section of `./HTML-REPORT.md`. Explain the benefit in terms of locality and leverage, and say how the tests would improve.
 
-报告以 **首选推荐** 章节收尾: 你会先处理哪个候选, 以及为什么.
+Close the report with a **Recommended first** section: which candidate you would tackle first, and why.
 
-**领域部分使用适用上下文文件中的词汇, 架构部分使用 `$codebase-design` 的词汇.** 如果该文件定义了 "Order", 就说 "Order intake module", 不要说 "FooBarHandler", 也不要说 "Order service".
+**Use the vocabulary of the applicable context file for the domain parts, and the vocabulary of `$codebase-design` for the architectural parts.** If the file defines "Order", say "Order intake module", not "FooBarHandler", and not "Order service".
 
-**ADR 冲突**: 如果某个候选与现有 ADR 矛盾, 只有当摩擦真实到值得重新审视该 ADR 时才提出. 在卡片中明确标出 (例如警告提示框: _"与 ADR-0007 矛盾, 但值得重新讨论, 因为..."_). 不要列出 ADR 所禁止的每一种理论上的重构.
+**ADR conflicts**: if a candidate contradicts an existing ADR, raise it only when the friction is real enough to warrant revisiting that ADR. Flag it in the card explicitly (for example as a warning callout: _"Contradicts ADR-0007, but worth reopening because..."_). Do not list every theoretical refactor the ADR forbids.
 
-完整的 HTML 骨架, 图示模式和样式指引见 `./HTML-REPORT.md`.
+For the full HTML skeleton, diagram patterns and styling guidance, see `./HTML-REPORT.md`.
 
-现在 **不要** 提出 Interface. 文件写好后, 询问用户: "你想探索其中哪几项?"
+Do **not** propose interfaces yet. Once the file is written, ask the user: "Which of these would you like to explore?"
 
 ### 3. Grilling loop
 
-用户选定一个候选后, 运行 `$grilling` Skill 与他一起走完决策树: 约束, 依赖, 加深后 Module 的形状, Seam 背后放什么, 哪些测试会保留.
+Once the user picks a candidate, run the `$grilling` Skill to walk the decision tree with them: constraints, dependencies, the shape of the deepened module, what sits behind the seam, and which tests survive.
 
-随着决定逐渐成形, 副作用就地发生, 运行 `$domain-modeling` Skill 让领域模型随之保持最新:
+As decisions crystallise, update the domain model in place by running the `$domain-modeling` Skill:
 
-- **用适用上下文文件中没有的概念为加深后的 Module 命名?** 把该术语加到那里.
-- **对话中澄清了一个模糊术语?** 当场更新适用的上下文文件.
-- **用户以有分量的理由否决了候选?** 提议记录 ADR, 措辞类似: _"要我把它记录为 ADR, 以免今后的架构评审再次建议它吗?"_ 只有当未来的探索者确实需要该理由来避免重复建议同一件事时才提议, 跳过临时性的理由 ("现在不值得") 和不言自明的理由.
-- **想为加深后的 Module 探索备选 Interface?** 运行 `$codebase-design` Skill, 使用其 design-it-twice 并行 sub-agent 模式.
+- **Naming the deepened module with a concept not in the applicable context file?** Add the term there.
+- **Clarifying a fuzzy term during the conversation?** Update the applicable context file on the spot.
+- **User rejects the candidate for a load-bearing reason?** Offer to record an ADR, phrased along these lines: _"Want me to record this as an ADR so future architecture reviews don't re-suggest it?"_ Offer only when a future explorer genuinely needs the reason to avoid re-suggesting the same thing. Skip ephemeral reasons ("not worth it right now") and self-evident ones.
+- **Want to explore alternative interfaces for the deepened module?** Run the `$codebase-design` Skill and use its design-it-twice parallel sub-agent pattern.

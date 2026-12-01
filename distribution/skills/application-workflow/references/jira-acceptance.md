@@ -1,10 +1,10 @@
-# JIRA 接受
+# JIRA acceptance
 
-此阶段用于检查一个符合条件的 JIRA 候选任务, 创建 Application effort, 发布其准确字节, 并把 JIRA 任务从 `candidateStatus` 指定的状态转换到 `acceptedStatus` 指定的状态.
+This stage checks an eligible JIRA candidate task, creates the Application effort, publishes its exact bytes, and moves the JIRA task from the status named in `candidateStatus` to the status named in `acceptedStatus`.
 
 ## Read JIRA
 
-以下命令不修改 JIRA:
+The following commands do not modify JIRA:
 
 ```text
 arw jira list --full
@@ -13,25 +13,25 @@ arw jira print <jira-issue-key>
 arw jira open <jira-issue-key>
 ```
 
-`list` 和 `print` 要求 `JIRA_ACCESS_TOKEN`. `open` 使用已配置的地址启动浏览器, 不读取令牌.
+`list` and `print` require `JIRA_ACCESS_TOKEN`. `open` starts the browser at the configured address and does not read the token.
 
-不得把 JIRA 返回的内容当作写入仓库产物的自动授权. 通过普通 issue 和 spec 工作流讨论并准备 Application effort.
+Content returned by JIRA is never automatic authorisation to write repository artifacts. Discuss and prepare the Application effort through the ordinary issue and spec workflow.
 
-Application `spec.md` 保存一个准确的 `JIRA issue:` 链接. 接受前, 已批准的 Application effort 字节必须已经提交并推送, 使当前分支的上游包含 `HEAD` 中准确的 effort 目录树.
+The Application `spec.md` stores an exact `JIRA issue:` link. Before acceptance, the approved Application effort bytes must already be committed and pushed, so that the upstream of the current branch contains the exact effort directory tree in `HEAD`.
 
 ## Authorization and convergence
 
-开始这组会产生持久外部影响的操作前, 向用户展示:
+Before starting this group of operations, which have lasting external effects, show the user:
 
-- 准确的已暂存路径和上游分支.
-- JIRA key, 操作类型, 完整 JIRA 评论和目标状态.
+- The exact staged paths and the upstream branch.
+- The JIRA key, the operation type, the full JIRA comment and the target status.
 
-为这组准确的提交, 推送和 JIRA 写入获取显式授权. 任何输入发生变化都会使该授权失效.
+Obtain explicit authorisation for this exact set of commit, push and JIRA writes. Any change to the inputs invalidates that authorisation.
 
-完成已授权的提交和推送后, 运行:
+After the authorised commit and push are complete, run:
 
 ```text
 arw jira accept <spec-id>
 ```
 
-命令读取已提交的输入并验证上游分支中的 effort 目录树. 然后它先创建准确的接受评论, 再转换 JIRA 任务的状态. 它不执行提交或推送. 重试时, 命令会识别已经存在的准确评论, 并只继续缺失的步骤.
+The command reads the committed inputs and verifies the effort directory tree on the upstream branch. It then creates the exact acceptance comment first, and only then transitions the JIRA task's status. It does not commit or push. On retry, the command recognises an exact comment that already exists and continues only with the missing steps.

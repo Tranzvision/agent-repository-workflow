@@ -1,5 +1,5 @@
 ---
-description: Repository Profile 配置了 Code Map 根目录时, 更改覆盖范围内的源码, 或编写, 修改和核对 Code Map README 前使用.
+description: Use when the Repository Profile configures Code Map root directories, before changing source code within their coverage, or when writing, modifying or verifying Code Map READMEs.
 name: code-maps
 ---
 
@@ -7,28 +7,28 @@ name: code-maps
 
 ## When to use Code Maps
 
-只有当 `arw-lock.json` 中的 Repository Profile 配置了一个或多个 Code Map 根目录时才使用 Code Map. 更改覆盖范围内的源码前, 读取已配置根目录中的 Code Map README, 以及管辖变更文件的每个更具体的 Code Map.
+Use Code Maps only when the Repository Profile in `arw-lock.json` configures one or more Code Map root directories. Before changing source code within coverage, read the Code Map README of each configured root, and each more specific Code Map that governs a changed file.
 
-如果 issue 添加, 删除, 移动或大幅更改覆盖范围内的源码, 检查完整的受影响范围, 并在同一个 issue 中更新每个适用的 Code Map. 不得仅因目录存在就创建 Code Map.
+If an issue adds, deletes, moves or substantially changes source within coverage, review the full affected scope and update every applicable Code Map in the same issue. Do not create a Code Map merely because a directory exists.
 
 ## Authority and ownership
 
-仓库负责每个 Code Map README. Main Agent 根据当前仓库源码和已经确认的设计文档编写其散文. ARW 命令只验证覆盖范围和结构, 不生成, 重写, 迁移, 降级或删除 Code Map 散文.
+The repository owns each Code Map README. The Main Agent writes its prose from the current repository source and from the confirmed design documents. ARW commands only verify coverage and structure; they do not generate, rewrite, migrate, demote or delete Code Map prose.
 
-把 Repository Profile 作为已配置根目录, 包含路径匹配模式和排除路径匹配模式的权威来源. 不得根据语言, 框架, 测试配置或较早安装的规则副本推断 Code Map 范围.
+Treat the Repository Profile as the authoritative source for the configured roots, the path-matching patterns and the exclusion path-matching patterns. Do not infer Code Map scope from the language, the framework, the test configuration or an earlier installed copy of the rules.
 
-Code Map 描述当前源码树. 它包含:
+A Code Map describes the current source tree. It contains:
 
-- 目录责任.
-- 重要文件和子目录.
-- 这些文件和目录之间的关系.
-- 理解和更改代码所需的 Interface 和修改边界.
+- Directory responsibilities.
+- Important files and subdirectories.
+- Relationships among those files and directories.
+- Interfaces and modification boundaries needed to understand and change the code.
 
-不得使用 Code Map 记录未来设计, 待办事项清单, 机械生成的清单, 或属于规范, ADR 或领域上下文的内容.
+Do not use a Code Map to record future design, to-do lists, mechanically generated inventories, or content that belongs in a spec, an ADR or domain context.
 
 ## Required format
 
-Code Map 是使用 LF 行尾的普通 UTF-8 `README.md`. 其前置元数据精确包含一个受支持的版本字段和一个类型字段:
+A Code Map is a plain UTF-8 `README.md` with LF line endings. Its front matter contains exactly one supported version field and one kind field:
 
 ```markdown
 ---
@@ -37,7 +37,7 @@ code-map-kind: directory
 ---
 ```
 
-对于主要解释目录结构和用法的源码区域, Code Map 使用 `code-map-kind: directory`. 其二级标题按以下精确顺序排列:
+For a source area whose main purpose is to explain directory structure and usage, the Code Map uses `code-map-kind: directory`. Its level-two headings appear in this exact order:
 
 1. `Overview`
 2. `Directory Or File List`
@@ -46,7 +46,7 @@ code-map-kind: directory
 5. `Modification Boundaries`
 6. `Related Documents`
 
-如果覆盖区域提供一致的公开 Interface, 并且需要明确的阅读入口, 使用 `code-map-kind: module`. 其二级标题按以下精确顺序排列:
+If the covered area provides a consistent public interface and needs an explicit reading entry point, use `code-map-kind: module`. Its level-two headings appear in this exact order:
 
 1. `Overview`
 2. `Directory Or File List`
@@ -56,10 +56,10 @@ code-map-kind: directory
 6. `Modification Boundaries`
 7. `Related Documents`
 
-列表内容必须有所取舍. 只有在某项的责任或关系能够帮助读者导航或安全修改覆盖范围内的源码时, 才提及它. 上级 Code Map 描述必要的下级 Code Map 和相关源码关系, 但不枚举排除路径, 仅测试路径或每个后代项.
+List content must be selective. Mention an item only when its responsibility or relationships help a reader navigate or safely modify the source within coverage. A parent Code Map describes the necessary child Code Maps and the relevant source relationships, but does not enumerate excluded paths, test-only paths or every descendant item.
 
 ## Verification and conflicts
 
-更改已配置的 Code Map 或覆盖范围内的源码后, 运行 `arw code-map verify`.
+After changing a configured Code Map or source within coverage, run `arw code-map verify`.
 
-不得覆盖必要 Code Map 路径中的普通 README. 没有适用的用户明确选择时, 不得删除或降级位于变更的 Repository Profile 之外的 Code Map. 如果当前源码, Repository Profile 和现有 Code Map 之间的分歧需要设计或责任归属决定, 停止受影响的写入并询问用户.
+Do not overwrite an ordinary README at a required Code Map path. Without an applicable explicit user choice, do not delete or demote a Code Map outside the changed Repository Profile. If the divergence among the current source, the Repository Profile and the existing Code Maps requires a design or responsibility decision, stop the affected writes and ask the user.
