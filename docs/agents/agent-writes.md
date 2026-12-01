@@ -1,51 +1,51 @@
 <!-- arw:managed:start -->
-# Agent 写入与恢复
+# Agent Writes and Recovery
 
 ## Scope
 
-所有 Agent 文件写入都使用本规则, 包括代码, 测试, 文档, 新建文件和临时产物. 各运行环境的 Main Agent 负责其授权范围内的可恢复基线, 写入分配和交接; 与用户沟通的 Main Agent 独占 Git 写入及 Git 恢复责任. 自己写入时也遵守同一责任边界. 任务委派和实例复用遵循 `./subagent-allocation.md`.
+This rule applies to every Agent file write, including code, tests, documents, new files and temporary artifacts. The Main Agent of each runtime environment is responsible for the recoverable baseline, write assignments and handoffs within its authorised scope; the Main Agent that communicates with the user has exclusive responsibility for Git writes and Git recovery. An Agent that writes a file itself observes the same responsibility boundary. Task delegation and instance reuse follow `./subagent-allocation.md`.
 
-本规则管理 Agent 的写入分工, 不替代 ARW Engine 各操作已有的事务与恢复合同. 独立 Reviewer 的写入限制见 `./reviewer.md` 的 Single-agent execution 节, 保留独立判断和准确字节提升要求.
+This rule governs the division of Agent writes and does not replace the transaction and recovery contracts that each ARW Engine operation already has. The write restrictions for an independent Reviewer are in the Single-agent execution section of `./reviewer.md`, which keeps independent judgement and the requirement for exact byte-level promotion.
 
 ## Prepare the baseline
 
-各运行环境的 Main Agent 在开始自己的写入或分派写入任务前, 检查目标现状并确认可恢复基线. 正常基线使用已提交或已暂存的准确内容.
+Before starting its own writes or dispatching write tasks, the Main Agent of each runtime environment checks the current state of the targets and confirms a recoverable baseline. The normal baseline uses the exact committed or staged content.
 
-目标包含已有修改时, 该 Main Agent 先确认内容归属和适用的暂存授权. 条件满足后, 由与用户沟通的 Main Agent 将准确内容暂存为基线. 条件尚未满足时, 先解决这些前提, 再开始该范围的写入.
+When a target already contains modifications, that Main Agent first confirms who owns the content and the applicable staging authorisation. Once those conditions are met, the Main Agent that communicates with the user stages the exact content as the baseline. When the conditions are not yet met, resolve those prerequisites first, and only then start writing in that scope.
 
-新文件以写入前不存在为恢复起点; 所属运行环境的 Main Agent 在已有授权内划定允许创建新文件的路径范围, 范围外不创建. 只有确实无法先暂存再工作时, 才允许由该 Main Agent 保存已有内容的副本作为例外. 恢复能力不得依赖承担任务的 Agent 没有犯错.
+A new file's recovery starting point is its non-existence before the write. Within its existing authorisation, the Main Agent of the relevant runtime environment defines the path scope in which new files may be created, and creates none outside that scope. Only when it is truly impossible to stage first and then work may that Main Agent keep a copy of existing content as an exception. Recoverability must not depend on the Agent carrying out the task not making mistakes.
 
-受保护文档的用户确认遵循 `rule-and-design-changes` Skill. 其专门确认范围不因本规则适用于所有文件而扩大. 基线准备不自行授予暂存, 提交, 删除或丢弃修改的权限.
+User confirmation for protected documents follows the `rule-and-design-changes` Skill. Its specific confirmation scope is not widened because this rule applies to all files. Preparing a baseline does not by itself grant permission to stage, commit, delete or discard modifications.
 
 ## Assign and hand off
 
-各运行环境的 Main Agent 按精确文件或目录分配互不重叠的写入范围, 检查目录包含关系, 并把自己正在写入的范围纳入协调. 同一文件同一时间只有一个写入者. 不按不同函数或区域并发分配.
+The Main Agent of each runtime environment assigns non-overlapping write scopes by exact file or directory, checks for directory containment, and includes the scope it is writing itself in the coordination. Only one writer may modify a given file at a time. Do not assign concurrent writes by function or by area.
 
-分派时交代任务要求, 允许写入的范围, 恢复基线, 所需定向验证和应返回的证据.
+When dispatching, state the task requirements, the permitted write scope, the recovery baseline, the targeted validation required, and the evidence to be returned.
 
-承担任务的 Agent 发现需要修改分配范围之外的文件, 或遇到尚未解决的重要决定时, 先向所属运行环境的 Main Agent 报告. 与用户沟通的 Main Agent 协调写入范围, 或按重要决定规则提交用户确认. 独立 Reviewer 不分配写入任务; 缺少必要输入或授权时, 按 `./reviewer.md` 的 Communication and observation 节返回不完整状态并说明原因. 在此之前, 不执行依赖该协调或决定的修改.
+An Agent carrying out a task that finds it must modify a file outside its assigned scope, or meets an unresolved important decision, first reports to the Main Agent of its runtime environment. The Main Agent that communicates with the user coordinates the write scope, or submits the decision for user confirmation under the important-decisions rule. An independent Reviewer is not assigned write tasks; when a necessary input or authorisation is missing, it returns an incomplete status with the reason, as described in the Communication and observation section of `./reviewer.md`. Until then, do not make any change that depends on that coordination or decision.
 
-共享文件由所属运行环境的 Main Agent 在授权范围内安排串行修改. 该 Main Agent 也可以先确认原写入者停止并交接当前结果, 再转交文件, 让接收者明确当前内容和基线. 不引入文件锁或任务领取命令.
+A shared file is modified serially by the Main Agent of its runtime environment within its authorised scope. That Main Agent may also first confirm that the previous writer has stopped and handed over its current result, then transfer the file, so the recipient knows the exact current content and baseline. Do not introduce file locks or task-claiming commands.
 
 ## Issue concurrency
 
-默认串行写入: 同一时间只有一个 Agent 有权修改工程内的已跟踪文件, 即只实施一个 issue, 在主工作区进行. 上一个 issue 提交后, 或停在不留未提交修改的状态后, 下一个 issue 才开始写入. 限制的是同时写工程文件, 不是同时运行: 不写已跟踪文件的工作可以与之并行, 有空余额度和名额时应当并行, 包括研究, 审核, 测量, 日常检查等非 issue 任务中不写已跟踪文件的部分, 以及后续 issue 的前期准备和纯分析 (设计分析, 方案复核, issue 草稿, 实施计划; 结果作为报告返回或写在 `.tmp/` 下, 轮到该 issue 写入时再落盘). 小 issue 尽量合并为一个 issue 一起实施, 以减少审核轮次: 合并后的工作能在一个上下文中完成即可, 内容不相关也可以合并, 相关的优先归入同一个 issue; 开始下一个 issue 前检查待办中是否有可合并的 issue. 合并后的 issue 预计改动 (`git diff --numstat` 新增与删除行数之和, 含 `.scratch` 和各副本) 超过约 1000 行时按相关性拆成多个 issue, 不为减少审核轮次合并出更大的 issue. 这个口径只用于合并上限, 与根 `AGENTS.md` 体积预算的口径 (按任务类型只计代码行或文档字符) 无关, 两者互不替代.
+Writes are serial by default: at any time only one Agent may modify the tracked files of the project, that is, only one issue is implemented at a time, in the main work tree. The next issue starts writing only after the previous issue is committed, or after it stops in a state with no uncommitted modifications. The limit applies to writing project files at the same time, not to running at the same time: work that does not write tracked files may run in parallel, and should do so whenever spare quota and slots are available. This includes the parts of research, review, measurement and daily checks that do not write tracked files, and the preparatory and purely analytical work for later issues (design analysis, review of plans, issue drafts, implementation plans; their results are returned as reports or written under `.tmp/`, and are placed on disk when their issue's turn to write comes). Merge small issues into one issue where possible, to reduce review rounds: the merged work only needs to be completable within one context, and unrelated content may also be merged, but related work should preferably be grouped into the same issue. Before starting the next issue, check the backlog for issues that can be merged. When the expected change of a merged issue (the sum of added and deleted lines from `git diff --numstat`, including `.scratch` and each copy) exceeds about 1000 lines, split it into several issues by relevance, and do not merge into a larger issue just to reduce review rounds. This count is used only as the merge ceiling, and it is unrelated to the budget counting of the root `AGENTS.md` (code lines only, or document characters, by task type); neither replaces the other.
 
-用户可以把默认改为并行实施多个 issue. 并行实施, 以及删除 worktree, 仓库或其 `.tmp` 前, 读取 `./parallel-implementation.md`.
+The user may change the default to implement several issues in parallel. Before implementing in parallel, or before deleting a worktree, a repository or its `.tmp`, read `./parallel-implementation.md`.
 
 ## Git and recovery
 
-所有 Git 写入命令, 包括 `git add`, 取消暂存和恢复, 都只由与用户沟通的 Main Agent 执行, 子 Agent 和独立 Reviewer 也不得通过脚本或其他工具间接改变实际仓库的 Git 状态. 必要的只读 Git 操作允许 subagent 执行, 包括获取历史内容和准确的审查比较; subagent 不承担仓库状态管理职责.
+All Git write commands, including `git add`, unstaging and restoring, are run only by the Main Agent that communicates with the user. Subagents and independent Reviewers must also not change the actual repository's Git state indirectly through scripts or other tools. Necessary read-only Git operations may be performed by subagents, including fetching historical content and exact review comparisons; a subagent does not take on repository state management.
 
-与用户沟通的 Main Agent 集中管理 Git 写入, 使 subagent 不会自行改变恢复和用户审核的依据.
+The Main Agent that communicates with the user centralises Git writes so that subagents cannot change the basis of recovery and user review on their own.
 
-发生错误时, 所属运行环境的 Main Agent 先停止受影响的写入, 再按适用授权恢复相应范围, 包括错误修改, 删除和新增文件. 涉及 Git 写入的恢复仍只由与用户沟通的 Main Agent 执行. 恢复不得丢失用户已有修改或其他任务成果, 不扩大到无关范围.
+When an error occurs, the Main Agent of the affected runtime environment first stops the affected writes, then restores the corresponding scope within the applicable authorisation, including erroneous modifications, deletions and new files. Recovery involving Git writes is still performed only by the Main Agent that communicates with the user. Recovery must not lose the user's existing modifications or other tasks' results, and must not extend beyond the unrelated scope.
 
 ## Delivery and review
 
-承担任务的 Agent 完成范围内交付和定向验证, 向所属运行环境的 Main Agent 返回修改结果, 验证证据及未解决的问题. 所属运行环境的 Main Agent 核对子 Agent 交付的结果; 与用户沟通的 Main Agent 组织最终集成验证, 管理正式完成记录和状态, 并按适用工作流组织实施前与提交前审查.
+An Agent carrying out a task completes delivery and targeted validation within its scope, and returns the modification results, validation evidence and unresolved problems to the Main Agent of its runtime environment. The Main Agent of that runtime environment checks the results delivered by subagents. The Main Agent that communicates with the user organises the final integration validation, manages the formal completion records and status, and organises the pre-implementation and pre-commit reviews under the applicable workflow.
 
-独立 Reviewer 的结果由与用户沟通的 Main Agent 按 `./subagent-findings.md` 独立核对, 完成必要的用户决定后再分派修复. 交接前重新确认范围和基线. 实现者不组织这些审查, 不审核自己的候选内容.
+The Main Agent that communicates with the user independently checks the results of independent Reviewers under `./subagent-findings.md`, and dispatches fixes only after the necessary user decisions are complete. Reconfirm the scope and baseline before handing off. The implementer does not organise these reviews and does not review its own candidate content.
 <!-- arw:managed:end -->
 <!-- arw:repository-owned:start -->
 None.

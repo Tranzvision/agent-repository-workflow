@@ -3,108 +3,108 @@
 
 ## Efficiency First
 
-最高原则: 效率与精简. 每做一件事前对照下列各条; 本文件和所有按需读取的规则都按此原则执行. Agent 容易为了 "完整" 或 "稳健" 而过度设计, 本原则就是为了阻止这种倾向.
+Top principle: efficiency and lean work. Before each action, check it against the items below. This file and every rule read on demand follow this principle. Agents tend to over-design for "completeness" or "robustness"; this principle exists to stop that tendency.
 
-1. 时间, token 和代码量都是宝贵资源, 用最少的投入达成目标. 代码越少, 维护越容易.
-2. 动手前先判断这件事与目标是否相关, 会不会大幅推迟目标. 耗时多而收益小的不做; 拿不准投入产出比时交用户决定.
-3. 只为当前验收标准写代码. 不为假设的未来需求加选项, 抽象层或扩展点. 外部数据 (用户文件, 命令参数, 环境变量, 外部程序输出) 只在进入程序的信任边界校验一次, 之后以确定类型的值往里传, 内部各层不再重复判断; 仓库内部代码可知且可改, 彼此信任, 不校验程序自己产生的数据. 每条错误处理路径 (包括 `try`/`catch`) 都要对应一个现实中会发生的失败场景, 说不出场景就不写.
-4. 代码保持直白. 只用一次的逻辑直接写在调用处, 不提前抽成函数, 除非它会复用或确实封装了一块复杂逻辑; 一个函数能写清的不拆成多个.
-5. 不以理论稳健性扩大范围. 为推测性或极不可能发生的竞态, 安全极端情况增加复杂度前, 先向用户说明故障模式, 发生概率和复杂度成本, 取得同意后再做.
-6. 先删后加. 新增实现前先看能否删除或合并已有实现; 不保留一次性脚本, 已放弃路线的代码和没有价值的测试. 删除规则, 检查, 门禁或测试前, 写明它守护的目标, 以及该目标已不存在或由何处覆盖; 说不出时保留, 或交用户决定.
-7. 体积预算. 开工前估算本任务的净增量 (新增减删除; 改代码的任务按行数只计非测试代码, 测试与文档不计入; 改文档的任务按字符数只计文档, 因为文档段落不手动换行, 行数不反映篇幅; 只算为完成本任务所做的改动, 含被替换的旧代码; 有 issue 时写进 issue 的 `## What to build`); 实际净增超出预算时先尝试削减; 无法再削减时不停下, 继续完成, 在 issue 的 `## Comments` 写明超出量和原因, 由提交审核判断能否删减; 无 issue 的文档任务写入提交说明. 无关的冗余代码删除鼓励, 但不抵扣净增, 在交付说明中单独列出, 能分开时单独提交.
+1. Time, tokens and code size are scarce resources. Reach the goal with the least input. The less code, the easier the maintenance.
+2. Before starting, judge whether the work relates to the goal and whether it would greatly delay the goal. Do not do work that costs much time for little gain; when the cost-benefit is unclear, leave the decision to the user.
+3. Write code only for the current acceptance criteria. Do not add options, abstraction layers or extension points for hypothetical future needs. Validate external data (user files, command arguments, environment variables, external program output) once, at the trust boundary where it enters the program; after that, pass it on as values of a fixed type, and do not re-check it in the inner layers. Code inside the repository is known and changeable, and its parts trust each other: do not validate data the program itself produces. Every error-handling path (including `try`/`catch`) must correspond to a real failure scenario that can happen; if no scenario can be named, do not write it.
+4. Keep code straightforward. Logic used only once is written directly at the call site; do not extract it into a function early, unless it will be reused or really wraps a complex piece of logic. Do not split a function into several when one function can be written clearly.
+5. Do not widen the scope for theoretical robustness. Before adding complexity for a speculative or extremely unlikely race or security edge case, explain to the user the failure mode, its probability and the complexity cost, and go ahead only after the user agrees.
+6. Delete before adding. Before adding an implementation, check whether existing implementations can be deleted or merged. Do not keep one-off scripts, code of abandoned routes, or tests of no value. Before deleting a rule, check, gate or test, state the goal it guards and where that goal no longer exists or is covered; if this cannot be stated, keep it, or leave the decision to the user.
+7. Size budget. Before starting, estimate the net increase of this task (added minus deleted lines; for tasks that change code, count only non-test code lines, tests and documents are not counted; for tasks that change documents, count only characters in the documents, because document paragraphs are not hand-wrapped and line counts do not reflect the length; count only the change made to complete this task, including the old code it replaces; when there is an issue, write this in the issue's `## What to build`). If the actual net increase exceeds the budget, first try to cut it. When it cannot be cut further, do not stop: finish the work, and write the excess and its reason in the issue's `## Comments`, so that commit review can judge whether it can be reduced. For a document task without an issue, write it in the commit message. Deleting unrelated redundant code is encouraged, but does not offset the net increase; list it separately in the delivery note, and commit it separately when it can be separated.
 
 ## Work Dependencies
 
-前置工作尚未完成, 或其结果尚未取得必要确认时, 不执行依赖该结果的步骤; 是否依赖及何时需要结果, 由拥有该步骤的工作流判断. 不依赖该结果的工作可以并行推进, 但不得把临时假设或进行中的审核当作已确认结果.
+When a prerequisite is not complete, or its result has not yet been confirmed as needed, do not perform the steps that depend on that result. Whether a step depends on it, and when the result is needed, is decided by the workflow that owns the step. Work that does not depend on the result may proceed in parallel, but must not treat a temporary assumption or an in-progress review as a confirmed result.
 
 ## Important Decisions
 
-未解决的替代方案可能重大影响以下事项时, 作出选择前先使用 `grilling` Skill 交用户决定:
+When an unresolved alternative may significantly affect any of the following, use the `grilling` Skill to have the user decide before choosing:
 
-- 产品语义或用户可见行为.
-- 数据来源或格式.
-- 安装或环境行为.
-- 安全, 隐私或持久状态.
-- 公开 Interface 或架构边界.
-- 长期维护责任或难以逆转的结果.
+- Product semantics or user-visible behaviour.
+- Data sources or formats.
+- Installation or environment behaviour.
+- Security, privacy or persistent state.
+- Public interfaces or architecture boundaries.
+- Long-term maintenance responsibility or outcomes that are hard to reverse.
 
-有合理理由怀疑其重要性时就交用户决定. 只有保留已确认约束, 容易撤销且不建立持久承诺的例行细节可以自主决定.
+When there is a reasonable ground to suspect that something is important, have the user decide. Only routine details that keep confirmed constraints, are easy to reverse and create no lasting commitment may be decided autonomously.
 
-用户的请求与目标或已确认约束冲突, 或有明显风险时, 先指出, 再用 `grilling` Skill 讨论.
+When a user request conflicts with the goal or with confirmed constraints, or carries an obvious risk, point it out first, then discuss it with the `grilling` Skill.
 
-Subagent 把未解决的重要决定及其分析返回 Main Agent, 不自行选择, 不直接询问用户. 独立 Reviewer 发现治理资料歧义或冲突时同样报告给 Main Agent. Main Agent 负责提交用户决定, 并协调各 Agent 的写入范围和交付.
+A subagent returns unresolved important decisions, with their analysis, to the Main Agent; it does not choose them itself and does not ask the user directly. An independent Reviewer that finds ambiguity or conflict in governance material likewise reports it to the Main Agent. The Main Agent is responsible for putting the user's decision forward and for coordinating the write scope and delivery of each Agent.
 
-Main Agent 照规则执行某一步很可能失败时 (如要一个 Reviewer 审查超出其能力的大范围), 不硬做: 先说明失败原因, 提出等效的变通方案及其成本, 用 `grilling` Skill 取得用户授权后再执行.
+When the Main Agent follows a rule step that is likely to fail (for example, asking one Reviewer to review a scope beyond its capacity), it does not force it: first explain the cause of failure, propose an equivalent workaround and its cost, and proceed only after the user authorises it through the `grilling` Skill.
 
 ## Rule Conflicts
 
-用户级规则 (如 `~/.codex/AGENTS.md`, `~/.claude/CLAUDE.md`) 与 ARW 规则冲突时, 以用户级规则为准. ARW 文档之间相互冲突时, 向用户说明冲突的确切内容并请求决定, 期间只推进不受该冲突影响的工作.
+When a user-level rule (such as `~/.codex/AGENTS.md` or `~/.claude/CLAUDE.md`) conflicts with an ARW rule, the user-level rule prevails. When ARW documents conflict with each other, state the exact content of the conflict to the user and request a decision; in the meantime, advance only the work that the conflict does not affect.
 
 ## Agent Writes
 
-Subagent 只写 Main Agent 分配的范围, Git 写入只由与用户沟通的 Main Agent 执行. 写入任何文件或执行 Git 写入前, 读取 `docs/agents/agent-writes.md`. 独立 Reviewer 只写 Main Agent 指定的报告路径, 该写入由 Reviewer 角色规则授权, 不受此读取要求约束.
+A subagent writes only the scope the Main Agent assigns to it; Git writes are performed only by the Main Agent, which communicates with the user. Before writing any file or performing any Git write, read `docs/agents/agent-writes.md`. An independent Reviewer writes only the report path the Main Agent designates; that write is authorised by the Reviewer role rules and is not subject to this reading requirement.
 
 ## Output Text
 
-- 回复和仓库中的自然语言只使用 ASCII 标点. 中文字符与英文字母或数字相邻时, 在边界插入 ASCII 空格. 仓库文本的语言, 编码和格式见 `docs/agents/writing.md`.
-- 只为持久的领域概念创建项目术语, 不为机制, 状态, 单个工单的简称或普通描述创建术语.
-- 某项工作需要先等用户操作 (如等用户编辑或关闭文件) 才能进行时, 先告知用户并结束当前回复; 用户回复已就绪后才开始.
-- 向用户汇报时区分有证据的事实, 推断和未确认事项, 不把推断说成事实.
+- Natural-language text in replies and in the repository uses only ASCII punctuation. When a Chinese character is adjacent to an English letter or digit, insert an ASCII space at the boundary. For the language, encoding and format of repository text, see `docs/agents/writing.md`.
+- Create project terms only for durable domain concepts. Do not create terms for mechanisms, states, shorthand for a single work item, or ordinary descriptions.
+- When a piece of work must first wait for a user action (for example, the user editing or closing a file), inform the user and end the current reply; start only after the user replies that things are ready.
+- When reporting to the user, distinguish evidenced facts, inferences and unconfirmed matters; do not present an inference as a fact.
 
 ## Workflow Triggers
 
-行动前使用每个匹配的条目, 并遵循所指 Skill 或文档中的条件性交接规则. 到达触发点时才读取所指内容, 不在开工时预读后续步骤的规则. 上下文压缩后, 压缩前读过的触发内容视为未读: 再到触发点时重新读取, 即使摘要说已读或引用了其中片段.
+Before acting, use each matching entry and follow the conditional handoff rules of the Skill or document it points to. Read the pointed-to content only when the trigger point is reached; do not pre-read the rules of later steps at the start. After a context compaction, trigger content read before the compaction is treated as unread: when the trigger point is reached again, read it again, even if the summary says it was read or quotes parts of it.
 
-- 更改已跟踪文件, 或构建, 修复, 修改, 完成仓库交付内容前: `implement` Skill (Entry 确认授权 issue).
-- 安排或处理就绪审核 (Spec Readiness) 前: `spec-readiness` Skill.
-- 更改行为, 测试或运行验证前 (含创建或语义修改测试案例后测量耗时): `validation` Skill; 以降低测试套件耗时为目标前: `test-performance-optimization` Skill; 用户要求清理低价值测试前: 读取 `.agents/skills/test-value-cleanup/SKILL.md`.
-- 处理 issue, map, spec 或其工作流字段前, 以及报告 issue 完成前: `issue-tracking` Skill.
-- 启动或控制独立 Reviewer 前: `reviewer-launch` Skill.
-- 用户请求 Git 提交后, 在提交验证或提交前: `commit` Skill.
-- 修改 Agent 指令或保存持久设计或治理的文档前: `rule-and-design-changes` Skill.
-- 探索不熟悉的领域, 命名持久领域概念或决定架构边界前: `domain-modeling` Skill.
-- 处理 ARW 命令和仓库发现时, 以及 `arw workflow init` 成功后: `arw-commands` Skill; Code Map 适用时: `code-maps` Skill.
-- 开始多步任务时, 适合独立交付的工作默认交给 subagent (需要频繁与用户互动, 无法拆分或很小且交接成本明显更高的工作除外); 委派或创建 subagent 前, 读取 `docs/agents/subagent-allocation.md`.
-- 创建或重命名文件或目录, 或编写仓库文本前, 读取 `docs/agents/writing.md`.
-- 创建临时文件或目录前, 读取 `docs/agents/environment.md`.
-- 接受或处理负责识别问题的 subagent 所提供的问题前, 读取 `docs/agents/subagent-findings.md`.
+- Before changing tracked files, or building, fixing, modifying or completing repository deliverables: the `implement` Skill (Entry confirms the authorising issue).
+- Before arranging or handling Spec Readiness review: the `spec-readiness` Skill.
+- Before changing behaviour, tests, or running validation (including measuring duration after creating or semantically changing a test case): the `validation` Skill; before aiming to reduce test-suite duration: the `test-performance-optimization` Skill; before a user-requested cleanup of low-value tests: read `.agents/skills/test-value-cleanup/SKILL.md`.
+- Before handling issues, maps, specs or their workflow fields, and before reporting an issue as complete: the `issue-tracking` Skill.
+- Before starting or controlling an independent Reviewer: the `reviewer-launch` Skill.
+- After a user requests a Git commit, before commit verification or the commit: the `commit` Skill.
+- Before modifying Agent instructions or saving persistent design or governance documents: the `rule-and-design-changes` Skill.
+- Before exploring an unfamiliar domain, naming a durable domain concept, or deciding an architecture boundary: the `domain-modeling` Skill.
+- When handling ARW commands and repository discovery, and after `arw workflow init` succeeds: the `arw-commands` Skill; where a Code Map applies: the `code-maps` Skill.
+- When starting multi-step work, work suited to independent delivery is handed to a subagent by default (except work that needs frequent interaction with the user, cannot be split, or is so small that the handoff cost is clearly higher); before delegating or creating a subagent, read `docs/agents/subagent-allocation.md`.
+- Before creating or renaming files or directories, or writing repository text, read `docs/agents/writing.md`.
+- Before creating temporary files or directories, read `docs/agents/environment.md`.
+- Before accepting or handling problems provided by a subagent that identifies issues, read `docs/agents/subagent-findings.md`.
 
 Code Map roots: (none)
 <!-- arw:managed:end -->
 <!-- arw:repository-owned:start -->
 # Project Overview
 
-`agent-repository-workflow` 是一个使用原生 JavaScript 和 ES Modules 的 Node.js 项目, 没有第三方运行时依赖.
+`agent-repository-workflow` is a Node.js project written in native JavaScript and ES Modules, with no third-party runtime dependencies.
 
-仓库根目录包含 ARW 的日常命令入口及安装和卸载入口. `scripts/` 包含源码仓库维护入口和可下载的引导脚本, `lib/` 包含内部运行时及仅供源码仓库使用的实现.
+The repository root contains the daily command entry points of ARW and the install and uninstall entry points. `scripts/` contains the maintenance entry points of the source repository and the downloadable bootstrap scripts; `lib/` contains the internal runtime and the implementation used only by the source repository.
 
-`tests/` 的子目录与 `lib/` 中的各类实现对应. 直接位于 `tests/` 下的测试检查仓库顶层入口是否正确连接内部实现, 并检查目录布局, 依赖方向等跨多个实现区域的整体约束. `tests/helpers/` 和 `tests/fixtures/` 包含共享测试基础设施.
+The subdirectories of `tests/` correspond to the implementations in `lib/`. The tests directly under `tests/` check that the repository's top-level entry points are correctly connected to the internal implementation, and check cross-cutting constraints across several implementation areas, such as directory layout and dependency direction. `tests/helpers/` and `tests/fixtures/` contain shared test infrastructure.
 
-ARW Artifact 操作使用最近的 Git 仓库中的 `.scratch`.
+ARW Artifact operations use `.scratch` in the nearest Git repository.
 
-ARW 必须在 Codex 和 Claude Code 中都完整可用, 包括 `arw background-agent` 系列命令. 改动与平台相关的行为时, 两个平台都要验证.
+ARW must be fully usable in both Codex and Claude Code, including the `arw background-agent` command family. When changing platform-dependent behaviour, validate on both platforms.
 
-平台原则: 各平台先完整实现规范要求的公共功能, 不打折扣; 公共功能之外尽量使用该平台的原生工作方式 (设置, 权限, 指令文件), 不为与另一平台一致而模仿其机制.
+Platform principle: each platform first fully implements the public functions the specification requires, without cutting any; beyond the public functions, use the platform's native way of working (settings, permissions, instruction files) where possible, and do not imitate another platform's mechanism just to be consistent with it.
 
 # Source Checkout Validation
 
-- 测试命令见 `docs/agents/source-checkout-validation.md`. 只含 Agent 规则与文档的提交也运行该文档所列的分发, Claude Code 投影和安装引导脚本检查, 作为 `commit` Skill 非实施分类的补充, 此类提交的分类另含 `distribution/` 副本与根 `README.zh-CN.md` 中的 Markdown. 修改某个区域的确定性测试前读取 `docs/agents/source-checkout-coverage.md`. 发布验证和发布只在维护者显式调用 `$release` Skill 时进行.
-- 安装: `node install.mjs` (从克隆安装会改动本机安装, 只在授权 issue 的 `## What to build` 或验收要求写明时进行), 卸载: 在安装目录运行 `node uninstall.mjs`.
+- Test commands are in `docs/agents/source-checkout-validation.md`. Commits that contain only Agent rules and documents also run the distribution, Claude Code projection and install bootstrap script checks listed in that document, as a supplement to the non-implementation classification of the `commit` Skill; the classification of such commits additionally covers the Markdown in the `distribution/` copies and in the root `README.zh-CN.md`. Before changing the deterministic tests of an area, read `docs/agents/source-checkout-coverage.md`. Release validation and release run only when the maintainer explicitly invokes the `$release` Skill.
+- Install: `node install.mjs` (installing from a clone changes the local installation, and is done only when the authorised issue's `## What to build` or acceptance requirements state it); uninstall: run `node uninstall.mjs` in the install directory.
 
 # Source Checkout Workflow Triggers
 
-- 处理 Source Checkout 旧结构迁移时, 读取 `docs/agents/source-checkout-issue-workflow.md`.
-- 改动 Reviewer 规则 (Reviewer 角色指令, `docs/agents/reviewer.md`, Reviewer 交接与 Request 内容, 各 Skill 与根 `AGENTS.md` 中约束 Reviewer 行为或复审处置的规则, Reviewer 运行时) 前, 以及维护者显式调用 `$reviewer-capability` Skill 时, 读取 `docs/agents/source-checkout-reviewer-testing.md`.
-- 增删或改变 Reviewer 当作审查标准读取的通用指令 (根 `AGENTS.md`, `issue-tracking` 等) 所含检查项的改动后, 读取 `docs/agents/source-checkout-reviewer-testing.md` 登记待测项.
-- Upstream Sync (采用上游 Skill 新版本) 只在维护者显式调用 `$upstream-sync` Skill 时进行.
-- 研究或修改受支持的 Agent 平台标准, Projection 配置, Skill 引用规则或目标路径前, 读取 `.agents/skills/platform-standards/SKILL.md`.
+- When handling the migration of the old Source Checkout structure, read `docs/agents/source-checkout-issue-workflow.md`.
+- Before changing the Reviewer rules (the Reviewer role instructions, `docs/agents/reviewer.md`, Reviewer handoff and Request content, the rules in each Skill and in the root `AGENTS.md` that constrain Reviewer behaviour or the handling of re-reviews, the Reviewer runtime), and when the maintainer explicitly invokes the `$reviewer-capability` Skill, read `docs/agents/source-checkout-reviewer-testing.md`.
+- After adding, removing or changing the checks contained in general instructions that Reviewers read as review criteria (the root `AGENTS.md`, `issue-tracking`, etc.), read `docs/agents/source-checkout-reviewer-testing.md` to register the items to test.
+- Upstream Sync (adopting a new version of an upstream Skill) is done only when the maintainer explicitly invokes the `$upstream-sync` Skill.
+- Before researching or modifying the supported Agent platform standards, Projection configuration, Skill reference rules or target paths, read `.agents/skills/platform-standards/SKILL.md`.
 
-# Source Checkout Baseline 例外
+# Source Checkout Baseline Exceptions
 
-- 用户常设确认 (2026-11-02): 不含设计决定且不依赖共用 spec 的 issue 不需要治理设计, 单独成为只有一个实施 issue 的 effort, 按例外流程将 Spec Readiness 记录为 `not-applicable`; `exception.reason` 可以引用本条.
+- Standing user confirmation: an issue that contains no design decision and does not depend on the shared spec does not need governance design; it becomes a separate effort with only one implementation issue, follows the exception flow, and its Spec Readiness is recorded as `not-applicable`; `exception.reason` may cite this entry.
 
-- `rule-and-design-changes` Skill 的 User confirmation: 本仓库中, 与用户沟通的 Main Agent 对 Agent 指令和设计文档改动的确认等同于用户确认. Main Agent 可以自行拟定并确认这类改动, subagent 以 Main Agent 分配的改动内容为确认; 维护者按实施 issue 复核整体 diff. 确认依据写入授权 issue 的 `## Comments` 或提交说明.
-- `tests/fixtures/reviewer-capability/**` 中供合成场景使用的 Agent 指令, 规范和其他文档 (含盲裁 `brief.md`) 是测试数据, 不触发 `rule-and-design-changes` Skill 的用户确认, 不论其文档形式或文件名. 本例外不包括治理验证工作流本身的真实规则或长期规范.
-- 单个测试回调耗时阈值为 100 毫秒. 作为 `validation` 与 `test-performance-optimization` Skill 要求逐例批准超阈值案例的 Baseline 例外, 本仓库不为缩短测试耗时修改生产代码 (含为测试增加的注入接缝); 不改生产代码就降不到阈值以下的测试保留超时, 不逐例请求批准, 但在该测试旁用注释写明原因.
-- 不对本仓库运行 `arw workflow init|update|verify|remove`; 它是 Workflow Distribution 的创作源, 各 Skill 中 `arw workflow verify` 的回退在本仓库不适用. Source Checkout 验证使用 Workflow Distribution 的生产检查, Repository Workflow 验证使用隔离的目标仓库.
+- `rule-and-design-changes` Skill, User confirmation: in this repository, the Main Agent that communicates with the user confirms changes to Agent instructions and design documents, and this counts as user confirmation. The Main Agent may draft and confirm such changes itself; a subagent takes the change content the Main Agent assigns it as its confirmation; the maintainer reviews the overall diff per implementation issue. The basis of confirmation is written in the authorising issue's `## Comments` or in the commit message.
+- Agent instructions, specs and other documents for synthetic scenarios in `tests/fixtures/reviewer-capability/**` (including the blind-judging `brief.md`) are test data; they do not trigger the user confirmation of the `rule-and-design-changes` Skill, whatever their document form or file name. This exception does not cover the real rules or long-term specs of the governance validation workflow itself.
+- The threshold for a single test callback's duration is 100 milliseconds. Per-case approval of over-threshold cases, as required by the `validation` and `test-performance-optimization` Skills, is a Baseline exception in this repository: this repository does not change production code to shorten test duration (including injection seams added for tests); a test that cannot get below the threshold without changing production code keeps its timeout, is not individually submitted for approval, and has a comment beside it stating the reason.
+- Do not run `arw workflow init|update|verify|remove` on this repository; it is the authoring source of the Workflow Distribution, and the `arw workflow verify` fallback in each Skill does not apply here. Source Checkout validation uses the production checks of the Workflow Distribution, and Repository Workflow validation uses an isolated target repository.
 <!-- arw:repository-owned:end -->

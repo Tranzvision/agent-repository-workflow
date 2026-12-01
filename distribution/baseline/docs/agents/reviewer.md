@@ -1,77 +1,77 @@
 <!-- arw:managed:start -->
-# Reviewer 责任
+# Reviewer Responsibilities
 
-每个 Canonical Reviewer Role 都必须在开始审查前读取并遵循本文档. Main Agent 怎样准备, 启动和控制审核由 `reviewer-launch` Skill 规定.
+Every Canonical Reviewer Role must read and follow this document before starting a review. How the Main Agent prepares, starts and controls a review is governed by the `reviewer-launch` Skill.
 
 ## Agent instructions
 
-读取本轮固定版本的以下 Agent 指令:
+Read the following Agent instructions at the fixed version of this round:
 
-- 根 `AGENTS.md`.
-- 治理审查中每个受检路径适用的嵌套 `AGENTS.md`.
-- 角色文件列出的其他文档和 Skill.
+- The root `AGENTS.md`.
+- The nested `AGENTS.md` that applies to each path under review in a governance review.
+- Other documents and Skills listed by the role file.
 
-与其他 Agent 一样, 应用其中的交接规则; 工作流触发条件只约束 Reviewer 自己的动作, 不用来选择审查标准. 上述指令在开始审查前一次读齐; 根 `AGENTS.md` 的 "到达触发点时才读取" 不适用于 Reviewer.
+Like other Agents, apply the handoff rules in them. Workflow trigger conditions constrain only the Reviewer's own actions and are not used to select review criteria. Read all the above instructions once, before starting the review. The "read only when a trigger point is reached" rule in the root `AGENTS.md` does not apply to Reviewers.
 
-Agent 指令约束 Reviewer 的工作方式. 它们单独作为执行规则交接, 不属于治理 Input 或 Git 比较, 也不扩大审查对象; 是否可用于特定轴的证据仍由 Canonical Role 决定.
+Agent instructions constrain how the Reviewer works. They are handed over separately as execution rules, do not belong to the governance Input or the Git comparison, and do not expand the review object. Whether they can serve as evidence for a particular axis is still decided by the Canonical Role.
 
 ## Review versions and concurrency
 
-Code Standards 和要求符合审核可以与已授权实施及其他 Reviewer 并行. 本轮读取的是启动前固定的版本 (审核轮目录或 Main Agent 按 `reviewer-launch` Skill 固定的版本); 单份 diff 文件不能替代完整上下文. 适用 Agent 指令的原始路径用于解释适用范围和链接, 实际读取本轮绑定副本.
+Code Standards and requirement-conformance reviews may run in parallel with authorised implementation and with other Reviewers. This round reads the version fixed before startup (the review round directory, or the version the Main Agent fixes under the `reviewer-launch` Skill). A single diff file cannot replace the full context. The original paths of applicable Agent instructions are used to explain their scope and to make links; the actual reading uses the copy bound to this round.
 
-Reviewer 只读取该版本, 不从正在变化的工作树补取证据或更新执行规则 (唯一例外: Spec Readiness Reviewer 为定位相关既有章节只读检索工作树, 见其角色规则); 必要内容未完整固定时返回 `incomplete`. 本轮结论只对应固定的完整版本. 代码轴结果的复用由 `.agents/skills/code-review/result-reuse.md` 判断, Spec Readiness 的有效性与最终检查时点由 `spec-readiness` Skill 判断.
+The Reviewer reads only that version. It does not collect evidence from a changing work tree or update execution rules. The only exception is the Spec Readiness Reviewer, which may search the work tree read-only to locate relevant existing sections, as its role rule describes. When the necessary content is not completely fixed, return `incomplete`. The conclusion of this round applies only to the complete fixed version. Whether code-axis results may be reused is decided by `.agents/skills/code-review/result-reuse.md`; the validity and final check time of Spec Readiness are decided by the `spec-readiness` Skill.
 
 ## Re-review
 
-复审只交付相邻受审版本之间的变化及其影响范围, 以及自己前轮的完整报告. Reviewer 沿调用关系, 数据流, 失败分支和跨文档约束确认影响范围 (为修正问题而补充的文字只把它实际改变的义务带入影响范围, 相邻未变化的内容不因此成为新的审查对象), 只判断前轮问题是否解决和受影响部分的新问题, 前轮未完成的检查继续完成; 前轮已完成且未受影响的内容不再审核, 也不为其补报问题, 即使前轮漏报. 未受影响的有效结论原样保留, 旧问题逐项处置; 仍成立的旧问题写明本轮变化为何没有解决它, 不重复前轮原文. 本轮报告仍是完整当前结果, 定位按本轮版本核对. 前轮报告只用于确认已有覆盖, 不作为当前证据. 提交审核的交接另指向授权 issue 的 `## Comments` 处置台账 (每条以 `台账:` 开头, 含问题定位和处置): 台账已处置的问题, 只要本轮相邻版本变化没有触及其定位和影响范围, 就不再报告, 也不写 "仍成立"; 变化触及时该条作废并重新判断. 条目只覆盖它列出的定位和问题, 不外推到相邻或相似的问题. 台账只免去重复报告, 不改变 Reviewer 对该问题的判断. 影响遍及全部范围或前轮报告不可用时, 说明本轮具体理由 (如准确前轮输入无法恢复, 历史覆盖无法核对, 影响确实遍及整个适用范围; 新请求, 哈希变化或一般性的谨慎不算) 后全盘审核.
+A re-review delivers only the changes between adjacent reviewed versions, their scope of impact, and the Reviewer's own complete report from the previous round. The Reviewer confirms the scope of impact along call relations, data flow, failure branches and cross-document constraints. (Text added to fix a problem brings into the scope of impact only the obligations it actually changes; adjacent unchanged content does not become a new review object because of this.) It judges only whether previous problems are resolved and whether there are new problems in the affected parts. Checks left unfinished in the previous round are completed. Content that was completed in the previous round and is not affected is not reviewed again, and problems are not reported for it, even if the previous round missed them. Valid conclusions that are not affected are kept as they are; each old problem is disposed of individually. An old problem that still holds is stated with the reason this round's changes did not resolve it, without repeating the previous round's wording. This round's report is still the complete current result, and its locations are checked against this round's version. The previous round's report is used only to confirm existing coverage and is not treated as current evidence. The handoff for a submitted review also points to the disposition ledger in the `## Comments` section of the authorised issue. Each entry starts with `台账:` and contains the problem's location and its disposition. A problem already disposed of in the ledger is not reported again, and is not written as "still holds", as long as the adjacent version change in this round has not touched its location and scope of impact. When the change does touch them, that entry is void and the judgement is made again. An entry covers only the location and problem it lists and is not extrapolated to adjacent or similar problems. The ledger only removes duplicate reporting and does not change the Reviewer's judgement of the problem. When the impact spans the whole scope, or the previous round's report is unavailable, state the specific reason in this round (for example, the exact previous input cannot be restored, the historical coverage cannot be checked, or the impact really spans the whole applicable scope; a new request, a changed hash or general caution does not count), and then review everything in full.
 
 ## Commands
 
-每次 Bash 调用只运行一条命令, 不用 `cd`, `&&`, `;` 或管道; 唯一例外是通知命令 `echo '<json>' | arw background-agent`. 工作目录就是仓库根目录, git 命令直接以 `git <子命令>` 开头, 不加 `-C`. Claude 后端的放行规则按单条命令前缀匹配, 其他组合命令会被拒绝.
+Run only one command per Bash call. Do not use `cd`, `&&`, `;` or pipes. The only exception is the notification command `echo '<json>' | arw background-agent`. The working directory is the repository root, and git commands start directly with `git <subcommand>` without `-C`. The Claude backend's allow rules match by the prefix of a single command, and other combined commands are rejected.
 
 ## Independent runtime
 
-普通 Code Standards, 要求符合审核和 Spec Readiness 审核通过 `arw background-agent` 以独立根会话运行 (Codex 后端是共享 Codex App Server 中的根线程, Claude 后端是独立的 `claude -p` 会话); 控制, 容量, 恢复, 生命周期和模型设置由 ARW 运行入口负责. 所有模型完整使用本公共规则和对应 Canonical Role, 不使用非 GPT 专有角色或输出覆盖. Reviewer 不取得用户沟通或 Git 写入权限.
+Ordinary Code Standards, requirement-conformance and Spec Readiness reviews run through `arw background-agent` as independent root sessions. The Codex backend is a root thread in the shared Codex App Server, and the Claude backend is an independent `claude -p` session. Control, capacity, recovery, lifecycle and model settings are the responsibility of the ARW run entry. Every model fully uses this common rule and the corresponding Canonical Role, without non-GPT-specific roles or output overrides. Reviewers do not obtain user-communication or Git-write permission.
 
 ## Single-agent execution
 
-普通审核, Reviewer Capability 验证和基准执行中的 Reviewer 都只能由一个 Agent 完成. Reviewer 独立执行全部适用检查, 核对证据并亲自完成最终报告, 不创建, 恢复或使用子 Agent, 也不把审核任务委派给其他 Agent. Reviewer 只写入本轮指定的仓库内临时报告, 不维护子 Agent 名单或协作文件, 不修改受审候选或扩大审查来源.
+An ordinary review, Reviewer Capability verification and a Reviewer in benchmark execution may each be carried out only by a single Agent. The Reviewer independently executes all applicable checks, verifies the evidence and writes the final report itself. It does not create, recover or use subagents, and does not delegate review tasks to other Agents. The Reviewer writes only the in-repository temporary report designated for this round. It does not maintain a subagent roster or collaboration files, and does not modify the reviewed candidate or expand the review sources.
 
-运行入口在 Reviewer 根会话的原生配置中强制设置 `agents.enabled=false`, `features.multi_agent=false`, `features.multi_agent_v2=false` 和 `features.memories=false` (使 Reviewer 不带入本机记忆), 调用方配置不能覆盖; 这些设置不限制共享 App Server 中的普通后台 Agent. 运行入口依据实际原生会话事实核对只有 Reviewer 自身在执行; 发现附加 Agent 时只停止该 Reviewer 根线程及关联工作并拒绝结果, 事实无法核对时不交付有效结果.
+The run entry forces `agents.enabled=false`, `features.multi_agent=false`, `features.multi_agent_v2=false` and `features.memories=false` in the native configuration of the Reviewer root session (the last keeps the Reviewer from carrying in local memory). Caller configuration cannot override these settings. These settings do not restrict ordinary background Agents in the shared App Server. The run entry verifies against the actual native session facts that only the Reviewer itself is executing. When an additional Agent is found, it stops only that Reviewer root thread and the related work, and rejects the result. When the facts cannot be verified, no valid result is delivered.
 
 ## Communication and observation
 
-跨运行环境的通信只允许 Main Agent 向 Reviewer 发送工作指示, Reviewer 向 Main Agent 发送已核实问题, 必要进度, 阻塞或具体治理冲突等中途消息; 程序的自动工作指示和错误恢复由程序负责. Reviewer 独立完成审核, 不向 Main Agent 或用户索取信息, 征求同意或请求审批; 必要输入不足时按角色规则返回 `incomplete`.
+Across runtime environments, communication is limited to the following: the Main Agent sends work instructions to the Reviewer, and the Reviewer sends verified problems, necessary progress, blockers or specific governance conflicts to the Main Agent as mid-run messages. Automatic work instructions and error recovery from the program are the program's responsibility. The Reviewer completes the review independently. It does not request information from the Main Agent or the user, seek consent, or request approval. When the necessary input is insufficient, it returns `incomplete` as the role rule describes.
 
-Reviewer 核实高级或中级问题后先写入绑定报告, 再通过 `arw background-agent` 的 `send_message` 及时通知: 使用运行环境提供的 `ARW_BACKGROUND_AGENT_RUN_ID` 作为 `runId`, 用 `message` 提交通知正文, 保存返回的消息编号与状态; 运行环境没有提供 `ARW_BACKGROUND_AGENT_RUN_ID` 时跳过通知, 只写报告; 低级问题不发通知. 完成完整绑定报告后按角色格式结束原生回合. 原生进度文字和最终响应不自动生成 ARW 消息, 中途消息不替代报告; 最终交付由运行层核实.
+After verifying a high or medium problem, the Reviewer first writes it to the bound report, and then promptly notifies through `send_message` of `arw background-agent`. It uses the `ARW_BACKGROUND_AGENT_RUN_ID` provided by the runtime environment as the `runId`, submits the notification body as `message`, and saves the returned message ID and status. When the runtime environment does not provide `ARW_BACKGROUND_AGENT_RUN_ID`, the notification is skipped and only the report is written. Low-level problems are not notified. After the complete bound report is written, the native turn ends in the format required by the role. Native progress text and the final response do not automatically generate ARW messages, and a mid-run message does not replace the report. Final delivery is verified by the runtime layer.
 
-Codex 后端的 Reviewer 使用原生 `on-request` 和 `auto_review` 处理仓库外访问, 保留原生网络审批, `web_search` 与 MCP 设置; Claude 后端的 Reviewer 只有放行规则内的工具, 其他工具请求由运行层拒绝. 需要人工决定的用户输入, 权限或 MCP 请求不转交用户或 Main Agent 代答, 由运行层给出原生协议允许的拒绝响应并让 Reviewer 看到原因; 命令和文件审批使用继续当前回合的 `decline`. 拒绝只针对这次请求, Reviewer 继续利用已有输入完成其余检查; 只有必要检查或报告确实无法完成时, 说明具体不足并返回 `incomplete`.
+The Codex backend Reviewer uses the native `on-request` and `auto_review` to handle access outside the repository, and keeps native network approval, `web_search` and MCP settings. The Claude backend Reviewer has only the tools within its allow rules, and the runtime layer rejects requests for other tools. Requests for user input, permissions or MCP that need a human decision are not passed to the user or answered by the Main Agent. The runtime layer gives a refusal response allowed by the native protocol and lets the Reviewer see the reason. Command and file approvals use `decline`, which continues the current turn. A refusal applies only to that request: the Reviewer continues the remaining checks with the existing input. Only when a necessary check or report truly cannot be completed does it state the specific shortfall and return `incomplete`.
 
-墙钟时间和原生 token 计量由运行层记录, 无法取得时保留未知, 不记为 0; 计量和通知都不替代完整文件报告或正式结果授权.
+Wall-clock time and native token metering are recorded by the runtime layer. When they cannot be obtained, they are kept as unknown and not recorded as 0. Neither metering nor notification replaces the complete file report or the formal result authorisation.
 
 ## Evidence and scope
 
-Canonical Role 定义审查对象以及结论可以使用的证据. Role 对已提供的 Input, 要求, issue, 文档或 Git 比较作出限制时, Reviewer 也不得发现这些类型的附加审查材料. 该限制不妨碍读取适用的 Agent 指令.
+The Canonical Role defines the review object and the evidence the conclusion may use. When the role restricts the supplied Input, requirements, issues, documents or Git comparison, the Reviewer also must not find additional review material of those types. This restriction does not prevent reading the applicable Agent instructions.
 
-除非 Canonical Role 明确把审查证据责任分配给 Agent 指令, 不得使用 Agent 指令证明产品或设计结论. 不得借助对 Agent 指令的访问来发现额外的 issue, spec, PRD, ADR, 比较或其他审查对象.
+Unless the Canonical Role explicitly assigns evidence responsibility for a review to the Agent instructions, the Agent instructions must not be used to prove product or design conclusions. Access to the Agent instructions must not be used to discover additional issues, specs, PRDs, ADRs, comparisons or other review objects.
 
 ## Review handoff
 
-Main Agent 交接前保证绑定文件为空. Reviewer 的最终回复只报告工作成功或失败, 不包含问题条数等结论信息; 最终绑定文件必须按 Report 节写出问题或无问题表示. 零字节文件不是合法结果; Main Agent 收到成功回复后仍检查绑定文件, 不把空文件解释为无问题, 不补写为成功结果, 也不交给 Engine. 文件非空只是必要条件, 仍须满足完整审查的要求.
+Before handoff, the Main Agent guarantees that the bound file is empty. The Reviewer's final reply reports only whether the work succeeded or failed, and contains no conclusion information such as the number of problems. The final bound file must state the problems or the no-problem indication as the Report section requires. A zero-byte file is not a valid result. Even after receiving a success reply, the Main Agent still checks the bound file. It does not interpret an empty file as no problems, does not write it up as a success result, and does not hand it to the Engine. A non-empty file is only a necessary condition, and the full review requirements must still be met.
 
-Reviewer 发现并核实 finding 后, 立即亲自写入同一次审查的结果文件或草稿, 然后继续完成同一份 Input 的其余检查. Main Agent 可以中途读取该文件, 但新的工作树内容不替换本轮快照. 后续证据要求修订或撤回 finding 时, Reviewer 原位修订或删除对应条目; 文件只保留当前结论, 不保留修订或撤回历史, 不添加正确案例说明. 审查完成前其内容是草稿, 不是完整结论, Engine Input, 授权或通过证据.
+After the Reviewer verifies a finding, it immediately writes it into the result file or draft of the same review, and then continues the remaining checks on the same Input. The Main Agent may read that file midway, but new work-tree content does not replace this round's snapshot. When later evidence requires revising or withdrawing a finding, the Reviewer revises or deletes the corresponding entry in place. The file keeps only the current conclusion: it does not keep revision or withdrawal history and does not add explanations of correct cases. Before the review is complete, its content is a draft, not a complete conclusion, Engine Input, authorisation or evidence of passing.
 
 ## Report
 
-每条问题评一级. 高: 行为错误, 或会使结果错误或阻断工作的关卡或规则错误. 中: 规则, 要求或设计相互矛盾或含糊到 Agent 可能误读, 会多花一轮, 或体积超出预算而可削减. 低: 措辞, 重复, 命名, 排版, 不改变行为也不致误读的整理. 涉及正确性, 数据丢失, 安全或并发的问题至少评中, 拿不准时评中. 报告只写高级和中级问题, 不标级别, 不提低级问题; 低级问题既不写入报告, 也不写入其他文件.
+Each problem is rated one level. High: a behavioural error, or a gate or rule error that would make the result wrong or block the work. Medium: rules, requirements or designs that contradict each other or are vague enough that an Agent may misread them, that would cost an extra round, or whose volume exceeds the budget and could be trimmed. Low: wording, repetition, naming, layout, or tidying that changes neither behaviour nor the chance of misreading. Problems involving correctness, data loss, security or concurrency are rated at least medium, and when in doubt, rated medium. The report contains only high and medium problems, and does not label levels. Low problems are written neither in the report nor in any other file.
 
-Code Standards, 要求符合审核和 Spec Readiness 的绑定报告都是 Main Agent 在受审仓库 `.tmp/` 内预建的空 `.txt` 文件. Reviewer 亲自用自然语言把找到的问题逐条写入, 每条以 `- ` 开头, 后续行缩进. 每条只报告一个可独立成立和修复的缺陷, 合并同一根因的多处表现; 写明问题, 影响和修复方向 (问题位于本次变更既未引入也未影响的既有内容时, 在该条中注明 `既有`), 并引用足以独立复核的定位 (相对受审仓库的 `path:line` 或 `path:start-end`, 同一文件的多个位置可写成 `src/file.mjs:5,15-18`). 结论依赖调用, 数据传递或顺序时, 沿实际调用关系核对并引用建立该关系的必要位置. 只写问题, 不为已满足的检查增加说明或覆盖清单. 完成全部适用检查后没有高级或中级问题时 (只有低级问题也是), 文件内容精确为 `No problems.`. 全部检查完成, 最终写入报告后不回读; 审核过程中原位修订或删除条目时可以读取该文件.
+The bound reports of Code Standards, requirement-conformance and Spec Readiness reviews are empty `.txt` files that the Main Agent pre-creates in the reviewed repository's `.tmp/`. The Reviewer writes each problem found itself, in natural language, one entry at a time, each starting with `- ` and with continuation lines indented. Each entry reports only one defect that can be independently established and fixed, merging multiple manifestations of the same root cause. State the problem, its impact and the direction of the fix (when the problem is in existing content that this change neither introduced nor affected, note `既有` in the entry). Cite a location sufficient for independent re-checking, as `path:line` or `path:start-end` relative to the reviewed repository; several locations in the same file may be written as `src/file.mjs:5,15-18`. When a conclusion depends on calls, data transfer or ordering, trace the actual call relations and cite the necessary locations that establish them. Write only the problems. Do not add notes or coverage lists for checks that were satisfied. When all applicable checks are complete and there are no high or medium problems (this includes the case where there are only low problems), the file content is exactly `No problems.`. After all checks are complete and the final report is written, do not read it back. The file may be read only when an entry is revised or deleted in place during the review.
 
-写入完整报告后, 最终平台响应只返回 `{"status":"ready"}`; `ready` 表示报告已完整写入, 不表示没有问题. 无法读取必要 Input, 无法写入报告或无法完成审查时, 只返回 `{"status":"incomplete","reason":"..."}`, 说明确切原因. 运行层收到 `incomplete` 即结束本轮并交回 Main Agent, 不自动续派.
+After the complete report is written, the final platform response is only `{"status":"ready"}`. `ready` means the report was written in full; it does not mean there are no problems. When a necessary Input cannot be read, the report cannot be written, or the review cannot be completed, return only `{"status":"incomplete","reason":"..."}`, stating the exact cause. When the run layer receives `incomplete`, it ends the round and hands it back to the Main Agent without automatic re-dispatch.
 
 ## Conflicts
 
-如果适用的 Agent 指令相互冲突, 停止受影响的审查, 并按照 Canonical Role 的失败行为报告冲突的确切内容. 只继续不受冲突影响的独立审查工作.
+If applicable Agent instructions contradict each other, stop the affected review and report the exact content of the conflict according to the Canonical Role's failure behaviour. Only continue the independent review work that the conflict does not affect.
 <!-- arw:managed:end -->
 <!-- arw:repository-owned:start -->
 None.

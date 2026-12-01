@@ -1,23 +1,23 @@
 <!-- arw:managed:start -->
-# 规范设计呈现
+# Specification Presentation
 
-本文档适用于 effort spec 和长期规范. 规范面向理解项目基本概念但没有参与形成该设计讨论的读者. 正文必须包含理解当前合同所需的前提, 不得依赖原始对话补足关键因果或行为边界.
+This document applies to effort specs and long-term specifications. A specification is written for readers who understand the project's basic concepts but did not take part in forming the design discussion. The body must include the premises needed to understand the current contract, and must not depend on the original conversation to supply key causes or behaviour boundaries.
 
-对重要或不直观的规则, 说明触发该规则的情境, 它防止的问题或风险, 要求的行为, 可观察结果, 以及理解当前选择所需的理由. 按内容关系组织这些说明, 可以在一个自然段或场景中完成, 不要求逐项设置字段. 理由解释为什么需要该约束或边界, 不得只复述要求.
+For an important or non-obvious rule, explain the situation that triggers the rule, the problem or risk it prevents, the required behaviour, the observable result, and the reasoning needed to understand why the current choice was made. Organise these explanations by how the content relates to itself; they may sit in one paragraph or scenario, and no fixed fields are required. The reasoning explains why the constraint or boundary is needed and must not merely restate the requirement.
 
-应为读者呈现其需要理解的每个设计维度. 当设计包含对象之间的关系, 责任交接, 随时间发生的变化, 状态转换, 数据流, 分支或参与者之间的交互时, 必须呈现这些维度, 不得只把每个元素描述为孤立的静态陈述, 让读者自行重建设计.
+Present every design dimension the reader needs in order to understand the design. When the design contains relationships between objects, handovers of responsibility, change over time, state transitions, data flow, branches, or interaction among participants, these dimensions must be presented; each element must not be described only as an isolated static statement that leaves the reader to rebuild the design alone.
 
-使用场景表达包含阶段, 分支或恢复的行为时, 说明正常阶段怎样衔接. 对失败场景, 说明失败发生在哪个阶段, 已经产生和没有产生的影响, 以及修正输入, 重试或停止时从哪个合同边界继续. 场景应消除这些行为歧义, 无需为没有相应风险的简单规则虚构阶段或失败路径.
+When a scenario expression covers stages, branches or recovery, explain how the normal stages connect. For a failure scenario, explain at which stage the failure occurs, what effects have and have not already been produced, and from which contract boundary correction of input, retry or stopping continues. The scenario should remove these behavioural ambiguities; do not invent stages or failure paths for a simple rule that carries no corresponding risk.
 
-选择能最清晰, 简洁地表达每个维度的形式. 可用形式包括自然语言段落, 有序或无序列表, 表格, 时间线, 场景序列和 Mermaid 图, 但不限于这些形式. 有序列表通常适合线性过程, 表格适合比较或责任映射, 流程图适合分支或数据流, 时序图适合少量参与者之间的多次交互.
+Choose the form that expresses each dimension most clearly and concisely. Usable forms include natural-language paragraphs, ordered or unordered lists, tables, timelines, scenario sequences and Mermaid diagrams, though this list is not exhaustive. An ordered list usually suits a linear process, a table suits comparison or responsibility mapping, a flowchart suits branches or data flow, and a sequence diagram suits several interactions among a few participants.
 
-一种表示方式足够时只使用该方式. 当散文, 列表或表格更清晰时, 不得强制要求图, 也不得用多种形式重复同一设计. 没有关系或时间维度的独立事实, 局部属性和简单约束可以保留为简洁的静态陈述, 无需补充不适用的理由或场景.
+When one form is sufficient, use only that form. When prose, a list or a table is clearer, do not force a diagram, and do not repeat the same design in several forms. Independent facts without a relationship or time dimension, local attributes and simple constraints may remain concise static statements, with no added reasons or scenarios that do not apply.
 
-规范中的测试设计应说明测试制造的情境, 观察的公开结果, 以及该观察防止的错误. 可以集中说明多个测试共用的背景, 但不得用实现导航, 内部辅助程序清单或穷尽测试表代替可观察行为.
+Test design in a specification must state the situation the test creates, the public result it observes, and the error that the observation prevents. The background shared by several tests may be explained once, but implementation navigation, lists of internal helpers, or exhaustive test tables must not replace observable behaviour.
 
-列表和表格可以陈述规范性要求. Mermaid 图必须准确呈现它所覆盖的关系或过程, 并与周围文字一致. 用它阐明设计, 不得把它作为规范性要求的唯一来源. 在文字中陈述精确边界, 失败行为和例外.
+Lists and tables may state normative requirements. A Mermaid diagram must accurately present the relationship or process it covers and must agree with the surrounding text. Use it to clarify the design; it must not be the only source of a normative requirement. State precise boundaries, failure behaviour and exceptions in text.
 
-交付规范前, 从上述读者视角检查完整正文. 对每项适用设计, 读者应能回答为什么需要它, 正常怎样运行, 失败怎样处理, 以及怎样证明它有效. 如果答案仍依赖原始对话, 补足文档. 对简单规则只检查适用的问题, 保持其表达简洁.
+Before delivering a specification, check the complete body from the reader's perspective above. For each applicable design, the reader should be able to answer why it is needed, how it runs normally, how failure is handled, and how its effectiveness is proven. If an answer still depends on the original conversation, supplement the document. For a simple rule, check only the questions that apply and keep its expression concise.
 <!-- arw:managed:end -->
 <!-- arw:repository-owned:start -->
 None.
