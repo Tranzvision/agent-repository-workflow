@@ -1,54 +1,54 @@
 ---
-description: 读取, 创建或更新本地跟踪器中的 effort, issue, map, spec 及其工作流字段 (Status, 分流标签, 完成记录) 时使用, 报告 issue 完成前也使用.
+description: Use when reading, creating or updating effort, issue, map, spec and their workflow fields (Status, triage labels, completion records) in the local tracker; also use before reporting an issue as complete.
 name: issue-tracking
 ---
 
-# Issue 跟踪
+# Issue Tracking
 
-本地跟踪器把每个 ARW Artifact 存储在最近的 Git 工作树根目录下的 `.scratch` 中, 永远不回退到外层仓库. Artifact 的文档语言遵循 `docs/agents/writing.md`; 保留精确的跟踪器字段, 状态值, 命令, 路径, 标识符和已建立的名称.
+The local tracker stores every ARW Artifact in `.scratch` under the root of the nearest Git working tree, and never falls back to an outer repository. The document language of an Artifact follows `docs/agents/writing.md`; exact tracker fields, status values, commands, paths, identifiers and established names are kept as they are.
 
-新建 effort, issue, map, spec, 分配或更改编号, 或处理 Wayfinder map 时, 先读 `./artifact-model.md` (编号模型与 Wayfinding).
+Before creating an effort, issue, map, spec, assigning or changing a number, or working on a Wayfinder map, read `./artifact-model.md` first (the numbering model and Wayfinding).
 
 ## Issue structure
 
-渲染后的第一项内容是 H1.
+The first thing after rendering is the H1.
 
-- 实施 issue: H1 后第一段是 `Status:`, 不添加 `Type:`. 正文依次包含二级章节 `## What to build` 和 `## Acceptance criteria`, 不降为更深的标题, 然后是 `## Blocked by`, 其中只写 bullet, 没有阻断项时写 `- None - can start immediately`. `## What to build` 可以引用 spec 章节, 引用不做机械校验. 每个实施 issue 都指明预期验证和相关边界情况. `## What to build` 和验收标准写到用户请求要求的最终状态, 不只写其中第一步; 写完对照用户原话, 确认每项请求都有对应的验收标准.
-- Application Source Issue: 沿用实施 issue 结构, 由精确的 `Module implementation issue:` 关联字段标识. 它镜像 Module 状态, 状态只来自 Application 同步, 不执行本地实施, Spec Readiness, 验证或 Commit Audit, 也不添加本地完成证据.
-- Wayfinder issue: H1 后使用 `Type:`, 可选的 `Status:` 和 `Blocked by:` 元数据, 正文使用 `##### Question`. 这里的 `Type:` 是 Wayfinder 字段.
+- Implementation issue: the first paragraph after the H1 is `Status:`; do not add `Type:`. The body then has the level-2 sections `## What to build` and `## Acceptance criteria` in that order, without demoting them to deeper headings, followed by `## Blocked by`, which contains only bullets; when nothing blocks it, write `- None - can start immediately`. `## What to build` may refer to spec sections; such references are not checked mechanically. Every implementation issue states the expected validation and the relevant edge cases. `## What to build` and the acceptance criteria are written to the final state the user's request asks for, not only its first step; after writing them, check them against the user's words and confirm each request item has a matching acceptance criterion.
+- Application Source Issue: follows the implementation issue structure, identified by the exact `Module implementation issue:` link field. It mirrors the Module state; the state comes only from Application synchronization. It does not perform local implementation, Spec Readiness, validation or Commit Audit, and adds no local completion evidence.
+- Wayfinder issue: after the H1, use `Type:`, with optional `Status:` and `Blocked by:` metadata; the body uses `##### Question`. Here `Type:` is a Wayfinder field.
 
-已发布的 Module 实施 issue 的受保护内容存在真实问题, 导致已同意的范围无法继续时, 说明问题并请求用户授权精确修正. 获准后只遵循 `../application-workflow/references/module-correction.md`, 不更改或建议更改已关联的 Application issue.
+When protected content of a published Module implementation issue has a real problem that stops the agreed scope from proceeding, explain the problem and request the user's authorization for an exact correction. Once authorized, follow only `../application-workflow/references/module-correction.md`; do not change, or suggest changing, the linked Application issue.
 
-验收标准不包含以提交及其后才产生的事实 (Commit Audit 通过, 提交本身, 提交号, 推送) 或其他审核的结果为条件的条目; 这些由 `commit` 工作流保证, 写入预期验证.
+Acceptance criteria must not include items conditional on facts that come only after the commit (Commit Audit passing, the commit itself, the commit number, a push) or on the results of other reviews; the `commit` workflow guarantees those, and the expected validation records them.
 
-验收项要求某判定对自然语言措辞分类 (正则, 关键词或词表一类的匹配) 时, 列出有限的正例与反例 (写在验收项中, 或指向列出它们的测试), 验收只按所列例子判定, 不写 "任何...表述" 或 "对普通项不报" 这类开放条件.
+When an acceptance item requires a judgement that classifies natural-language wording (matching by regular expression, keyword or word list), list a finite set of positive and negative examples (written in the acceptance item, or pointing to the test that lists them). Acceptance is judged only against the listed examples; do not write open conditions such as "any ... phrasing" or "do not report ordinary items".
 
 ## Triage labels
 
-读取或更新分流状态时使用以下值:
+Use these values when reading or updating triage state:
 
-- `needs-triage`: 需要维护者评估.
-- `needs-info`: 需要报告者提供更多信息.
-- `ready-for-agent`: 工作对 Agent 已有足够定义.
-- `ready-for-human`: 工作需要用户执行或判断.
-- `wontfix`: 不会处理该请求.
+- `needs-triage`: needs maintainer evaluation.
+- `needs-info`: needs more information from the reporter.
+- `ready-for-agent`: the work is defined enough for an Agent.
+- `ready-for-human`: the work needs the user to act or to judge.
+- `wontfix`: the request will not be handled.
 
 ## Issue lifecycle
 
-- issue 终态与 Commit Audit 相互独立: 实施 issue 可以进入 `completed`, Application Source Issue 可以镜像 `completed | wontfix`, Wayfinder issue 可以进入 `resolved`, 都不需要审计伴随文件.
-- 实施完成证据写在精确的 `## Validation` 标题下, 内容非空; 其他标题不满足生命周期要求. Wayfinder issue 记录所需的解决证据, 工作实际完成时才更新状态.
-- 已取得 `code-review` 的审查结果后补记 `Status` 或验收勾选时, 按 `../code-review/result-reuse.md` 的 Completion records 节判断结果是否仍有效; 提交审核的 `prepare` 之后不得再改它们, 见 `commit` Skill.
-- 每个实施 issue (行为保持重构例外的 issue 除外) 在 `.scratch/<NNNN>-<effort-slug>/issues/<NN>.spec-readiness.json` 拥有自己的就绪记录, 只授权该 issue, 不通过 effort 根目录共享. 就绪 subject 及其失效规则见 `spec-readiness` Skill.
+- The issue's terminal state is independent of Commit Audit: an implementation issue may reach `completed`, an Application Source Issue may mirror `completed | wontfix`, a Wayfinder issue may reach `resolved`; none of them needs an audit companion file.
+- Implementation completion evidence is written under the exact `## Validation` heading and must not be empty; other headings do not satisfy the lifecycle requirement. A Wayfinder issue records the resolution evidence it needs, and its state is updated only when the work is actually complete.
+- When a `code-review` result has been obtained and `Status` or acceptance ticks are recorded afterwards, judge whether the result is still valid under the Completion records section of `../code-review/result-reuse.md`; after `prepare` for a commit review these fields must not be changed again, see the `commit` Skill.
+- Each implementation issue (except behaviour-preserving refactor issues) has its own readiness record at `.scratch/<NNNN>-<effort-slug>/issues/<NN>.spec-readiness.json`. It authorizes only that issue and is not shared through the effort root. For the readiness subject and its invalidation rules, see the `spec-readiness` Skill.
 
 ## Issue record sections
 
-`## Validation` 保存当前验收项对应的实际命令, 测试, 文件位置和结果; `## Comments` 在 issue 底部保存讨论, 审核事件和已取得的结论. 这两章整章是记录:
+`## Validation` holds the actual commands, tests, file locations and results that match the current acceptance items; `## Comments` holds, at the bottom of the issue, the discussion, review events and conclusions obtained. These two sections are records as a whole:
 
-- 它们不承载实施要求, 验收条件或授权例外, 不成为独立通过的权威. 有效要求和替代决定写入 `## What to build` 或 `## Acceptance criteria`; 已开始实施后只涉及措辞, 重复或一致性的处置不改这两章, 按 `../spec-readiness/SKILL.md` 的 Authorization timing 节, 用 `../commit/fix-rounds.md` 的 `台账:` 格式记入 `## Comments`.
-- 它们的变化不改变审核对象身份, 不触发 Spec Readiness, Code Standards 或要求符合审核的语义复审. 修改后机械核对准确章节范围, 文本和证据定位, 确认没有其他实现, 要求, 输入或授权变化. 提交审核运行中先改工作树, 暂存时点见 `commit` Skill. `Status` 和验收勾选不属于此例外.
-- 链接不扩大 Reviewer 读取权限, 成功声明不替代独立判断. 新失败和反证仍须处理, 删除记录不消除已知失败.
-- 其他工作流对记录中结构化信息的解析, 同步, 关联和纠错合同不变.
+- They carry no implementation requirements, acceptance conditions or authorized exceptions, and are not an independent authority for passing. The effective requirement and any replacing decision are written into `## What to build` or `## Acceptance criteria`. Once implementation has started, changes that only concern wording, repetition or consistency are handled as stated in the Authorization timing section of `../spec-readiness/SKILL.md`, and recorded in `## Comments` in the `台账:` format of `../commit/fix-rounds.md`; these two sections are not otherwise changed.
+- Their changes do not change the identity of the review object and do not trigger Spec Readiness, Code Standards or a semantic re-review for conformance. After such a change, mechanically check the exact section range, text and evidence location, and confirm that no other implementation, requirement, input or authorization has changed. While a commit-review run is in progress, the working tree may be edited; for the staging point see the `commit` Skill. `Status` and acceptance ticks are not covered by this exception.
+- Links do not widen the reviewer's read permission, and a success claim does not replace independent judgement. New failures and counter-evidence must still be handled, and deleting a record does not remove known failures.
+- Other workflows' parsing, synchronization, linking and correction contracts for the structured information in records are unchanged.
 
 ## Effort reading scope
 
-Agent 恰好有一个当前 effort, 可以读取其完整目录. 读取另一个 effort 前, Main Agent 说明精确的 effort 和目的并取得用户明确授权; 授权覆盖同一根会话中的 Main Agent 及其子 Agent, 切换 effort 时清除. 该规则管辖 Agent 读取的内容, 不管辖程序内部读取; 但调用程序来返回另一个 effort 的内容同样属于 Agent 读取. 检查路径, Git 状态, 文件模式和哈希无需授权. 这些规则不授予写入或外部操作权限.
+An Agent has exactly one current effort and may read its complete directory. Before reading another effort, the Main Agent states the exact effort and the purpose, and obtains the user's explicit authorization; the authorization covers the Main Agent and its subagents in the same root session, and is cleared when the effort is switched. This rule governs what the Agent reads, not what a program reads internally; but calling a program to return another effort's content is also the Agent reading it. Checking paths, Git status, file modes and hashes needs no authorization. These rules grant no write or external-operation permission.

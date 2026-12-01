@@ -1,40 +1,40 @@
 ---
-description: 持续追问用户的计划, 决定或想法, 检验其是否经得起推敲. 当用户希望检验自己的思路, 或使用任何含有 grill 的触发语句时使用.
+description: Keep questioning the user's plan, decision or idea until it holds up under scrutiny. Use when the user wants to test their own line of thinking, or when any trigger phrase containing "grill" is used.
 name: grilling
 ---
 
-持续深入追问用户, 直到双方达成共识. 将讨论组织成 **设计树**: 每个决定下面挂着依赖它的多个决定.
+Keep questioning the user, in depth, until both sides reach consensus. Organize the discussion as a **design tree**: each decision has beneath it the several decisions that depend on it.
 
-按 **轮次** 处理设计树上的决定. **前沿** 指的是所有前提已经确定的未决事项: 即你可以 _立即_ 提出, 而无需猜测你尚未听到的答案的问题. 在同一轮中提出全部前沿问题, 为每个问题编号并提供有意义的带编号的选项, 其中包含一个推荐选项. 将本轮全部问题及选项放在最终回复中一次发出, 随即结束当前回复, 交还对话控制权, 并等待用户回答.
+Work through the decisions on the design tree in **rounds**. The **frontier** is the set of open questions whose prerequisites are all settled: questions you can ask _now_, without guessing answers you have not yet heard. Ask all frontier questions in the same round, number each one, and give meaningful numbered options, one of which is a recommended option. Put all of the round's questions and options in one final reply, end the current reply there, hand control back to the conversation, and wait for the user's answers.
 
-每轮按如下格式书写:
+Format each round as follows:
 
 ```
-**Q1** - **<问题标题>**: <问题正文, 可以有多段, 包括带编号的选项>
+**Q1** - **<question title>**: <question body, may have several paragraphs, including numbered options>
 
-推荐: <你推荐的答案>
+Recommended: <your recommended answer>
 
 ---
 
-**Q2** - **<问题标题>**: <问题正文, 可以有多段, 包括带编号的选项>
+**Q2** - **<question title>**: <question body, may have several paragraphs, including numbered options>
 
-推荐: <你推荐的答案>
+Recommended: <your recommended answer>
 ```
 
-问题的措辞要让回答 "是" 即表示接受你的推荐答案.
+Word each question so that answering "yes" means accepting your recommended answer.
 
-每个问题要自成一体, 让没看过你的调查过程, 读过的文件和内部讨论的用户也能直接作出决定. 按问题需要补足理解它所需的上下文, 例如: 涉及的流程或机制怎样运行, 当前状态和问题出在哪里, 术语和缩写的含义, 已有的约束和已确认的决定, 为什么现在必须决定, 以及每个选项的结果, 代价和风险. 不假设用户记得之前的细节. 篇幅随复杂度而定: 复杂问题分段讲清, 不压缩成一句概括; 简单问题保持简短.
+Each question must stand on its own, so that a user who has not seen your investigation, the files you read or the internal discussion can still decide directly. Supply, for each question, the context needed to understand it: how the process or mechanism involved works, the current state and where the problem lies, the meaning of terms and abbreviations, existing constraints and confirmed decisions, why the decision must be made now, and the outcome, cost and risk of each option. Do not assume the user remembers earlier details. Length follows complexity: explain a complex question in separate paragraphs rather than compressing it into one summary sentence; keep simple questions short.
 
-用户每回答一轮问题, 设计树就会被重塑: 已确定的答案会向外推移前沿, 并解锁依赖于这些决定的问题. 重新计算边界, 然后进行下一轮提问. 如果某个问题的答案依赖于本轮中尚未决定的问题, 则该问题属于 _后续_ 轮次, 而非本轮.
+Each time the user answers a round, the design tree is reshaped: settled answers move the frontier outward and unlock the questions that depend on those decisions. Recalculate the boundary, then ask the next round. If a question's answer depends on a question still undecided in this round, that question belongs to a _later_ round, not this one.
 
-查明 _事实_ 是你的责任, 不该是用户的. 当前沿问题需要从环境 (文件系统, 工具等) 中获取事实时, 委派 subagent 调查; 不把自己能够查明的事实交给用户回答. 正在进行的调查属于尚未解决的前提, 只有依赖它的问题需要等待调查结果; 其余前沿问题可以马上提出. _决定_ 只由用户作出.
+Establishing _facts_ is your job, not the user's. When a frontier question needs facts from the environment (file system, tools and so on), delegate the investigation to a subagent; do not hand to the user a fact you could establish yourself. An investigation in progress is an unresolved prerequisite: only the questions that depend on its result need to wait; the other frontier questions can be asked straight away. _Decisions_ are made only by the user.
 
-用户回答前, 不主动开启下一轮分析或追加问题. 已在运行的独立调查可以结束并保留结果, 待用户回答后再统一处理.
+Before the user answers, do not start the next round of analysis or add questions. Independent investigations already running may finish and keep their results, to be handled together after the user answers.
 
-每个候选答案都必须满足已确认的要求和约束. 如果确有必要调整某项已确认要求, 先明确指出该要求, 调整理由和影响, 单独请求用户决定.
+Every candidate answer must satisfy the confirmed requirements and constraints. If a confirmed requirement really has to be adjusted, state that requirement explicitly, with the reason for the adjustment and its impact, and request the user's decision on it separately.
 
-除非决定相互冲突, 前提已失效或适用性不明确, 否则不得重新讨论用户或适用治理文档已经解决的选择.
+Do not reopen choices that the user or the applicable governing documents have already settled, unless the decisions conflict, a premise has become invalid, or applicability is unclear.
 
-Agent 建议不等于已确认选择. 只有用户的回复明确指出所选答案时, 才可将其视为确认. 沉默, 没有异议, 继续讨论或批准另一项行动都不构成确认.
+An Agent's suggestion is not a confirmed choice. Treat an answer as confirmed only when the user's reply explicitly names the chosen answer. Silence, lack of objection, continued discussion, or approval of a different action does not count as confirmation.
 
-当设计树的每个分支都已遍历完毕, 所有未决事项均已解决, 且用户明确确认双方已达成共识后, 追问才算完成. 在该确认之前, 不实施所讨论的计划.
+The questioning is complete only when every branch of the design tree has been traversed, every open item is resolved, and the user explicitly confirms that both sides have reached consensus. Until that confirmation, do not implement the plan under discussion.

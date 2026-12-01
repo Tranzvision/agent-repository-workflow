@@ -1,42 +1,42 @@
 ---
-description: 更改行为, 添加或修改测试, 或运行验证前使用: 确定必要检查 (`arw text check`, `arw terms check`, Code Map 和仓库测试命令), 测试覆盖与选择原则, 结果复用, 以及纯文档变更的验证.
+description: Use before changing behaviour, adding or modifying tests, or running verification: determine the required checks (`arw text check`, `arw terms check`, the Code Map and the repository test command), the principles for test coverage and selection, result reuse, and verification of pure documentation changes.
 name: validation
 ---
 
-# 验证
+# Validation
 
-根据活动 issue 和仓库声明的验证命令确定验证内容; 仓库在根 `AGENTS.md` 的 Repository-owned 区域声明运行器, 构建, 浏览器和在线验证命令. 不从来源项目推断这些命令, 也不添加仓库未选择的工具. 实施期间使用最小定向检查, 完成前取得完整仓库测试套件的有效结果.
+Determine what to verify from the active issue and the validation commands the repository declares. The repository declares its runner, build, browser and online verification commands in the Repository-owned region of the root `AGENTS.md`. Do not infer these commands from the source project, and do not add tools the repository has not chosen. During implementation, use the minimal targeted checks; before completion, obtain a valid result from the full repository test suite.
 
 ## Required checks
 
-报告任何实施或文档 issue 完成前, 取得以下检查的当前有效结果. 它们补充而不替代仓库测试套件:
+Before reporting that any implementation or documentation issue is complete, obtain current valid results for the following checks. They supplement the repository test suite and do not replace it:
 
-- `arw text check` 通过.
-- `arw terms check --include .scratch/<NNNN>-<effort-slug>/` 通过, 占位符替换为当前 issue 实际的仓库相对 effort 目录.
-- Repository Profile 配置了 Code Map 时, `arw code-map verify` 通过. 它只证明结构覆盖; issue 改变了相应代码或目录责任时, 检查描述本身.
+- `arw text check` passes.
+- `arw terms check --include .scratch/<NNNN>-<effort-slug>/` passes, with the placeholder replaced by the issue's actual repository-relative effort directory.
+- When the Repository Profile configures a Code Map, `arw code-map verify` passes. It proves only structural coverage; when the issue changes the corresponding code or the responsibility of a directory, check the description itself.
 
-语言比例不属于必要检查, 按 `docs/agents/writing.md` 在需要时调用 `arw language inspect`.
+Language proportion is not a required check; call `arw language inspect` when needed, as described in `docs/agents/writing.md`.
 
-为每条验收标准记录具体证据, 指明支持结果的测试, 命令, 文件或检查. 通过的命令不能证明它没有实际检验的要求.
+For each acceptance criterion, record concrete evidence that identifies the test, command, file or check supporting the result. A passing command does not prove a requirement it did not actually exercise.
 
 ## Coverage
 
-- 采用最少充分覆盖: 根据要求, 测试边界和实际回归风险选择能证明行为的最小测试集合. 参数差异只有在产生不同的可观察结果, 失败影响或恢复结果时才单独覆盖. 新增测试前确认现有测试不能证明该独立风险; 多个测试证明同一行为时, 保留成本较低且失败原因清晰的测试.
-- 不写只重复实现逻辑的同义反复测试, 例如只断言文档包含某句规则; 验证供机器读取的固定格式除外.
-- 常规测试不使用网络. 可行时把文件系统, 进程和在线服务行为隔离在仓库现有公开边界后面.
-- 在已授权范围内自主选择普通和真实端到端案例. 日常工作已执行的真实端到端流程通常不新增测试; 日常几乎不覆盖且有独立回归风险的情境, 用具体可观察结果说明必要性并保留最少案例. 新增测试不授予改变产品语义, 扩大 issue 或删除核心覆盖的权限.
-- 设计经过多个实现层产生可观察结果时, 直接验证最终结果. 只有中间值本身属于公开合同, 持久证据, 授权或安全边界, 或最终结果无法证明受治理的属性时, 才单独要求该中间值.
-- 按 `docs/agents/writing.md` 的 Batch operations 应批量处理的操作, 比较不同输入规模, 验证全部输入和必要语义得到保留, 且可合并的调用次数不随数据项增加; 批量写入还要验证授权范围, 失败影响, 重试, 恢复和事务结果. 独立事实需要独立操作时, 不断言固定调用总数, 也不把实际耗时作为自动失败条件.
-- 单个测试回调耗时阈值由目标仓库在根 `AGENTS.md` 的 Repository-owned 区域声明; 没有声明时默认 100 毫秒, 不询问用户. 该阈值计入回调等待的设置, 实际执行的行为和断言, 不根据子用例的累计耗时再次约束只负责分组的父回调. 创建测试案例或对其进行语义变更后, 在暂存或报告完成前测量当前候选内容中相应回调的耗时; 测量结果不得超过阈值, 或已取得用户对精确案例及其实测耗时的例外批准, 只有各案例原因相同时才把例外请求合并为一个批次. 该阈值约束测试设计和修改决定: 普通测试运行不因墙钟超过阈值自动失败, 除非用例本身验证时间行为, 也不设置所有仓库日常运行的统一套件耗时上限. 清理任务的默认完整命令目标由 `../test-value-cleanup/SKILL.md` 的 Default scope and goals 节拥有, 不改变本阈值.
+- Apply minimal sufficient coverage: based on the requirements, the test boundaries and the actual regression risk, choose the smallest set of tests that proves the behaviour. Parameter variations are covered separately only when they produce different observable results, failure impacts or recovery outcomes. Before adding a test, confirm that existing tests cannot prove that independent risk; when several tests prove the same behaviour, keep the cheaper test whose failure reason is clear.
+- Do not write tautological tests that only repeat the implementation logic, for example asserting that a document contains a rule sentence; fixed formats that machines read are the exception.
+- Routine tests do not use the network. Where feasible, isolate file system, process and online-service behaviour behind the repository's existing public boundaries.
+- Within the authorized scope, choose ordinary and real end-to-end cases on your own. A real end-to-end flow already executed in routine work usually does not get a new test; for a situation that routine work almost never covers and that carries an independent regression risk, state with a concrete observable result why it is necessary, and keep the minimum number of cases. Adding a test does not grant permission to change product semantics, widen the issue, or delete core coverage.
+- When a design produces observable results through several implementation layers, verify the final result directly. Require an intermediate value on its own only when that value is itself part of a public contract, a persistent piece of evidence, an authorization or security boundary, or when the final result cannot prove the governed property.
+- For operations that `docs/agents/writing.md` (Batch operations) says should be batched, compare different input sizes; verify that all inputs and the necessary semantics are preserved, and that the number of mergeable calls does not grow with the number of data items. Batch writes must also verify the authorization scope, failure impact, retry, recovery and transaction outcome. When independent facts need independent operations, do not assert a fixed total number of calls, and do not treat measured elapsed time as an automatic failure condition.
+- The per-test callback time threshold is declared by the target repository in the Repository-owned region of the root `AGENTS.md`; when none is declared the default is 100 milliseconds, and the agent does not ask the user. The threshold counts the setup the callback waits on and the behaviour and assertions it actually executes; a parent callback that only groups sub-cases is not constrained again by the cumulative time of its sub-cases. After creating a test case or making a semantic change to one, measure the time of the corresponding callback in the current candidate content before staging or reporting completion. The measured time must not exceed the threshold, unless the user has approved an exception for the exact case and its measured time; exception requests are merged into one batch only when the cases share the same reason. The threshold constrains test design and modification decisions. Ordinary test runs do not fail automatically because wall-clock time exceeds it, unless the test itself verifies timing behaviour, and it does not set a uniform suite-time limit for every repository's daily runs. The default full-command target for a cleanup task is owned by the Default scope and goals section of `../test-value-cleanup/SKILL.md`; this threshold does not change it.
 
 ## Reuse and parallel runs
 
-互不依赖且没有共享写入冲突的检查可以并行. 运行前明确每项检查的候选版本, 配置, 依赖, 环境和验证合同; 这些输入准确相同且没有新失败或反证时, 复用已完成的有效结果, 真正变化时按实际影响重跑. 复用不缩小必要覆盖, 不以定向检查替代完整套件, 不把未完成检查或相似输出当作通过. 必须在特定授权时点取得的结果, 保留该时点的核对.
+Checks that do not depend on each other and have no conflicting shared writes may run in parallel. Before running, make explicit the candidate version, configuration, dependencies, environment and validation contract of each check. When these inputs are exactly the same and there is no new failure or counter-evidence, reuse the completed valid result; when they have actually changed, rerun according to the real impact. Reuse does not narrow the required coverage, does not replace the full suite with a targeted check, and does not treat an unfinished check or similar output as a pass. A result that must be obtained at a specific authorization point keeps the check for that point.
 
-耗时检查可以在按 `docs/agents/environment.md` 准备的普通候选快照中运行, 但先证明全部必要来源和执行环境等价. 依赖实时索引, 当前就绪设计或 Git 可见文档的最终检查在主仓库对准确版本执行. 主工作树的其他修改不能混入快照或被当作快照结果的证据.
+A time-consuming check may run in an ordinary candidate snapshot prepared per `docs/agents/environment.md`, but first prove that all necessary sources and the execution environment are equivalent. The final check of anything that depends on a live index, the current ready design, or Git-visible documents runs in the main repository against the exact version. Other changes in the main work tree must not be mixed into a snapshot or treated as evidence for the snapshot's result.
 
-验证命令失败可归因于 Agent 的执行环境 (沙箱禁止子进程或本机回环网络, 报 EPERM 等) 时, 不改产品代码, 不删除或放宽测试, 在具备该能力的环境中原样重跑同一命令.
+When a validation command fails for a reason attributable to the Agent's execution environment (the sandbox forbids child processes or local loopback networking, reporting EPERM and similar), do not change product code, do not delete or relax tests; rerun the same command unchanged in an environment that has that capability.
 
 ## Documentation changes
 
-对已更改的投射工作流文档, 检查路径, 标题, 精确命令, 跟踪器字段, 内部链接, 没有 BOM 的 UTF-8 和 LF 行尾, 以及 `docs/agents/writing.md` 规定的文档语言. 对 Agent 负责的已跟踪内容用明确的路径列表运行 `git diff --check`, 单独检查未跟踪内容. 纯文档工作记录这些检查, 不编造无法检验该变更的行为测试.
+For changed projected workflow documents, check the paths, headings, exact commands, tracker fields, internal links, UTF-8 without BOM and LF line endings, and the document language required by `docs/agents/writing.md`. For tracked content the Agent is responsible for, run `git diff --check` with an explicit list of paths; check untracked content separately. Pure documentation work records these checks and does not invent behaviour tests that cannot exercise the change.

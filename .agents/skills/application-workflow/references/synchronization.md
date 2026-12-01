@@ -1,28 +1,28 @@
-# 同步
+# Synchronisation
 
-每个已配置 Module 的工作都已提交并推送到其分发分支后, 在 Application 类型仓库中使用此阶段.
+Use this stage in the Application-type repository, once the work of every configured Module has been committed and pushed to its distribution branch.
 
-同步前, 每个已配置的 Module 都必须具有干净的工作树和 Git 索引, 并且位于 `application.submoduleDistributionBranch`. 运行:
+Before synchronising, every configured Module must have a clean working tree and Git index, and be on `application.submoduleDistributionBranch`. Run:
 
 ```text
 arw application sync
 ```
 
-命令处理每个已配置的 Module, 并获取已配置的远程分支以核对当前状态和能否安全同步:
+The command processes every configured Module, and fetches the configured remote branch to check the current state and whether synchronisation is safe:
 
-- 只接受 `equal` 或 `behind` 关系.
-- `behind` Module 会进行快进.
-- `ahead` 或 `diverged` Module 会阻止同步.
-- 后续 Module 失败时, 之前成功的快进保持有效.
+- It accepts only the `equal` or `behind` relation.
+- A `behind` Module is fast-forwarded.
+- An `ahead` or `diverged` Module blocks synchronisation.
+- When a later Module fails, the earlier successful fast-forwards stay valid.
 
-只有所有 Module 都收敛后, 镜像所需的仓库状态才完整. 命令才会读取每个已关联的 Module issue, 准确镜像 Module 的 `Status:`, 并读取完整的当前 `### Downstream changes` 列表. 对每个 Application Source Issue, 命令会:
+Only when every Module has converged is the repository state needed for mirroring complete. The command then reads each associated Module issue, mirrors the Module's `Status:` exactly, and reads the complete current `### Downstream changes` list. For each Application Source Issue, the command:
 
-- 完整替换旧的 `Downstream changes` 列表.
-- 保留之前的普通评论.
-- 在 Module 列表缺失或为空时写入 `- None.`.
+- Replaces the old `Downstream changes` list in full.
+- Keeps the previous ordinary comments.
+- Writes `- None.` when the Module list is missing or empty.
 
-`Downstream changes` 始终以完整的当前列表为准. 命令不使用游标, 基线, 提交范围或增量差异.
+`Downstream changes` always reflects the complete current list. The command uses no cursor, baseline, commit range or incremental diff.
 
-同步操作不更改任何 Application 规范, 要求, 验收标准, 阻断项或关联. `Downstream changes` 不改变 JIRA 接受或完成资格. 无效关联, 重复或位置错误的子章节, 以及不安全的列表结构都会在替换 Application issue 前产生诊断信息.
+The synchronisation operation changes no Application specification, requirement, acceptance criterion, blocker or association. `Downstream changes` does not change JIRA acceptance or completion eligibility. An invalid association, a duplicate or misplaced subsection, and an unsafe list structure each produce a diagnostic before the Application issue is replaced.
 
-Application 中的 issue 替换是全有或全无的文件事务, 使用 Application 的 Git 索引字节作为恢复基线. 成功后, issue 修改和任何已经快进的子模块 gitlink 保持未暂存状态, Application 的 Git 索引保持不变. 审查这些字节, 并单独使用普通提交工作流.
+Replacing an issue in the Application is an all-or-nothing file transaction, using the bytes in the Application's Git index as the recovery baseline. On success, the issue changes and any submodule gitlinks that were fast-forwarded stay unstaged, and the Application's Git index is unchanged. Review those bytes, and commit them separately through the ordinary commit workflow.
