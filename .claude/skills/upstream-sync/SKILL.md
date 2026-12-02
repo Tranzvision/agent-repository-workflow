@@ -1,62 +1,62 @@
 ---
 name: upstream-sync
-description: 仅在维护者显式调用时, 在 ARW 源码仓库中把上游 Skill 来源 (如 mattpocock-skills) 的新版本经维护者逐批审核后采用到 `.agents/skills/`, 并记录采用结果.
+description: Use only when the maintainer explicitly invokes it, in the ARW source repository, to adopt a new version of an upstream Skill source (such as mattpocock-skills) into `.agents/skills/` after the maintainer reviews it batch by batch, and to record the adoption result.
 disable-model-invocation: true
 ---
 
 # Upstream Sync
 
-只有维护者在 ARW Source Checkout 中显式调用本 Skill 时才使用. 它不进入 Workflow Distribution, 也不是 `arw workflow update`. 目标: 维护者看清上游旧快照 (Base), 上游新版本 (Theirs) 和本地当前 Skill (Ours) 的三方差异, 决定采用哪些变化, 采用结果有记录.
+Use only when the maintainer explicitly invokes this Skill in the ARW Source Checkout. It does not enter the Workflow Distribution and is not `arw workflow update`. Goal: the maintainer sees the three-way difference between the old upstream snapshot (Base), the new upstream version (Theirs) and the current local Skill (Ours), decides which changes to adopt, and the adoption result is recorded.
 
-来源配置在 `upstream/sources/<source>/source.json`: `url`, 已采用的固定提交 `commit`, 上游路径到本地路径的 `map` (以 `/` 结尾的键按前缀匹配, 其余精确匹配) 和优先的 `exclude`. 采用记录追加在同目录的 `adoptions.md`.
+The source is configured in `upstream/sources/<source>/source.json`: `url`, the pinned adopted commit `commit`, `map` from upstream paths to local paths (a key ending in `/` matches by prefix, the others match exactly) and the overriding `exclude`. Adoption records are appended to `adoptions.md` in the same directory.
 
-## 1. 确定目标提交
+## 1. Determine the target commit
 
-1. 维护者没有指定提交时, 取上游最新发布版 (最新 GitHub Release 或版本标签) 指向的提交, 向维护者确认这个完整 40 位提交 ID; 不同步默认分支上尚未发布的提交.
-2. 确认工作树中 `.agents/skills/`, `.claude/skills/` 和 `docs/licenses/arw/` 没有未提交的改动, 以免混入同步结果.
+1. When the maintainer has not specified a commit, take the commit that the latest upstream release (the latest GitHub Release or version tag) points at, and confirm this full 40-character commit ID with the maintainer; do not sync commits on the default branch that are not yet released.
+2. Confirm that `.agents/skills/`, `.claude/skills/` and `docs/licenses/arw/` have no uncommitted changes in the working tree, so they do not mix into the sync result.
 
-## 2. 生成三方视图
+## 2. Generate the three-way view
 
-运行 `node scripts/upstream-sync.mjs <source> <commit>`. 脚本取得 Base 与 Theirs, 先打印范围内的上游提交日志, 然后每个上游变化一行: `<A|M|D|R>`, Ours 状态, 本地路径 (改名时附 `(from <旧本地路径>)`, Ours 取旧路径). 改出映射范围的路径显示为 `D`, 改入的显示为 `A`; 对照提交日志区分上游真删除和移到其他类别 (如 `in-progress`). Git 缓存和快照写入当前会话的 `.tmp/<agent-platform>/<sessionId>/_upstream-sync/<source>/`, 快照位于 `base/` 和 `theirs/`; Ours 有本地改动且两边都有文件时, `git merge-file` 的结果写入 `merged/`, 行内 `conflicts=<n>` 是冲突块数.
+Run `node scripts/upstream-sync.mjs <source> <commit>`. The script obtains Base and Theirs, first prints the upstream commit log in range, then one line per upstream change: `<A|M|D|R>`, the Ours status, and the local path (for a rename, `(from <old local path>)` is appended and Ours is taken from the old path). A path moved out of the mapped range shows as `D` and one moved in shows as `A`; compare against the commit log to tell a real upstream deletion from a move to another category (such as `in-progress`). The Git cache and snapshots are written to `.tmp/<agent-platform>/<sessionId>/_upstream-sync/<source>/` of the current session, with the snapshots in `base/` and `theirs/`; when Ours has local changes and both sides have the file, the `git merge-file` result is written to `merged/`, and `conflicts=<n>` on the line is the number of conflict blocks.
 
-平台与会话身份由现有 Platform Adapter 提供, 身份缺失时脚本在创建目录和拉取前停止. 临时工作区遵循 `docs/agents/environment.md`.
+The platform and session identity come from the existing Platform Adapter; when the identity is missing, the script stops before creating directories and fetching. The temporary workspace follows `docs/agents/environment.md`.
 
-按 Ours 状态决定候选:
+Decide the candidate by the Ours status:
 
-- `ours=base`: 本地未改, 候选是 Theirs (删除时候选是删除).
-- `ours=theirs`: 已一致, 不处理.
-- `ours-changed`: 本地有定制. 以 `merged/` 为起点, 逐个解决冲突块; 没有冲突的合并也要检查语义. 改名 (`R`) 时候选写到新路径并删除旧路径. 上游删除了本地定制过的文件时, 和维护者确认是否删除.
-- `A` 而状态不是 `ours-missing`: 上游新文件与 ARW 自有文件重名 (如上游新 Skill 与 `release`, `commit` 同名). 不要合并, 先问维护者, 通常把该上游路径加入 `exclude`.
-- `ours-missing`: 本地删除过或是上游新文件. 新 Skill 或新文件询问维护者是否采用, 采用新 Skill 时一并询问是否分发, 并把结果登记到 `distribution/config.json` 的 `distributedSkills` 或 `sourceOnlySkills`; 不采用的路径加入 `exclude`.
+- `ours=base`: local is unchanged, and the candidate is Theirs (for a deletion the candidate is the deletion).
+- `ours=theirs`: already identical, nothing to do.
+- `ours-changed`: local has customization. Start from `merged/` and resolve the conflict blocks one by one; a merge without conflicts must also be checked for meaning. For a rename (`R`), write the candidate to the new path and delete the old path. When upstream deleted a file that was customized locally, confirm with the maintainer whether to delete it.
+- `A` whose status is not `ours-missing`: a new upstream file has the same name as an ARW-owned file (such as a new upstream Skill named like `release` or `commit`). Do not merge; ask the maintainer first, and usually add that upstream path to `exclude`.
+- `ours-missing`: deleted locally, or a new upstream file. For a new Skill or new file, ask the maintainer whether to adopt it; when adopting a new Skill, also ask whether to distribute it, and register the result in `distributedSkills` or `sourceOnlySkills` of `distribution/config.json`; add a path that is not adopted to `exclude`.
 
-`agents/openai.yaml` 是本地 Codex 元数据, 上游也可能提供. 合并时保留本地的 `policy`, 采纳上游对显示文字的修改.
+`agents/openai.yaml` is local Codex metadata, and upstream may provide it too. When merging, keep the local `policy` and take upstream's changes to display text.
 
-## 3. 改写为 ARW 格式
+## 3. Rewrite into the ARW format
 
-采用的 Markdown 内容按 ARW 统一来源格式改写:
+Rewrite the adopted Markdown content into the ARW unified source format:
 
-- 采用的内容 (许可证除外) 一律译成简体中文: 新 Skill 和新文件进入仓库时就是中文, 不保留英文原文.
-- Skill 引用写成 Codex 形式 `$name`. 上游的 `/name` 和 "Call the Skill tool with ..." 等 Claude Code 写法都要转换; 引用的不是 Skill (路径, URL, 命令) 时保持原样.
-- 保留本地定制的含义和措辞 (中文内容, ARW 术语, 已删除的段落不复活), 除非维护者决定采用上游写法.
-- 许可证文件只能逐字节采用 Theirs, 不可合并. 许可证有变化时单独提交维护者处理.
+- Adopted content (licenses excepted) is written in English like every other agent rule document, so a new Skill or new file enters the repository in English; no Chinese copy is kept.
+- Write Skill references in the Codex form `$name`. Convert upstream's `/name` and Claude Code phrasings such as "Call the Skill tool with ..."; keep a reference as it is when it is not a Skill (a path, URL or command).
+- Keep the meaning and wording of local customization (ARW terms, and paragraphs already deleted are not revived), unless the maintainer decides to adopt the upstream wording.
+- License files are adopted from Theirs byte for byte only and are not merged. When a license changes, hand it to the maintainer in a separate commit.
 
-## 4. 逐批审核并应用
+## 4. Review and apply batch by batch
 
-按语义分批 (通常一个 Skill 一批; 改名算一批; 跨 Skill 的同一种改动可合为一批). 每批:
+Batch by meaning (usually one Skill per batch; a rename is one batch; the same kind of change across Skills can be one batch). For each batch:
 
-1. 用普通语言说明上游改了什么, 本地定制是什么, 打算如何合并. 未决的重要语义选择用 `/grilling` 与维护者达成共识.
-2. 把候选写入 `.agents/skills/` (或映射的目标路径), 给出 `git diff -- <本批路径>` 供维护者审核.
-3. 维护者批准后才进入下一批. 已批准路径之后又被修改时, 重新审核该批.
+1. Explain in plain language what upstream changed, what the local customization is and how the merge is planned. Settle unresolved important semantic choices with the maintainer through `/grilling`.
+2. Write the candidate into `.agents/skills/` (or the mapped target path) and give `git diff -- <paths of this batch>` for the maintainer to review.
+3. Move to the next batch only after the maintainer approves. When an approved path is modified again afterwards, review that batch again.
 
-维护者拒绝的变化不写入; 拒绝整个文件或 Skill 时, 把上游路径加入 `exclude`.
+Changes the maintainer rejects are not written; when a whole file or Skill is rejected, add the upstream path to `exclude`.
 
-## 5. 记录并提交
+## 5. Record and commit
 
-全部批次批准后:
+After all batches are approved:
 
-1. 把 `source.json` 的 `commit` 改为目标提交.
-2. 在 `adoptions.md` 末尾追加一节: 日期, 旧提交 -> 新提交, 采用, 部分采用和拒绝的 Skill 或路径及原因.
-3. 运行 `node scripts/project-claude-skills.mjs` 更新投影, 按 `../validation/SKILL.md` 和 `docs/agents/source-checkout-validation.md` 完成全部适用检查. 采用的变化要进入发布时, 另外按 `docs/manuals/development.zh-CN.md` 的发布前同步路线运行单步命令 `node scripts/sync-workflow-distribution.mjs`, 并按开发长期规格的 `docs/specs/agent-repository-workflow-development/spec.md` 的 Reference check 节处理提示.
-4. 维护者确认最终 `git diff` 后, 提交 `.agents/skills/`, `.claude/skills/`, 许可证, `source.json` 和 `adoptions.md`, 提交说明写明来源和新旧提交.
+1. Change `commit` in `source.json` to the target commit.
+2. Append a section at the end of `adoptions.md`: the date, old commit -> new commit, and the Skills or paths adopted, partly adopted and rejected, with reasons.
+3. Run `node scripts/project-claude-skills.mjs` to update the projection, and complete all applicable checks per `../validation/SKILL.md` and `docs/agents/source-checkout-validation.md`. When the adopted changes are to go into a release, also run the single-step command `node scripts/sync-workflow-distribution.mjs` per the pre-release sync route of `docs/manuals/development.zh-CN.md`, and handle the hints per the Reference check section of `docs/specs/agent-repository-workflow-development/spec.md`, the long-term development specification.
+4. After the maintainer confirms the final `git diff`, commit `.agents/skills/`, `.claude/skills/`, the licenses, `source.json` and `adoptions.md`, with a commit message that states the source and the old and new commits.
 
-中途放弃时, 按 `docs/agents/agent-writes.md` 恢复本次已写入的路径. 维护者可删除本次生成的上述当前会话来源目录; 临时目录的管理边界按 environment.md 和 agent-writes.md 执行.
+When abandoning midway, restore the paths written this time per `docs/agents/agent-writes.md`. The maintainer may delete the current-session source directory generated this time; the management boundary of the temporary directory follows environment.md and agent-writes.md.

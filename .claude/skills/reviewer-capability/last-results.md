@@ -1,6 +1,6 @@
-# Reviewer 能力最近结果
+# Latest Reviewer capability results
 
-`drift-check.md` 登记的最近一次漂移检查结果, 每个 (场景, 后端, 设置) 只保留最新一行. 下一次检查把各格的 `final` 与这里的记录比较.
+The result of the latest drift check registered by `drift-check.md`, keeping only the latest row for each (scenario, backend, settings). The next check compares the `final` of each cell with the records here.
 
-| 场景 | 后端 | 设置 | 日期 | 候选 commit | `final` 平均 | 实例数 |
+| Scenario | Backend | Settings | Date | Candidate commit | `final` mean | Instances |
 | --- | --- | --- | --- | --- | --- | --- |

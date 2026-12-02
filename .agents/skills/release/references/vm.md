@@ -1,8 +1,8 @@
-# VM 参考
+# VM reference
 
 ## Configuration
 
-`scripts/release-vm.mjs` 取得的 ARW 发布配置是下面格式的 JSON: 默认是仓库根被 Git 忽略的 `.arw.local.json` 中的 `release` 对象 (见下文), 也可以用 `--config <path>` 指向一个仓库外的完整单文件配置. 示例中的值都是占位符:
+The ARW release configuration that `scripts/release-vm.mjs` reads is JSON of the format below: by default the `release` object in the Git-ignored `.arw.local.json` at the repository root (see below), or a complete single-file configuration outside the repository given with `--config <path>`. All values in the example are placeholders:
 
 ```json
 {
@@ -26,7 +26,7 @@
 
 ### Local configuration file and shared machines file
 
-`$release` 先读仓库根的 `.arw.local.json` (被 `.gitignore` 排除, 只属于 ARW 源码仓库, 只放路径和 ARW 设置, 不放秘密), 取其 `release` 对象; 文件缺失或没有 `release` 对象时才询问维护者各路径并写入, 之后不再询问. 机器的通用信息 (`vmrun`, `location`, `snapshot`, `ssh` 等) 也被其他本机工具使用时放进共用机器文件, `release` 对象只保存 ARW 专用键并用 `sharedMachinesConfig` 引用它:
+`$release` first reads `.arw.local.json` at the repository root (excluded by `.gitignore`, belonging only to the ARW source repository, holding only paths and ARW settings and no secrets) and takes its `release` object; only when the file is missing or has no `release` object does it ask the maintainer for each path and write them in, and it never asks again afterwards. When the general information of a machine (`vmrun`, `location`, `snapshot`, `ssh` and so on) is also used by other local tools, put it in a shared machines file; the `release` object then holds only the ARW-specific keys and references the shared file with `sharedMachinesConfig`:
 
 ```json
 {
@@ -42,56 +42,56 @@
 }
 ```
 
-- 其他只在 ARW 仓库工作时需要的本机设置以后放在 `release` 的同级对象中.
-- `sharedMachinesConfig` 与 `fixturesDirectory` 的相对路径相对所在配置文件的目录解析. 脚本按自身位置找仓库根, 不依赖工作目录. 路径值必须对运行脚本的 Node.js 有效 (用 Windows 的 `node.exe` 时写 Windows 路径).
-- 传 `--config <path>` 时, 该文件本身就是 ARW 发布配置 (顶层即 `fixturesDirectory`, `machines` 等, 不带 `release` 包装), 不读 `.arw.local.json`; 不拆分的单文件完整配置继续有效.
-- 共用文件的格式是上面单文件示例中的 `machines` (通用键即可, 可含 ARW 不读取的键).
-- 脚本按机器键取共用条目, 再用 ARW 发布配置同键条目的顶层键逐键覆盖 (浅合并, 值整体替换). 机器键可以只出现在其中一边, 两个文件都没有时报错.
-- 脚本读取的键只有 `fixturesDirectory`, `sharedMachinesConfig` 和 `machines`, 只在 ARW 发布配置中生效; 共用文件中的顶层键被忽略, 脚本也不继续跟随共用文件中的引用. `maxParallelMachines` 和 `schemaVersion` 脚本不读取.
-- 不含 `sharedMachinesConfig` 的单文件配置继续有效, 无需迁移.
-- 配置或共用文件不存在, 不可读, 不是有效 JSON, `sharedMachinesConfig` 不是字符串, 或没有 `--config` 时本地文件缺少 `release` 对象时, 脚本以退出码 2 结束并只写出文件路径, 不回显文件内容 (含密码).
+- Other local settings needed only when working in the ARW repository go later in a sibling object of `release`.
+- Relative paths in `sharedMachinesConfig` and `fixturesDirectory` resolve against the directory of the configuration file that contains them. The script finds the repository root from its own location and does not depend on the working directory. Path values must be valid for the Node.js that runs the script (write Windows paths when using the Windows `node.exe`).
+- With `--config <path>`, that file is itself the ARW release configuration (the top level is `fixturesDirectory`, `machines` and so on, with no `release` wrapper) and `.arw.local.json` is not read; a complete single-file configuration that is not split stays valid.
+- The format of the shared file is the `machines` of the single-file example above (general keys are enough; it may contain keys ARW does not read).
+- The script takes the shared entry by machine key, then overrides it key by key with the top-level keys of the same-key entry of the ARW release configuration (a shallow merge; values are replaced whole). A machine key may appear on only one side; when neither file has it, that is an error.
+- The only keys the script reads are `fixturesDirectory`, `sharedMachinesConfig` and `machines`, and they take effect only in the ARW release configuration; top-level keys in the shared file are ignored, and the script does not follow references inside the shared file. The script does not read `maxParallelMachines` and `schemaVersion`.
+- A single-file configuration without `sharedMachinesConfig` stays valid and needs no migration.
+- When the configuration or shared file does not exist, is unreadable, is not valid JSON, `sharedMachinesConfig` is not a string, or without `--config` the local file lacks a `release` object, the script ends with exit code 2 and writes only the file path, without echoing file contents (passwords included).
 
-- `fixturesDirectory` 是维护者保存 fixture 压缩包的仓库外目录, `check` 必须有它: 脚本把其中的 `agent-assisted.tgz` 传入客户机供 guest 检查使用; 其余压缩包由 `./fixtures.md` 的步骤读取. 真实路径不写入仓库.
-- 机器键可以自由命名. 当前环境是 Windows 11, Ubuntu 和 Alpine, 至少要覆盖一台 Windows 和一台 Linux. 同时运行的机器数不超过 `maxParallelMachines`.
-- `location` 是 VMX 路径. 脚本不读取 `machineType` (只支持 VMware) 和 `guestPasswords` (只供维护者在控制台登录).
-- `nodeExecutables` 是客户机中 Node.js 的绝对路径, 不含空格. `check` 对 `recommended` 和可选的 `minimum` (第二个受验 Node.js, 通常省略) 各运行一次客户机检查, 首个失败即停. 客户机检查把该 node 所在目录排在 `PATH` 最前, 所以已安装的 `arw` 启动器也使用它.
-- `hostKey` 是客户机的 OpenSSH 公开主机密钥 (`<type> <base64>`). 脚本把它写入临时 known-hosts 文件, 并以 `StrictHostKeyChecking=yes` 和固定 `HostKeyAlias` 连接. 主机密钥不匹配时, 不得关闭校验来绕过. 应通过 VM 控制台读取 `/etc/ssh/ssh_host_*_key.pub` 或 `C:\ProgramData\ssh\ssh_host_*_key.pub` 核对.
-- 客户机地址通过 `vmrun getGuestIPAddress -wait` 取得. DHCP 地址不是身份, 身份由主机密钥保证.
+- `fixturesDirectory` is the directory outside the repository where the maintainer keeps the fixture archives, and `check` requires it: the script passes its `agent-assisted.tgz` into the guest for the guest check; the other archives are read by the steps of `./fixtures.md`. The real path is not written into the repository.
+- Machine keys can be named freely. The current environment is Windows 11, Ubuntu and Alpine; at least one Windows and one Linux must be covered. The number of machines running at once does not exceed `maxParallelMachines`.
+- `location` is the VMX path. The script does not read `machineType` (only VMware is supported) or `guestPasswords` (used only by the maintainer to log in at the console).
+- `nodeExecutables` are absolute paths of Node.js in the guest, without spaces. `check` runs the guest check once for `recommended` and once for the optional `minimum` (a second validated Node.js, usually omitted), and stops at the first failure. The guest check puts the directory of that node first in `PATH`, so the installed `arw` launcher uses it too.
+- `hostKey` is the guest's OpenSSH public host key (`<type> <base64>`). The script writes it to a temporary known-hosts file and connects with `StrictHostKeyChecking=yes` and a fixed `HostKeyAlias`. When the host key does not match, do not bypass it by turning verification off. Read and compare `/etc/ssh/ssh_host_*_key.pub` or `C:\ProgramData\ssh\ssh_host_*_key.pub` through the VM console.
+- The guest address is obtained with `vmrun getGuestIPAddress -wait`. A DHCP address is not an identity; the identity is guaranteed by the host key.
 
 ## Guest requirements
 
-- x86-64 系统. 基线快照处于关机状态, 并已安装 VMware Tools (`open-vm-tools`).
-- OpenSSH 服务只允许密钥认证. 测试账户是具有管理员或 sudo 能力的普通账户, 不使用 root.
-- 测试账户的登录 shell 中, `PATH` 上有 Git. `nodeExecutables` 中的 Node.js 满足 `package.json` 的 `engines.node`, 不要求准确的最低版本. Linux 还需要 `bash`, 登录 shell 会读取 `~/.profile`. Alpine 需要使用 musl 构建的 Node.js.
-- 以上之外的程序有无与版本都不影响验证, 基线可以含真实用户常见的其他程序; guest 检查本身不调用 pnpm, TypeScript 或 Agent CLI. 客户机不需要访问外网, 候选只通过 bundle 和压缩包传入.
-- 关闭操作系统和软件包的自动升级. Linux 使用 UTC 并开启客户机 NTP. 使用 VMware 时设置 `tools.syncTime = "FALSE"`.
-- 网络使用隔离的 NAT. 不为了方便添加桥接网络或端口转发.
+- An x86-64 system. The baseline snapshot is powered off and has VMware Tools (`open-vm-tools`) installed.
+- The OpenSSH service allows key authentication only. The test account is an ordinary account with administrator or sudo ability; root is not used.
+- In the login shell of the test account, Git is on `PATH`. The Node.js in `nodeExecutables` satisfies `engines.node` of `package.json`; the exact minimum version is not required. Linux also needs `bash`, and the login shell reads `~/.profile`. Alpine needs a Node.js built with musl.
+- Whether other programs are present, and their versions, do not affect validation, and the baseline may contain other programs real users commonly have; the guest check itself does not call pnpm, TypeScript or an Agent CLI. The guest does not need access to the external network, and the candidate is passed in only through the bundle and the archive.
+- Turn off automatic upgrades of the operating system and packages. Linux uses UTC and has guest NTP on. With VMware set `tools.syncTime = "FALSE"`.
+- The network uses isolated NAT. Do not add bridged networking or port forwarding for convenience.
 
 ## Snapshot discipline
 
-基线快照不可变. `check` 运行前后都会硬关机并还原快照, 所以不在客户机中手工清理测试文件. 创建, 替换或删除快照, 升级客户机系统, 以及更改虚拟硬件或网络, 都属于基线维护, 需要维护者另行授权. 替换基线时, 先验证新快照能通过一次 `check`, 再经维护者确认后删除旧快照.
+The baseline snapshot is immutable. `check` hard-powers-off and reverts the snapshot both before and after running, so test files are not cleaned up by hand in the guest. Creating, replacing or deleting snapshots, upgrading the guest system, and changing virtual hardware or the network are all baseline maintenance and need separate authorization from the maintainer. When replacing the baseline, first verify that the new snapshot passes one `check`, then delete the old snapshot after the maintainer confirms.
 
 ## WSL and Windows host
 
-VMware 运行在 Windows 宿主上, 而 Agent 位于 WSL 时, 使用 Windows 的 `node.exe` 运行脚本, 让 `vmrun`, `ssh` 和 `scp` 都是 Windows 程序, 共用 Windows 路径语义和临时目录:
+When VMware runs on a Windows host and the Agent is in WSL, run the script with the Windows `node.exe`, so that `vmrun`, `ssh` and `scp` are all Windows programs sharing Windows path semantics and the temporary directory:
 
 ```text
 NODE_WIN="$(wslpath -u "$(powershell.exe -NoProfile -NonInteractive -Command '(Get-Command node).Source' | tr -d '\r')")"
 "$NODE_WIN" scripts/release-vm.mjs check 'Windows 11' "$(wslpath -w <tmp>/candidate.bundle)" --archive "$(wslpath -w <tmp>/arw.tar.gz)"
 ```
 
-- 配置文件和其中的路径都使用 Windows 本地绝对路径. bundle 可以用 `wslpath -w` 转成 UNC 路径, 脚本会先把它复制到 Windows 临时目录再传给 `scp`.
-- 不要用 PowerShell 作为父进程再切换到 WSL UNC 工作目录, 应直接从 WSL 启动 `node.exe`.
-- known-hosts 文件由脚本写在 Windows 临时目录中. 不要改用 `\\wsl$` 路径.
+- The configuration file and the paths in it all use Windows local absolute paths. The bundle can be converted to a UNC path with `wslpath -w`; the script first copies it to the Windows temporary directory and then passes it to `scp`.
+- Do not use PowerShell as the parent process and then switch to a WSL UNC working directory; start `node.exe` directly from WSL.
+- The known-hosts file is written by the script in the Windows temporary directory. Do not switch to a `\\wsl$` path.
 
 ## Failure lookup
 
-| 症状 | 原因与处理 |
+| Symptom | Cause and handling |
 | --- | --- |
-| `revertToSnapshot` 或 `start` 报授权或资源错误 | VMware GUI 正以不同权限占用 VM. 关闭该 VM 的 GUI 标签, 或用相同权限运行. 不要编辑锁文件, 不要结束 `vmware-vmx` 进程 |
-| `getGuestIPAddress` 一直等待 | 客户机中的 VMware Tools 没有运行. 修复基线 (属于基线维护) |
-| SSH 一直不可用, 或报主机密钥错误 | 检查客户机的 sshd, 账户和公钥. 主机密钥按上文核对, 不关闭校验 |
-| `新终端解析 arw` 失败 | Windows: 检查用户 `Path` 的注册表值是否包含 Installation 目录. 存储值可能以 `;` 结尾, 末尾分隔符不属于目录. Linux: 检查 `~/.profile` 中的 ARW 行, 并确认没有 `~/.bash_profile` 遮蔽它 |
-| `arw --version` 失败, 但能解析到 `arw` | 启动器调用的是 `PATH` 上的 `node`. 确认 `~/.profile` 没有把受验 node 目录挤到后面, 且该 node 满足 Guest requirements 节对 Node.js 的要求 |
-| Windows 上 checkout 缺少深层文件, 或文本换行被改写 | 脚本已用 `core.longpaths=true` 和 `core.autocrlf=false` 克隆 (guest 检查另有一轮专门以 `core.autocrlf=true` 检出 ARW 源码, 用来确认仓库根 `.gitattributes` 使分发文件仍为 LF). 若仍出现, 检查客户机 Git 版本 |
-| Ubuntu 基线维护时下载失败 | 先检查宿主 VPN, 代理和 DNS, 再怀疑 ISO 或虚拟机监控程序 |
+| `revertToSnapshot` or `start` reports an authorization or resource error | The VMware GUI is holding the VM with different privileges. Close the GUI tab of that VM, or run with the same privileges. Do not edit lock files and do not kill the `vmware-vmx` process |
+| `getGuestIPAddress` waits forever | VMware Tools is not running in the guest. Repair the baseline (this is baseline maintenance) |
+| SSH is never available, or reports a host key error | Check the guest's sshd, account and public key. Compare the host key as described above and do not turn verification off |
+| `新终端解析 arw` fails (the label the guest check prints, meaning arw cannot be resolved in a new terminal) | Windows: check whether the registry value of the user `Path` contains the Installation directory. The stored value may end with `;`, and that trailing separator is not part of the directory. Linux: check the ARW line in `~/.profile` and confirm that no `~/.bash_profile` shadows it |
+| `arw --version` fails but `arw` resolves | The launcher calls the `node` on `PATH`. Confirm that `~/.profile` does not push the validated node directory behind, and that this node satisfies the Node.js requirements of the Guest requirements section |
+| The checkout on Windows lacks deep files, or text line endings were rewritten | The script already cloned with `core.longpaths=true` and `core.autocrlf=false` (the guest check has a separate round that checks out the ARW source with `core.autocrlf=true`, to confirm that the repository root `.gitattributes` keeps distribution files LF). If it still happens, check the guest Git version |
+| Download fails during Ubuntu baseline maintenance | First check the host VPN, proxy and DNS, and only then suspect the ISO or the hypervisor |
