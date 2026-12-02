@@ -1,23 +1,23 @@
-# Fixture 参考
+# Fixture reference
 
-维护者在 ARW 发布配置的 `fixturesDirectory` 目录中保存两个 Git 跟踪的 fixture 压缩包, 不在仓库内:
+The maintainer keeps two Git-tracked fixture archives in the `fixturesDirectory` of the ARW release configuration, outside the repository:
 
-- `agent-assisted.tgz`: 由上一发布版 ARW 管理的仓库.
-- `plain.tgz`: 从未初始化 ARW 的仓库.
+- `agent-assisted.tgz`: a repository managed by the previous released ARW.
+- `plain.tgz`: a repository that never initialized ARW.
 
 ## Validate the candidate
 
-只把压缩包解压到全新的临时目录 (`<tmp>` 下), 在解压结果中验证, 不修改压缩包. 安装候选使用 Skill 第 3 节的压缩包和临时 `HOME`, 不改动维护者自己的安装. agent-assisted 不在这里验证, 由 guest 检查覆盖.
+Extract the archive only into a fresh temporary directory (under `<tmp>`), validate in the extracted result, and do not modify the archive. Installing the candidate uses the archive and the temporary `HOME` of section 3 of the Skill and does not touch the maintainer's own installation. agent-assisted is not validated here; the guest check covers it.
 
-- plain: 运行 `arw workflow init --non-interactive --platform codex --platform claude-code --domain-layout single-context --code-map-root --code-map-include --code-map-exclude`, 再运行 `arw workflow verify`.
+- plain: run `arw workflow init --non-interactive --platform codex --platform claude-code --domain-layout single-context --code-map-root --code-map-include --code-map-exclude`, then run `arw workflow verify`.
 
-任一命令失败按 Skill 第 3 节判断候选缺陷或环境问题.
+When any command fails, judge a candidate defect or an environment problem per section 3 of the Skill.
 
 ## Update after a successful release
 
-只在发布成功 (Release 创建且公开 Bootstrap 验证通过) 后更新 `agent-assisted.tgz`, 且只更新它:
+Update `agent-assisted.tgz` only after the release succeeds (the Release is created and the public Bootstrap validation passes), and update only it:
 
-1. 解压到全新临时目录, 用公开 Bootstrap 在临时 `HOME` 安装刚发布的版本 `<ver>`.
-2. 在解压出的仓库中运行 `arw workflow update --non-interactive` 和 `arw workflow verify`.
-3. 提交, 提交信息为 `fixture: arw workflow update to <ver>`, 并建 tag `arw-<ver>`.
-4. 重新打包, 覆盖 `agent-assisted.tgz`, 压缩包顶层必须是 `agent-assisted/` 仓库目录. 删除临时目录.
+1. Extract to a fresh temporary directory and install the just-released version `<ver>` with the public Bootstrap in a temporary `HOME`.
+2. In the extracted repository run `arw workflow update --non-interactive` and `arw workflow verify`.
+3. Commit with the message `fixture: arw workflow update to <ver>` and create the tag `arw-<ver>`.
+4. Repack and overwrite `agent-assisted.tgz`; the top level of the archive must be the `agent-assisted/` repository directory. Delete the temporary directory.
