@@ -24,7 +24,7 @@ Status: completed
 
 不做: 多实例矩阵, 运行计划, 成本, 依赖模型配置表的统计, 发布; 盲裁进 `run`; 按引用提交重装运行时; 保留 `inspect` 标记实例的例外; 改变 `setup`, `inspect`, `repair`, `score` 的现有合同.
 
-预计净增: 非测试代码约 250 到 330 行 (`lib/reviewer-capability-run.mjs` 约 190 到 240, `export` 约 50 到 70, 入口约 10 到 20), 文档约 +2500 字符 (开发长期规格约 +1800, Skill 两份副本约各 +350, 因删去的手工步骤抵消大部分新增), 测试约 150 到 220 行 (含假入口).
+est-net: 非测试代码~250 to 330 lines (`lib/reviewer-capability-run.mjs` ~190 to 240, `export` ~50 to 70, 入口~10 to 20), 文档~+2500 chars (开发长期规格~+1800, Skill 两份副本约各 +350, 因删去的手工步骤抵消大部分新增), 测试~150 to 220 lines (含假入口).
 
 预期验证: `pnpm test` (新增案例全部通过; 子进程案例单个回调可能超过 100 毫秒, 按根 `AGENTS.md` 例外保留, 不逐例请求批准); `pnpm typecheck`; `node --check lib/reviewer-capability-run.mjs`; `node scripts/project-claude-skills.mjs --check`; `node scripts/check-workflow-distribution.mjs`; `node scripts/generate-install-arw.mjs --check`; `node arw.mjs text check`; `node arw.mjs terms check --include .scratch/0144-reviewer-capability-run-export/`; `git diff --check`. 一次真实端到端: 在沙盒外用 Codex `{"model":"gpt-6-luna","modelProvider":"openai","reasoningEffort":"xhigh","serviceTier":"default"}` 对任一 Spec Readiness 或 Code Standards 场景运行一次 `run`, 再对该实例运行 `export` (先按 Skill 盲裁定稿, 或候选为空时直接定稿), 把两条命令的输出摘要记入 `## Validation`; 它证明真实机器入口的请求与响应形状与假入口一致. 边界情况 (测试见验收项): 暂停通知重复出现时只继续一次; `measurement` 缺失或分量未知时相应字段为 `null` 而不是 0; 实例目录已存在时 `setup` 的 `blocked` 原样返回且不启动 Reviewer.
 
@@ -80,4 +80,4 @@ tests: +233 lines (files: 2)
 - `lib/reviewer-capability-run.mjs` 放在 `lib/` 顶层符合 spec: 它导入同为顶层连接实现的 `lib/reviewer-capability-setup.mjs`, 产品身份与 `lib/reviewer-capability/` 的操作, 而 `lib/reviewer-capability/` 内的文件不能依赖顶层同级文件, 所以与 `setup`, `pool view` 并列放在顶层, 与 effort spec 及更新后的开发长期规格一致.
 - 端到端实例是机器入口形状的证据, 不是发布分数; 盲裁中 `supported` 与有争议的 `unsupported` 条目未做 Main 复核.
 - 提交审核第 1 轮: 采纳 (已修改): 清单文件名改用 `INSTALLATION_MANIFEST_FILE`, 去掉只有 0 或 1 项的诊断数组与死初始化 `turnId`, `timeLimitSeconds` 取 `LIMIT_MS / 1000`, `export` 与 `summary` 共用 `isFinalScore`, 测试改用 `createTemporaryDirectory` 与 `runExitedProcess` 且 `treeDirty` 断言不假定检出状态, 本 issue 新增文字改为中文, 开发长期规格 `run` 条目改为有序列表并删去 Seams 中重复的边界句, Skill 第 2 步不再复述 `run` 内部流程; 要求符合审核提出的 effort spec 结果表与第 6 步冲突, 经独立 Agent 与 Main 一致决定改结果表 (`inspect` 的 `blocked` 作废, 开发长期规格同步). 第 2 轮后另采纳: 用 `parseInstallationManifest` 读取清单 (复用拥有者的格式, 测试的假清单补齐字段), Skill 第 2 步引用写全路径. 不采纳: 把 `runInstance` 拆成五个函数 (见台账).
-- 台账: lib/reviewer-capability-run.mjs 的 `runInstance` 函数整体 记录不修 这是 Main 对第 3 轮同一条意见的判断: 拆分会把共享的会话, 请求与列表状态改成对象传递, 净增代码, 不带来可测性 (时限分支即使可单独调用, 本仓库也不为测试加注入接缝, 超时分支按 spec 由审查确认); 各阶段只在 `runInstance` 一处调用, 读完整个函数仍是 163 行顺序流程; 与根 `AGENTS.md` Efficiency First 第 4 条一致, 是否仍要拆分留给维护者复核整体 diff.
+- ledger: lib/reviewer-capability-run.mjs 的 `runInstance` 函数整体 not-fixed 这是 Main 对第 3 轮同一条意见的判断: 拆分会把共享的会话, 请求与列表状态改成对象传递, 净增代码, 不带来可测性 (时限分支即使可单独调用, 本仓库也不为测试加注入接缝, 超时分支按 spec 由审查确认); 各阶段只在 `runInstance` 一处调用, 读完整个函数仍是 163 行顺序流程; 与根 `AGENTS.md` Efficiency First 第 4 条一致, 是否仍要拆分留给维护者复核整体 diff.

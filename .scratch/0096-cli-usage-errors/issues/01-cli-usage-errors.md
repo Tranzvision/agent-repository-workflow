@@ -37,11 +37,11 @@ Status: completed
 
 首轮 Commit Audit 摘要: `code: +4 lines (files: 1)`, `documents: 0 characters (files: 0)`, `tests: +65 lines (files: 3)`, `next ADR number: 0041`.
 
-台账: lib/arw.mjs:813-814 记录不修 C0/C1 转义提取到公共模块属于结构调整, 不涉及行为缺陷; Claude 明确要求按第 3 轮起只修复行为缺陷的规则保留当前实现, 不申请例外.
+ledger: lib/arw.mjs:813-814 not-fixed C0/C1 转义提取到公共模块属于结构调整, 不涉及行为缺陷; Claude 明确要求按第 3 轮起只修复行为缺陷的规则保留当前实现, 不申请例外.
 
 第 2 轮 Commit Audit 摘要: `code: +5 lines (files: 1)`, `documents: 0 characters (files: 0)`, `tests: +65 lines (files: 3)`, `next ADR number: 0041`. 第 3 轮仅包含上述台账及完成记录变化, 实现与测试均与第 2 轮一致, 要求符合审核结果复用. 第 3 轮 Commit Audit 摘要与第 2 轮相同: `code: +5 lines (files: 1)`, `documents: 0 characters (files: 0)`, `tests: +65 lines (files: 3)`, `next ADR number: 0041`.
 
 要求符合审核指出规格与新命令顺序及配置读取范围不一致 (`docs/specs/agent-repository-workflow/spec.md` 的启动顺序, `docs/specs/agent-repository-workflow-installation/spec.md` 的配置读取). 本 issue 的授权明确要求该行为, 故只同步这两处规格文字; 此规格同步由 Main Agent 授权, 依 AGENTS.md Baseline 例外视同用户确认.
 
-台账: lib/arw.mjs 五处 `${usage()}\n` 前缀 转入后续 issue 把 usage() 移入 UsageError 构造需同时改约 76 处既有调用, 属结构重构, 本 issue 只补齐遗漏.
-台账: lib/arw.mjs:1089-1091 使用配置命令的判断 转入后续 issue 合并为单一常量属结构调整, 现有分支行为正确.
+ledger: lib/arw.mjs 五处 `${usage()}\n` 前缀 follow-up 把 usage() 移入 UsageError 构造需同时改约 76 处既有调用, 属结构重构, 本 issue 只补齐遗漏.
+ledger: lib/arw.mjs:1089-1091 使用配置命令的判断 follow-up 合并为单一常量属结构调整, 现有分支行为正确.

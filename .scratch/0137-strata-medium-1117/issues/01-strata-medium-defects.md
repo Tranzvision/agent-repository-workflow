@@ -12,7 +12,7 @@ Status: completed
 
 来源: `.tasks/ARW/strata-review/fix-1117-draft.md` (总层任务目录). 其余 76 条低严重度发现不在本 issue 内.
 
-预计净增: 非测试代码约 +15 行, 测试约 +90 行, 规格约 +60 字符.
+est-net: 非测试代码~+15 lines, 测试~+90 lines, 规格~+60 chars.
 
 ## Acceptance criteria
 
@@ -28,8 +28,8 @@ Status: completed
 - 来源任务: 总层 `ARW/fix1117`; 逐条结论见总层 `.tasks/ARW/strata-review/triage/2026-11-18.jsonl`.
 - Spec Readiness 记 `not-applicable`: 依据 `AGENTS.md` Source Checkout Baseline 例外中用户常设确认 (2026-11-02), 不含设计决定且不依赖共用 spec.
 - 审核处置 (第 1 轮): 规格 Machine entry 把等待失败限定为失败响应, 与抛出异常的修法冲突, 已在该节补一句 (抛出视同失败响应), 属澄清既有处理, 请 Main 复核这句文档改动. `lib/repository-workflow/workflow.mjs` 另有一份同名 `escapeText`, 本修复不合并也不改它, 记录不修: 不在已核实的发现内, 合并会改变该模块输出, 需另作 effort. `emitDiagnostics` 的 message 为程序自己拼出的文字, 只测 path, message 上的转义不另测.
-- 台账: `lib/arw.mjs` 的 `escapeText` (118-124 行) 与 `lib/repository-workflow/workflow.mjs` 的同名副本 (189-193 行) 记录不修 已核实的发现只涉及 `arw.mjs` 的输出; 合并会改变 `workflow.mjs` 的输出, 超出本 issue 范围, 需另作 effort; 保留分叉由 Main Agent 决定 (本 issue 的验收只要求 `arw.mjs` 输出).
-- 台账: `lib/document-terms/document-terms.mjs` 757-768 行的 `catch` 与诊断码 `agent-scope-policy-invalid` 记录不修 既有代码且诊断码属另一模块的既有合同, 合并两处映射超出本 issue; 本 issue 新增的 `text-policy.mjs` 守卫只接 `SyntaxError`.
+- ledger: `lib/arw.mjs` 的 `escapeText` (118-124 行) 与 `lib/repository-workflow/workflow.mjs` 的同名副本 (189-193 行) not-fixed 已核实的发现只涉及 `arw.mjs` 的输出; 合并会改变 `workflow.mjs` 的输出, 超出本 issue 范围, 需另作 effort; 保留分叉由 Main Agent 决定 (本 issue 的验收只要求 `arw.mjs` 输出).
+- ledger: `lib/document-terms/document-terms.mjs` 757-768 行的 `catch` 与诊断码 `agent-scope-policy-invalid` not-fixed 既有代码且诊断码属另一模块的既有合同, 合并两处映射超出本 issue; 本 issue 新增的 `text-policy.mjs` 守卫只接 `SyntaxError`.
 - 体积核对: 预计非测试代码 +15 行, 规格 +60 字符; 实际代码 +17 行, 规格 +62 字符, 超出代码 2 行: 非 SyntaxError 重新抛出 1 行, 为消除 `machine.mjs` 中两处相同的失败映射新增 `operationFailure` 一行, 属有意去重.
 
 ## Validation

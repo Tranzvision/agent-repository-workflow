@@ -14,7 +14,7 @@ Status: wontfix
 - `arch-jira`: finding 7 — one empty string, three states. observeBranchAndHead at submodu… 修法: observeBranchAndHead 区分 detached/失败/无提交; 复现: 未初始化 Module 报 Git preflight failed (估 +10行)
 - (Strata 报告 `lib-reviewer-runtime-1`, 未经 Strata 核实, Main 抽查属实) `reviewer-runtime.mjs` `reconcileExited` (约 280-289) 比 `observe` 的退出分支 (约 353-357) 少调 `finishTask`, 两处退出规则已不一致: 暂停任务经 warm `inspect` 或 `confirmedUnload` 调和后 `providerWork.paused` 留在 manager 行里. 修法: `reconcileExited` 调用 `finishTask`, 先写复现测试 (暂停任务的 Reviewer 经 `reconcileExited` 退出后 `paused` 应被清除). 0131 已被 0135 取代, 0135 未改 `reviewer-runtime.mjs`, 无需等待.
 
-预计净增: 代码约 +20 行, 测试约 +100 行.
+est-net: 代码~+20 lines, 测试~+100 lines.
 
 ## Acceptance criteria
 

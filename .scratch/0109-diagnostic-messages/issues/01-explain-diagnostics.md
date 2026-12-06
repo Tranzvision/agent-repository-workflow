@@ -41,4 +41,4 @@ tests: +61 lines (files: 3)
 
 预计代码至多 30 行, 测试至多 100 行, issue 约 45 行及 1800 字符. 实际代码和测试见上; issue 净增 44 行, 2129 字符, 就绪 JSON 另计 13 行及 419 字符, 长期文档为 0. 文本已压缩, 仍超预算的部分用于必要验收证据和审核处置.
 
-台账: `.scratch/0109-diagnostic-messages/issues/01-explain-diagnostics.md:27,32,34,42` 记录不修 第三轮报告仅要求压缩重复记录; 按实施提交流程第三轮起的文档去重处置规则保留必要证据及本台账, 不再开启修复轮.
+ledger: `.scratch/0109-diagnostic-messages/issues/01-explain-diagnostics.md:27,32,34,42` not-fixed 第三轮报告仅要求压缩重复记录; 按实施提交流程第三轮起的文档去重处置规则保留必要证据及本台账, 不再开启修复轮.

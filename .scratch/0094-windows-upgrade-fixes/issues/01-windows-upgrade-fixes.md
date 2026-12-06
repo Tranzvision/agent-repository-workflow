@@ -33,11 +33,11 @@ Status: completed
 
 用户 2026-11-02 已确认这类不含设计决定的合并 issue 不需要治理设计 (就绪记录 `not-applicable`). Main 授权本任务 (`.tasks/ARW/winupgrade/README.md`).
 
-台账: `tests/background-agent/process-identity.test.mjs` `an ACL check failure on the identity file ...` 与 `maintenance reports why ...` 的重复指摘 记录不修 前者经 `readProcessIdentity` 自己的 `verifyPrivateStatePath` 分支, 后者的 ACL 失败发生在 `client.mjs` 的 `securePrivateStatePath` 之前一步, 两者不是同一分支, 且该测试由要求符合审核第 2 轮要求.
-台账: `01-windows-upgrade-fixes.md` What to build 第 1 项新模块 与就绪例外依据 冲突裁决 Code Standards 要求公共模块, 要求符合审核要求不引入设计决定; 新模块只是同一修复的放置位置, 不改变命令, Interface 或用户可见行为 (仅附加错误原因), 交 Main 在提交时确认.
-台账: `## Validation` win11 逐测试结果 记录不修 带 `sh` 假命令的测试 (本 issue 新增的五个 Windows 假命令测试) 在 Windows 原生无法运行, 它们在 Linux 上以假 `win32` 平台运行并通过; win11 上跑的是不依赖假命令的真实路径 (CRLF 测试, `private process identity ...`, `process identity records ...`, 真实创建时间读取).
+ledger: `tests/background-agent/process-identity.test.mjs` `an ACL check failure on the identity file ...` 与 `maintenance reports why ...` 的重复指摘 not-fixed 前者经 `readProcessIdentity` 自己的 `verifyPrivateStatePath` 分支, 后者的 ACL 失败发生在 `client.mjs` 的 `securePrivateStatePath` 之前一步, 两者不是同一分支, 且该测试由要求符合审核第 2 轮要求.
+ledger: `01-windows-upgrade-fixes.md` What to build 第 1 项新模块 与就绪例外依据 arbitration Code Standards 要求公共模块, 要求符合审核要求不引入设计决定; 新模块只是同一修复的放置位置, 不改变命令, Interface 或用户可见行为 (仅附加错误原因), 交 Main 在提交时确认.
+ledger: `## Validation` win11 逐测试结果 not-fixed 带 `sh` 假命令的测试 (本 issue 新增的五个 Windows 假命令测试) 在 Windows 原生无法运行, 它们在 Linux 上以假 `win32` 平台运行并通过; win11 上跑的是不依赖假命令的真实路径 (CRLF 测试, `private process identity ...`, `process identity records ...`, 真实创建时间读取).
 
-台账: Main 裁决 (2026-11-06): 新模块 `lib/common/windows-powershell.mjs` 接受, 是 Code Standards 要求的实现位置变化, 无行为变化, 不是设计决定; 就绪例外依据用户 2026-11-02 常设确认 (总层 AGENTS.md ARW 自主工作方式) 有效; win11 逐测试结果请求维持 "记录不修".
+ledger: Main 裁决 (2026-11-06): 新模块 `lib/common/windows-powershell.mjs` 接受, 是 Code Standards 要求的实现位置变化, 无行为变化, 不是设计决定; 就绪例外依据用户 2026-11-02 常设确认 (总层 AGENTS.md ARW 自主工作方式) 有效; win11 逐测试结果请求维持 "not-fixed".
 
 ## Validation
 

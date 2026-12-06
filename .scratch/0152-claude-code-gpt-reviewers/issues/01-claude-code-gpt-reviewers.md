@@ -14,7 +14,7 @@ Status: completed
 
 不做: Reviewer 能力 A/B; `doctor` 命令; 安装时检查 Codex.
 
-预计净增: 非测试代码约 20 行; 文档约 +2500 字符; 测试约 18 行.
+est-net: 非测试代码~20 lines; 文档~+2500 chars; 测试~18 lines.
 
 预期验证: `pnpm typecheck`, `pnpm test`, `node scripts/check-workflow-distribution.mjs`, `node scripts/project-claude-skills.mjs --check`, `node arw.mjs text check`; 定向测试 `node --test tests/arw-common/config.test.mjs tests/arw-common/agent-cli.test.mjs tests/background-agent/claude-sessions.test.mjs`, 再跑 `docs/agents/source-checkout-validation.md` 所列的源码仓库验证.
 

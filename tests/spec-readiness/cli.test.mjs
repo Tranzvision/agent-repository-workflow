@@ -55,7 +55,7 @@ test('spec readiness prepare reports precheck warnings on stderr and keeps stdou
 
     assert.equal(prepared.result, 0);
     assert.deepEqual(prepared.events.map(event => event.channel), ['stdout', 'stderr']);
-    assert.match(prepared.events[1].message, /^warning: \.scratch\/[^:]+: 验收项没有观察方式: - \[ \] Complete\./u);
+    assert.match(prepared.events[1].message, /^warning: \.scratch\/[^:]+: acceptance item has no way to observe it: - \[ \] Complete\./u);
     assert.match(prepared.events[0].message, /[\\/]rounds[\\/][0-9a-f-]+$/u);
 });
 

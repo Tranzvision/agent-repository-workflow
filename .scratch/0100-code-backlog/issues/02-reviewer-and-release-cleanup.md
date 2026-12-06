@@ -67,7 +67,7 @@ tests: +82 lines (files: 3)
 
 合并入主仓库后的提交审核 (克隆审核不可复用, 基线与上下文已变) 第 1 轮, 两个 Reviewer 均 ready, 问题均不是行为缺陷, 按台账处置:
 
-台账: lib/reviewer-capability/results.mjs:1-2 blocked 与 failed 应移到 lib/common/ 记录不修 issue 授权为套件内部共用函数, 移到公共模块属可选的归属调整, 不改行为.
-台账: lib/reviewer-runtime/reviewer-native-policy.mjs:7-8 readPaths 类型声明仍必填 转入后续 issue 字段与校验按授权保留, 仅是 JSDoc 类型与测试入参清理, 不改行为.
-台账: lib/reviewer-capability-setup.mjs:31,32,97 仍内联同形结果 转入后续 issue 这三处未改动, 机械合并不改行为, 可与上一条一并处理.
-台账: docs/specs/agent-repository-workflow-development/spec.md:325 与 inspection.mjs:110 的 fixture-read 阶段表述不一致 转入后续 issue #588 要求实例读取失败报告为 fixture-read, 规格句需随之修订, 属文档修订, 代码行为符合 #588.
+ledger: lib/reviewer-capability/results.mjs:1-2 blocked 与 failed 应移到 lib/common/ not-fixed issue 授权为套件内部共用函数, 移到公共模块属可选的归属调整, 不改行为.
+ledger: lib/reviewer-runtime/reviewer-native-policy.mjs:7-8 readPaths 类型声明仍必填 follow-up 字段与校验按授权保留, 仅是 JSDoc 类型与测试入参清理, 不改行为.
+ledger: lib/reviewer-capability-setup.mjs:31,32,97 仍内联同形结果 follow-up 这三处未改动, 机械合并不改行为, 可与上一条一并处理.
+ledger: docs/specs/agent-repository-workflow-development/spec.md:325 与 inspection.mjs:110 的 fixture-read 阶段表述不一致 follow-up #588 要求实例读取失败报告为 fixture-read, 规格句需随之修订, 属文档修订, 代码行为符合 #588.

@@ -6,7 +6,7 @@ Status: completed
 
 在 `tests/background-agent/manager.test.mjs` 复现 T2: 普通 Agent 的前一回合已结束, 接受 `followup_task` 后立即按 `machine.mjs` 使用 `cursor: 0` 和较长超时调用 `wait_agent`, 后续回合保持未完成. 分别运行通常调度和确定阻塞准备或交付的序列. 复现成功时, 用最小实现修复旧结束状态提前结束等待的问题, 保留回归覆盖并验证准备或交付失败的状态恢复. 未复现时记录确切序列及观察结果, 只保留增加独立覆盖的测试.
 
-预计净增: 非测试代码 0 到 20 行, 测试约 60 行, issue 文本约 40 行 (文档预算 2400 字符). 若最小修复需要超过约 40 行非测试代码, 新的持久状态或公开 Interface, 以复现记录和修复建议交付.
+est-net: 非测试代码 0 to 20 lines, 测试~60 lines, issue 文本~40 lines (文档预算 2400 chars). 若最小修复需要超过~40 lines非测试代码, 新的持久状态或公开 Interface, 以复现记录和修复建议交付.
 
 预期验证: 定向管理进程测试, full Source Checkout validation and Commit Audit, then commit. 边界包括已结束回合, 延迟准备或交付, 后续回合尚未结束, 准备或交付失败, 以及既有 Reviewer 完成和 `reviewer-not-ready` 行为.
 
@@ -46,6 +46,6 @@ next ADR number: 0041
 - 预计与实际净增: 代码预算 0 到 20 行, 实际 6 行; 测试预算约 60 行, 实际 105 行, 增量来自审核指出的排队失败, 耗时和卸载后恢复回归覆盖; issue 文本预算约 40 行和 2400 字符, 实际 51 行和 3507 字符, 超出 1107 字符, 原因是复现证据, 审核修复说明及恢复和台账记录; 已合并相关说明, 保留可复核证据. 引擎的 documents 统计不含 `.scratch` 记录.
 - 要求符合审核补充指出恢复期间旧退出状态可能提前触发 `reviewer-not-ready`. Main 用结束并卸载原线程, 接受改变指令的后续任务并延迟准备的序列独立复现 `exited`, 增补回归覆盖, 由既有待处理工作推导恢复前的观察状态; 实际恢复与最终失败沿用原合同.
 
-- 台账: `.scratch/0122-followup-turn-wait/issues/01-followup-turn-wait.md:11` 预期验证句中的普通英文整句, 记录不修. Main 核对该句确有语言混用, 但它仅涉及实施开始后的 issue subject 措辞, 按 `commit/fix-rounds.md` 的任意轮记录规则保留, 不影响验证含义或行为.
+- ledger: `.scratch/0122-followup-turn-wait/issues/01-followup-turn-wait.md:11` 预期验证句中的普通英文整句, not-fixed. Main 核对该句确有语言混用, 但它仅涉及实施开始后的 issue subject 措辞, 按 `commit/fix-rounds.md` 的任意轮记录规则保留, 不影响验证含义或行为.
 - 恢复记录: 本会话的 `commit-audit verify` 返回没有当前会话审核轮, 因此重新准备完整候选并启动完整双轴审核. 候选与上一会话第 3 轮受审树相同. 本次完整验证再次通过 963 例测试, 六个新增回归回调约 4 到 14 毫秒, 其余必要检查均通过.
 - 提交审核: 本会话双轴均正常返回 `ready`, 要求符合报告为 `No problems.`, Code Standards 唯一措辞问题按上述台账处置. Main 抽查等待循环的结束判定和 Reviewer 角色过滤, 确认普通待处理工作不会暴露旧结束状态, Reviewer 的 `completion` 与 `reviewer-not-ready` 分支保持原样.

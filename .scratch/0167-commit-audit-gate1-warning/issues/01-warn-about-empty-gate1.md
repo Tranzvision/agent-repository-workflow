@@ -6,7 +6,7 @@ Status: completed
 
 当 `arw commit-audit prepare` 从暂存候选派生的 `gate1` 为空且现有候选摘要分类中有代码路径时, 在标准错误输出一行独立提示, 提醒作者检查已完成的授权 issue 是否漏暂存 `Status:` 更新, 避免推迟 Gate 1 和 Gate 2. 提示先于现有体积摘要, 摘要字节保持不变. 以代码文件数判断, 因此净增为零或负数的改动也提示. 关卡范围, 审核请求, 标准输出和退出结果保持现有行为. `docs/CHANGELOG.md` 和英文用户文档记录提示.
 
-预计净增: 代码约 6 行. 先在 `tests/commit-audit/cli.test.mjs` 通过 `prepare` 公开入口复现缺少提示, 再实现并运行定向与 Source Checkout 验证. 走正常提交审核.
+est-net: 代码~6 lines. 先在 `tests/commit-audit/cli.test.mjs` 通过 `prepare` 公开入口复现缺少提示, 再实现并运行定向与 Source Checkout 验证. 走正常提交审核.
 
 ## Acceptance criteria
 

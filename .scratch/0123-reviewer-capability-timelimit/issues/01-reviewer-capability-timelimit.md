@@ -8,7 +8,7 @@ Status: completed
 
 在 `.agents/skills/reviewer-capability/SKILL.md` (及其 `.claude/skills` 投影) 的 Run 流程写入: 每个实例最多 60 分钟; 到点未完成的实例用 `interrupt_agent` 停止并作废, 用新实例路径重跑; `summary` 与 `--compare` 的输入不含超时实例, 重跑实例按其自己的开始时间排, 不违反 "每格只取前 5 个实例" 的样本量规则. 规格 Reviewer capability suite 节的 `summary` 描述补一句对应说明. 只改规则, 不改代码.
 
-预计净增: 文档约 700 字符.
+est-net: 文档~700 chars.
 
 预期验证: `node scripts/project-claude-skills.mjs --check`, `node scripts/check-workflow-distribution.mjs`, `node scripts/generate-install-arw.mjs --check`, `arw text check`.
 

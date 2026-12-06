@@ -10,7 +10,7 @@ Status: completed
 
 检查: 在 `tests/source-layout.test.mjs` 增加一条测试, 扫描 `tests/` 下的 `.mjs` 文件 (不含 `tests/fixtures/`), 除 `tests/helpers/cleanup.mjs` 外不允许出现 `mkdtemp`, 使后来的测试必须经过会清理的 helper. "跑完 `pnpm test` 后顶层不多出条目" 无法在套件内部观察 (套件结束之后的状态, 且并发运行的其他套件会造成误报), 由本 issue 的验证步骤在修复前后各测一次并记入本 issue 的 Validation 章节.
 
-预计净增: 代码 0 行 (生产代码不变); 测试净增很少, 以合并到 `createTemporaryDirectory` 为主.
+est-net: 代码 0 lines (生产代码不变); 测试净增很少, 以合并到 `createTemporaryDirectory` 为主.
 
 预期验证: 修复前后在真实系统临时目录下各跑一次 `pnpm test`, 比较 `arw-*` 与 `agent-repository-workflow-*` 顶层条目数; 在隔离 `TMPDIR` 下让打包进程失败 (PATH 中没有 `git`) 再跑一次 `pnpm test`, 修复前留下 `arw-bootstrap-archive-*`, 修复后目录为空; `pnpm typecheck`; `arw text check`; `arw terms check --include .scratch/0124-test-temporary-directory-cleanup/`; 每个改动的测试回调耗时不超过 100 毫秒或不因本改动变慢.
 
@@ -58,4 +58,4 @@ next ADR number: 0041
 - 范围外的发现: `tests/background-agent/claude-sessions.test.mjs` 的 "shortened project directory" 案例在 `TMPDIR` 路径较长 (如 8 个字符的 `/tmp/ARW`) 时无限循环不结束, 与临时目录路径长度有关, 本 issue 不处理. 被强制终止的测试进程不会运行清理, 也不在范围内.
 - 提交审核第 1 轮: 采纳 `tests/source-layout.test.mjs` 复用文件列表函数, 并按标识符匹配 `mkdtemp` (检查用的正则写成不含字面 `mkdtemp` 的形式, 该文件无需豁免). 未跟踪文件不另外枚举: 暂存的新文件已在索引中, 与同文件既有测试的做法一致.
 - 提交审核第 1, 2 轮 (质疑): 不采纳 "在 `await` 之前登记 `after`" 的建议. 复现: 把 `tests/installation/bootstrap.test.mjs` 改为在 `await runSuccessfulProcess(...)` 之前调用 `after(...)` 后运行 `pnpm test`, 该文件失败, 报 `tar` 找不到 `arw.tar.gz` (根测试在 TLA 等待期间先结束, 清理钩子提前删掉目录). 所以 What to build 的修法按实际可行的做法写 (打包成功后登记 `after`, 失败时立即删除目录再抛出), 这是同一修复中对 issue subject 的改写, 属 `spec-readiness` Skill 的 Authorization timing 允许的情形; 用户 2026-11-02 的常设确认覆盖这类清理 issue 的范围.
-- 台账: tests/installation/bootstrap.test.mjs:73-82 冲突裁决 What to build 原文 "在等待之前先登记 `after`" 与验收条目 1 (任何运行后没有残留) 冲突: 按原文做法 `pnpm test` 中该文件失败 (目录被提前删除, `tar` 找不到归档), 按验收条目 1 的目的保留打包成功后登记 `after` 并在失败时立即删除, 已在同一修复中改写 What to build.
+- ledger: tests/installation/bootstrap.test.mjs:73-82 arbitration What to build 原文 "在等待之前先登记 `after`" 与验收条目 1 (任何运行后没有残留) 冲突: 按原文做法 `pnpm test` 中该文件失败 (目录被提前删除, `tar` 找不到归档), 按验收条目 1 的目的保留打包成功后登记 `after` 并在失败时立即删除, 已在同一修复中改写 What to build.

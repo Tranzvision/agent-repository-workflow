@@ -12,7 +12,7 @@ Status: completed
 
 不做: 提交审核前禁止留 "待决定" 项的规则 (只有一例证据); 让 `workflow init` 自己写 `.gitignore`; 清理中无法在不增加代码的前提下合并的 `asciiWhitespace` 与分词正则的字符类.
 
-预计净增: 代码约 -4 行 (第 2 项约 -5 行, 第 1 项 +1 行), 文档约 +400 字符 (第 3 项三份副本约 +300, 第 1 项长期规格约 +60), 测试约 +2 行.
+est-net: 代码~-4 lines (第 2 项~-5 lines, 第 1 项 +1 lines), 文档~+400 chars (第 3 项三份副本~+300, 第 1 项长期规格~+60), 测试~+2 lines.
 
 预期验证: 第 1 项的边界 (已被 `.gitignore` 忽略时视为满足, 没有 `.gitignore` 时新建) 是 Main Agent 初始化后审核的判断, 不是 Engine 行为, 不测试; `pnpm test` 中 `tests/document-terms` 与 `tests/repository-workflow/workflow.test.mjs` 通过 (后者增加对新清单项的断言); `pnpm typecheck`; `node scripts/project-claude-skills.mjs --check`; `node scripts/check-workflow-distribution.mjs`; `node scripts/generate-install-arw.mjs --check`; `node arw.mjs text check`; `node arw.mjs terms check --include .scratch/0125-daily-small-fixes/`; `git diff --check`; 新增或改动的测试回调耗时不超过 100 毫秒或不因本改动变慢.
 
@@ -54,8 +54,8 @@ next ADR number: 0041
 
 - Spec Readiness: 第 1 项修改长期规格并改变 `workflow init` 的用户可见交接输出, 视为含设计决定, 写 effort `spec.md` 并走 Spec Readiness (4 轮, 最后 `No problems.`). 第 2, 3 项不含设计决定, 合并在同一 issue 中.
 - 分两次提交: 无关的冗余代码删除 (第 2 项) 按根 `AGENTS.md` 效率原则第 7 条单独提交, 不抵扣第 1, 3 项的净增. 本次提交体积: 代码 -12 行 (预计第 2 项约 -5 行, 多删 7 行来自两处诊断字面量合并各 -6 行和并入既有构造函数 -1 行).
-- 台账: lib/document-terms/document-terms.mjs:121 (`invalidTermEntry`) 冲突裁决 What to build 第 2 项写 "合并为一个局部构造函数", 与 Code Standards 要求与既有 `invalidGlobalTermEntry` 合并冲突: 按 effort spec 的目的 (只做不改变可观察结果的删减, 去掉重复构造) 保留并入模块顶层构造函数的做法, 诊断字段与顺序不变, 不改回局部构造函数.
-- 台账: 第 1 项与第 3 项的验收标准 转入后续提交 本 issue 分两次提交, 这两项是计划中尚未完成的工作, 在第 2 次提交完成 (本次提交只含第 2 项).
+- ledger: lib/document-terms/document-terms.mjs:121 (`invalidTermEntry`) arbitration What to build 第 2 项写 "合并为一个局部构造函数", 与 Code Standards 要求与既有 `invalidGlobalTermEntry` 合并冲突: 按 effort spec 的目的 (只做不改变可观察结果的删减, 去掉重复构造) 保留并入模块顶层构造函数的做法, 诊断字段与顺序不变, 不改回局部构造函数.
+- ledger: 第 1 项与第 3 项的验收标准 转入后续提交 本 issue 分两次提交, 这两项是计划中尚未完成的工作, 在第 2 次提交完成 (本次提交只含第 2 项).
 - 第 2 次提交 (第 1, 3 项): 体积合计与预计对比: 本任务自身代码净增预计 +1 行, 实际 +1 行; 无关冗余删除 (第 2 项) 预计约 -5 行, 实际 -12 行, 单独提交, 不抵扣净增; 文档预计约 +400 字符, 实际 +404 字符, 超出 4 字符 (三份副本各 +120 而不是 +100); 测试预计约 +2 行, 实际 +1 行.
 - 偏离: 第 2 项原计划的 "`asciiWhitespace` 与分词正则复用字符类" 没有做, 复用需要由字符串构造正则, 增加的代码比删去的多. 原计划一次提交, 因第 1 次提交审核中 Code Standards 要求把无关清理单独提交 (`AGENTS.md` 效率原则第 7 条), 改为两次提交.
 - 验证环境: 套件在 `TMPDIR` 为较长路径 (`/tmp/ARW/<任务>`) 时会卡在 `tests/background-agent/claude-sessions.test.mjs` 的已知案例 (见 0124 Comments), 所以 `pnpm test` 用默认 `TMPDIR`.

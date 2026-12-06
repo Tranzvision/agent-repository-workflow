@@ -53,4 +53,4 @@ tests: 0 lines (files: 0)
 - 失败率没有数据, 并行省下的时间按 11-14 walltime 报告的口径上限约 0.4%, 全套验证实测约 8 秒; 判断依据详见 `ARW/l1142-gate` 报告 (本机), 未入库.
 - 分类偏离: issue 写 "非实施提交", 但 `arw commit-audit verify --non-implementation` 拒绝候选 ("cannot move an issue with a readiness record into completed"), 本 issue 有 not-applicable 就绪记录, 故走实施工作流, 两个 Reviewer 照常启动.
 - 体积: 预计 +660 字符, 实际 +641 (见 Validation 摘要).
-- 台账: `## What to build` 末段 "分类与提交" 一句称本候选为非实施提交 记录不修 实施开始后只涉及 issue 措辞与一致性的问题, 不改 subject; 实际分类和审核流程已如实记在上一条 "分类偏离" 与 Validation.
+- ledger: `## What to build` 末段 "分类与提交" 一句称本候选为非实施提交 not-fixed 实施开始后只涉及 issue 措辞与一致性的问题, 不改 subject; 实际分类和审核流程已如实记在上一条 "分类偏离" 与 Validation.

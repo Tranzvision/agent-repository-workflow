@@ -118,12 +118,12 @@ Status: wontfix
 
 结局: 用户同意不采用, 实现已回退 (删除 `lib/commit-audit/diff-hits.mjs`, 恢复角色规则, 主规范, 测试与发布清单), 本 issue 记为 `wontfix`.
 
-台账: .scratch/0009-engine-diff-hits/spec.md:19 转入后续 issue `to-spec` 模板标题与 `spec-readiness` 完整 `## Module Design` 要求不一致, 属两份 Skill 的既有冲突, 并入上游 Skill 本地化工作处理
+ledger: .scratch/0009-engine-diff-hits/spec.md:19 follow-up `to-spec` 模板标题与 `spec-readiness` 完整 `## Module Design` 要求不一致, 属两份 Skill 的既有冲突, 并入上游 Skill 本地化工作处理
 
 提交审核第 2 轮 (要求符合审核) 报告代码, 角色规则与主规范要求未实现, 并请 Main Agent 决定这些条目撤销还是保留为历史记录. 处置: 保留为历史记录; 下方台账中的结局条目已声明它们全部回退, 当前树符合 `## Acceptance criteria` 中提速不满足时的不采用分支. Code Standards 第 2 轮 `No problems.`
 
-台账: issue 结局与盲测模型替代 冲突裁决 按 `spec-readiness` Skill, 实施开始后不改变范围与验收含义的记录不修改 subject; 结局与替代决定记于此: 不采用, 本 issue 记为 `wontfix`, 下文的代码, 规则与主规范改动已全部回退, 不在当前树中. 盲测模型的替代决定: 设计中的 haiku `high` 曾改用 Codex `gpt-6-luna` `xhigh` (用户决定), 其结果后被用户裁定无效, 不参与判定; 通过条件以按原设计重做的 haiku `high` 盲测为准. 提速不满足, 按下文不采用分支执行.
+ledger: issue 结局与盲测模型替代 arbitration 按 `spec-readiness` Skill, 实施开始后不改变范围与验收含义的not-fixed改 subject; 结局与替代决定记于此: 不采用, 本 issue 记为 `wontfix`, 下文的代码, 规则与主规范改动已全部回退, 不在当前树中. 盲测模型的替代决定: 设计中的 haiku `high` 曾改用 Codex `gpt-6-luna` `xhigh` (用户决定), 其结果后被用户裁定无效, 不参与判定; 通过条件以按原设计重做的 haiku `high` 盲测为准. 提速不满足, 按下文不采用分支执行.
 
-台账: issue 第 125 行结局条目 冲突裁决 Code Standards 要求替代决定写入 `## What to build`, `spec-readiness` Skill 要求实施开始后不改变范围与验收含义的记录不修改 subject, 按后者处理, 结局与替代决定留在记录章节
+ledger: issue 第 125 行结局条目 arbitration Code Standards 要求替代决定写入 `## What to build`, `spec-readiness` Skill 要求实施开始后不改变范围与验收含义的not-fixed改 subject, 按后者处理, 结局与替代决定留在记录章节
 
-台账: What to build 与 Acceptance criteria 中未实现的代码, 角色规则与主规范要求 记录不修 issue 为 `wontfix`, 这些要求按结局保留为历史记录, 当前树是不采用分支的结果
+ledger: What to build 与 Acceptance criteria 中未实现的代码, 角色规则与主规范要求 not-fixed issue 为 `wontfix`, 这些要求按结局保留为历史记录, 当前树是不采用分支的结果

@@ -13,7 +13,7 @@ Status: completed
 
 Reviewer 规则改动说明: 本 issue 改变交给 Reviewer 的输入文本 (相对路径改写为仓库相对路径, 能力测试输入中两段文本的分隔由一个换行改为空行), 属 Reviewer 规则改动, 应按 capability A/B 重新验证. 已排 ARW/capretest 专做这件事, 本 issue 不跑能力测试.
 
-预计净增: 非测试代码约 20 行; 测试约 40 行.
+est-net: 非测试代码~20 lines; 测试~40 lines.
 
 预期验证: `pnpm test`; `pnpm typecheck`; `node scripts/check-workflow-distribution.mjs`; `node scripts/generate-install-arw.mjs --check`; `git diff --check`.
 

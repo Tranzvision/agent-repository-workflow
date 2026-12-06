@@ -14,7 +14,7 @@ Status: completed
 
 范围外: 读取方 (维护者本机的统计工具) 的改动, Strata 分诊, codex20 窗口与触顶的采样, 人工 issue 开始标记; 它们由维护者本机的工具按同一信封写入同一目录, 见 `## Comments`.
 
-预计净增: 代码约 +290 行 (非测试, 含 `lib/effect-log/` 约 +100 行, 配置校验约 +25 行, 各调用点与计数辅助约 +165 行); 测试约 +330 行; 文档约 +10500 字符 (长期规格 +8500, 安装规格 +900, 手册两份共 +1100).
+est-net: 代码~+290 lines (非测试, 含 `lib/effect-log/` ~+100 lines, 配置校验~+25 lines, 各调用点与计数辅助~+165 lines); 测试~+330 lines; 文档~+10500 chars (长期规格 +8500, 安装规格 +900, 手册两份共 +1100).
 
 预期验证: 新增 mock 与临时目录测试 (`tests/effect-log/`, 以及各既有关卡, 后台管理, 安装脚本测试各补调用点案例): 配置有效, 缺失与五种无效形式 (验证器判无效, 日志模块告警一行); 关闭时不建日志目录且输出与退出码不变; 八类记录各触发一次, 字段集合与 spec 表逐项相同, 无绝对路径; 普通仓库的子目录与链接工作树, 子模块和非 Git 目录中的 `repository`; `findings` 与 `dispositions` 按 spec 的正反例判定; 同一暂存树两次 `commit-audit verify` 得同一 `key`; 目录被设为普通文件时 `spec-readiness prepare` 仍成功, 标准错误恰一行 `warning: effect log not written: `; 一处真运行 (真实 Git 仓库, 真实 `arw spec-readiness prepare`, 日志出现 `gate-round`). `pnpm typecheck`, `pnpm test`, `arw text check`, `arw terms check --include .scratch/0136-effect-log/`, `git diff --check`.
 
@@ -78,12 +78,12 @@ next ADR number: 0041
 - Spec Readiness: 本 issue 新增持久数据, 一个配置字段和一类公开日志合同, 按规则做就绪审核; 记录在 `01.spec-readiness.json` (`satisfied`, 2026-11-18, 第 5 轮 `No problems.`; 前 4 轮共 10 条 gap 均已修正, 第 2 轮起的修正主要涉及 `repository` 取主工作树目录名的规则).
 - 2026-11-18 增量复审 (实施期间) 返回 18 条, 经 Main 与独立 agent 判定 14 条成立, 已改 spec 与本 issue: 补仓库边界例外 (第五处既有表述), 关闭时只保证不建日志目录, 中断回合记 `stopped`, `issues` 一律数组, 模块只负责公共字段脱敏并另提供两个纯计数函数, `key` 由调用方给出和崩溃窗口重复 `unknown` 的已知限制, `effectLog: {}` 无效, 常驻进程告警与配置只读一次的测试, `install` 与 `release-validation` 的配置读取点与 `version` 来源, `dispositions` 读暂存树, 安装规格补消费方与依赖边; 文档预算因此加约 1500 字符.
 - 体积: 代码 +224 行 (估算 +290), 测试 +383 行 (估算 +330), 文档 +12606 字符 (估算 +10500; 长期规格 Effect Log 一节照搬 effect spec 的合同并加 Interface 与 Reading side, 比预估多约 2000 字符). 另为让已安装命令加载新模块, `release-manifest.json` 的 `runtimeFiles` 登记 `lib/effect-log/` 两个文件 (+2 行, 由 `tests/runtime-entries.test.mjs` 守护).
-- 台账: lib/background-agent/manager.mjs:127 记录不修 `failStart` 的布尔参数命名: 无原生线程的启动失败路径本来就只有两种调用, 分开成两个函数不减少分支, 只增加一个导出点; 第二条路径 (`entry.native` 已有而线程未起) 是未能受理任务, 同一运行之后真正启动属另一个任务, 按 spec 每次由 `working` 转出写一条.
-- 台账: docs/specs/agent-repository-workflow/spec.md 的 Effect Log 节 记录不修 Reviewer 指出的重复 (findings 计数, 失败处理, `cwd` 求法各写两处): 前两处分属记录表的字段说明与计数规则, 第三处分属公共字段与 Interface, 读取各自的上下文各需完整一句; 已删去读取方的设计与实施分段换算句.
-- 台账: lib/effect-log/effect-log.mjs 的 `invalid-config` 不再细分不可读与无效, 不修: 告警码只用于让使用者去看配置, 两种情形的处理动作相同 (检查配置文件), 细分要给 `loadConfig` 增加错误码, 超出本 issue 范围.
-- 台账: lib/commit-audit/commit-audit.mjs 空报告判定与轮次列出的残余重复不修: verify 只需要 "是否有任一非空报告", Effect Log 需要每轮的计数, 两处口径本来不同, 共享函数会多一层参数; 单个报告读取已共用 `roundReport`.
-- 台账: docs/specs/agent-repository-workflow/spec.md 的 "Effect Log 的依赖方向" 段保留: 上一轮 Reviewer 明确要求补该句 (并补 `scripts/release-vm.mjs` 边), 本轮意见相反, 以长期规格依赖方向须有文字为准; Reading side 一节只保留读取方可依赖的事实, 计算规则句不删, 以免与 Files and records 契约脱节.
-- 台账: docs/specs/agent-repository-workflow/spec.md 的 `agent-task` 段保留接续次数与尝试次数的汇总句, 不修: 它是 effort spec 同一合同的原句, 上一轮 requirements Reviewer 指出删去会使长期规格与 effort spec 不一致, 两位 Reviewer 意见相反, 以合同一致为准.
+- ledger: lib/background-agent/manager.mjs:127 not-fixed `failStart` 的布尔参数命名: 无原生线程的启动失败路径本来就只有两种调用, 分开成两个函数不减少分支, 只增加一个导出点; 第二条路径 (`entry.native` 已有而线程未起) 是未能受理任务, 同一运行之后真正启动属另一个任务, 按 spec 每次由 `working` 转出写一条.
+- ledger: docs/specs/agent-repository-workflow/spec.md 的 Effect Log 节 not-fixed Reviewer 指出的重复 (findings 计数, 失败处理, `cwd` 求法各写两处): 前两处分属记录表的字段说明与计数规则, 第三处分属公共字段与 Interface, 读取各自的上下文各需完整一句; 已删去读取方的设计与实施分段换算句.
+- ledger: lib/effect-log/effect-log.mjs 的 `invalid-config` 不再细分不可读与无效, 不修: 告警码只用于让使用者去看配置, 两种情形的处理动作相同 (检查配置文件), 细分要给 `loadConfig` 增加错误码, 超出本 issue 范围.
+- ledger: lib/commit-audit/commit-audit.mjs 空报告判定与轮次列出的残余重复不修: verify 只需要 "是否有任一非空报告", Effect Log 需要每轮的计数, 两处口径本来不同, 共享函数会多一层参数; 单个报告读取已共用 `roundReport`.
+- ledger: docs/specs/agent-repository-workflow/spec.md 的 "Effect Log 的依赖方向" 段保留: 上一轮 Reviewer 明确要求补该句 (并补 `scripts/release-vm.mjs` 边), 本轮意见相反, 以长期规格依赖方向须有文字为准; Reading side 一节只保留读取方可依赖的事实, 计算规则句不删, 以免与 Files and records 契约脱节.
+- ledger: docs/specs/agent-repository-workflow/spec.md 的 `agent-task` 段保留接续次数与尝试次数的汇总句, 不修: 它是 effort spec 同一合同的原句, 上一轮 requirements Reviewer 指出删去会使长期规格与 effort spec 不一致, 两位 Reviewer 意见相反, 以合同一致为准.
 - 体积 (2026-11-20 补记 Status): 本次候选只把 `Status` 改为 `completed` (实施在 ec174fc 提交时漏改), 所以 `prepare` 实测 0, 与上面 Validation 记录的实施数字不符, 属预期.
-- 台账: lib/effect-log/effect-log.mjs:33-35 转入后续 issue 第 4 轮提交审核 (Status 补记) 报 `configuredDirectory` 把配置文件不可读也当作不存在而静默关闭日志; 这是 ec174fc 及之后提交已有的行为, 本次候选未触及, 未复现, 由 Main 排后续 issue 核实.
-- 台账: lib/background-agent/manager.mjs:109-128,822-825 转入后续 issue 第 4 轮报 `failStart(entry, true)` 先转 `ended` 再 `recordTask(entry, true)` 可能对同一次启动失败写两条 `agent-task`; 既有代码, 本次候选未触及, 未复现, 由 Main 排后续 issue 核实.
+- ledger: lib/effect-log/effect-log.mjs:33-35 follow-up 第 4 轮提交审核 (Status 补记) 报 `configuredDirectory` 把配置文件不可读也当作不存在而静默关闭日志; 这是 ec174fc 及之后提交已有的行为, 本次候选未触及, 未复现, 由 Main 排后续 issue 核实.
+- ledger: lib/background-agent/manager.mjs:109-128,822-825 follow-up 第 4 轮报 `failStart(entry, true)` 先转 `ended` 再 `recordTask(entry, true)` 可能对同一次启动失败写两条 `agent-task`; 既有代码, 本次候选未触及, 未复现, 由 Main 排后续 issue 核实.

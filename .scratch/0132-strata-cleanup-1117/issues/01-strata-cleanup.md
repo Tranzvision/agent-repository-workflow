@@ -56,7 +56,7 @@ Status: wontfix
 ### D. 提交前文本检查提前 (来自 `ARW/daily` 1118 的 Issue Y, codex20q-1117 的 0135 运行)
 `.agents/skills/commit/implementation-workflow.md` 步骤 2 "启动 Reviewer 前自查" 加一句: 对暂存候选先运行 `arw text check`, `arw terms check --include .scratch/<NNNN>-<effort-slug>/` 和 `git diff --check` (秒级, 退出 0 才 `prepare`); 作者改过授权 issue 或 effort 文件后, 重新 `prepare` 前再运行一遍. 不改审核关卡, 只把已在验证命令清单里的格式检查提前到 `prepare` 之前. 依据: 0135 运行中行内代码 `## Validation` 被误插入使一个反引号跨到 `## Comments`, 检查在 Reviewer 已启动后才跑, 受审版本已坏, 多开了第 3 轮 (约 5 分钟, 占全程 20%). 证据只有这一次 (n=1), 机制确定. 同步 `distribution/skills/commit/implementation-workflow.md` 和 `.claude/skills/commit/implementation-workflow.md` (后者用 `node scripts/project-claude-skills.mjs`, 前者按分发流程). 预计净增文档约 +200 字符; 不涉及 Reviewer 能力, 不需要能力 A/B.
 
-预计净增: 代码约 -300 行 (非测试, 估计值, 实施时以 `git diff --numstat` 为准); 文档约 -400 字符 (含 D 的 +200); 测试只改被删对象的测试. 实施可分几个提交, 但仍是一个 issue.
+est-net: 代码~-300 lines (非测试, 估计值, 实施时以 `git diff --numstat` 为准); 文档~-400 chars (含 D 的 +200); 测试只改被删对象的测试. 实施可分几个提交, 但仍是一个 issue.
 
 预期验证: `pnpm test`, `pnpm typecheck`, `arw text check`, `arw terms check`, `git diff --check`, 完整 `pnpm test` 通过; 改了 `docs/manuals/development.md` 同步 `development.zh-CN.md`, 改了 Agent 规则文件后 `node scripts/check-workflow-distribution.mjs`, `node scripts/project-claude-skills.mjs --check`.
 

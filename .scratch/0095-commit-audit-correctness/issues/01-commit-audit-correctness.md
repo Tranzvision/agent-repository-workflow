@@ -41,5 +41,5 @@ Claude 已确认清单中的明确行为修复授权优先于初始行为保持�
 
 Main Agent 抽查: Gate 1 仍覆盖终态转换, Gate 2 仍从 effort 起点派生且本轮无治理文档差异; 新增忽略规则用例验证两个平台及真实暂存变化. 共享辅助逻辑的移位保留原退出码和错误码处理, Commit Audit 保留既有失败消息. 最终仅补充记录, 不更改 Status 或审核对象.
 
-台账: lib/common/git-process.mjs 新增的 failedGitRead 和 runCheckIgnore 冲突裁决 本 issue 首轮 Code Standards 要求把重复的 Git 忽略调用移入该模块并两处复用, 后一轮审核要求撤回, 按首轮裁决保留.
-台账: lib/commit-audit/commit-audit.mjs standardsPaths 临时仓库求值机制 转入后续 issue 抽取为 repository-state-inspector 的共用函数属纯结构调整, 不影响行为.
+ledger: lib/common/git-process.mjs 新增的 failedGitRead 和 runCheckIgnore arbitration 本 issue 首轮 Code Standards 要求把重复的 Git 忽略调用移入该模块并两处复用, 后一轮审核要求撤回, 按首轮裁决保留.
+ledger: lib/commit-audit/commit-audit.mjs standardsPaths 临时仓库求值机制 follow-up 抽取为 repository-state-inspector 的共用函数属纯结构调整, 不影响行为.

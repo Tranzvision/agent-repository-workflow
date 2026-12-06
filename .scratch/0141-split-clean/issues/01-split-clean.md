@@ -11,7 +11,7 @@ ARW 的 Reviewer 能力验证 (`$reviewer-capability`, 3 个角色, 4 个场景)
 - `docs/manuals/development.md`, `development.zh-CN.md`, release spec 的 Reviewer 能力测试两处, development spec 的 Reviewer Capability Module 各节 (模块说明, 夹具说明, 评分与池的合同句, 设计理由, 测试说明) 中声称与 qwen_strata 一致或以其为出处的句子改为独立表述; 两份 `reviewer-capability/SKILL.md` 第 9 行去掉 "套件来自 qwen_strata benchmark v2" (`.claude` 副本由投射生成).
 - 不动: installation spec 的 `qwen_strata` 提供方条目, `tests/background-agent/` 的提供方测试, `.scratch/` 历史 issue.
 
-预计净增: 代码 0 行 (只改注释, 净 -1 行), 文档约 -600 字符.
+est-net: 代码 0 lines (只改注释, 净 -1 lines), 文档~-600 chars.
 
 ## Acceptance criteria
 

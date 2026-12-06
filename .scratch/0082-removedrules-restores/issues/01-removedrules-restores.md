@@ -135,6 +135,6 @@ Status: completed
 - 原拆为 9 个单 issue effort (0071-0075, 0077-0080, 未提交); 按用户 2026-11-01 的 issue 大小要求 (小改动按改动行数合并, 省每次提交审核的固定开销) 合为本 issue. 0069 与 0070 (A/B 次数, A/B 同版比较) 与能力测试规则相关且 0069 含设计决定, 并入 effort 0081 的 spec.
 - 就绪记录为例外 (`not-applicable`): 本 issue 不含设计决定, 用户已于 2026-11-02 对这类 issue 作出常设确认, `confirmedAt` 写该常设确认作出的时间 2026-11-01T17:01:05Z (与已提交的 0062, 0063, 0066 相同).
 - 交付核对: 0.5.2 公告是否写出两个旧角色键已被忽略、设置迁到 `requirements-reviewer`, 由该次发布按本规则核对 (本次提交只交付规则).
-- 台账: .scratch/0082-removedrules-restores/issues/01-removedrules-restores.md:47 冲突裁决 总层 "ARW 自主工作方式" 规定 Agent 指令修改不逐处预先确认, 由用户按实施 issue 复核整体 diff, Reviewer 按此审查; 改写为长期条件规则是为落实已同意条目的目的 (让旧角色键被忽略一事出现在公告里), 已在状态页告知用户.
-- 台账: .agents/skills/release/references/publication.md:18 冲突裁决 第 2 轮 requirements-reviewer 指出原触发条件 (上一个 tag 以来) 让 0.5.0 的退役永远进不了公告, 改为 "此前公告未说明" 后第 3 轮 requirements-reviewer 无问题; 删掉该条件会重新造成第 2 轮的缺陷, 判断所需的历史公告就是 GitHub Release 正文, 发布 Agent 本就要读上一个 tag 的公告.
-- 台账: .agents/skills/release/references/publication.md:21 冲突裁决 "指向存在的对象" 是第 2 轮 requirements-reviewer 按验收 "链接可达" 要求补的; `:19` 的 "仍然有效" 指不链接已撤销或替换的提交, 与链接可达是不同的检查, 不是复述.
+- ledger: .scratch/0082-removedrules-restores/issues/01-removedrules-restores.md:47 arbitration 总层 "ARW 自主工作方式" 规定 Agent 指令修改不逐处预先确认, 由用户按实施 issue 复核整体 diff, Reviewer 按此审查; 改写为长期条件规则是为落实已同意条目的目的 (让旧角色键被忽略一事出现在公告里), 已在状态页告知用户.
+- ledger: .agents/skills/release/references/publication.md:18 arbitration 第 2 轮 requirements-reviewer 指出原触发条件 (上一个 tag 以来) 让 0.5.0 的退役永远进不了公告, 改为 "此前公告未说明" 后第 3 轮 requirements-reviewer 无问题; 删掉该条件会重新造成第 2 轮的缺陷, 判断所需的历史公告就是 GitHub Release 正文, 发布 Agent 本就要读上一个 tag 的公告.
+- ledger: .agents/skills/release/references/publication.md:21 arbitration "指向存在的对象" 是第 2 轮 requirements-reviewer 按验收 "链接可达" 要求补的; `:19` 的 "仍然有效" 指不链接已撤销或替换的提交, 与链接可达是不同的检查, 不是复述.

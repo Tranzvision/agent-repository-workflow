@@ -10,7 +10,7 @@ Status: completed
 - 长期规范 `docs/specs/agent-repository-workflow-installation/spec.md`: 后台管理进程一节把控制端口范围, 与动态段的关系, 被占用时的明确失败和不回退, 以及升级过渡写入; 去掉 "保留" 与 "接受的代价" 的旧口径 (控制端口 30000-49999, 改变端口规则需要另一套过渡, 因此保留); 维护互斥一节的 "控制端口 (30000-49999, 端口规则不变)" 改为说明升级时先经旧控制端口停止此前版本的管理进程. 两处都不引用 `.scratch`.
 - 测试 (`tests/background-agent/client.test.mjs`): 端口值断言; 旧控制端口的假管理进程返回 `ready` 时维护流程停止它并返回 `acquired`, 分别返回 `busy` 与 `unknown` 时原样返回; 两个端口都无人时返回 `acquired`; 旧控制端口是不鉴权的其他服务且缺席核对非 `absent` 时返回 `unknown`; 控制端口被其他服务占用时返回 `unknown` 且不向旧控制端口发送. 不为测试改生产代码, 不起真实管理进程, 测试不含 `process.platform` 判断 (公式与请求顺序与平台无关, Windows 保留块在客户端侧表现为 `ECONNREFUSED`, 由关闭端口的案例覆盖).
 
-预计净增: 非测试代码约 +10 行, 文档约 +600 字符 (含删去旧口径). 预期验证: `tests/background-agent` 定向运行, 完整套件, Source Checkout 全部验证命令.
+est-net: 非测试代码~+10 lines, 文档~+600 chars (含删去旧口径). 预期验证: `tests/background-agent` 定向运行, 完整套件, Source Checkout 全部验证命令.
 
 边界: 控制端口被其他进程占用时管理进程明确失败 (不改既有行为); 控制端口等于旧控制端口时不重复发送; 指定了 `port` 的调用不回退到真实的旧控制端口.
 
@@ -52,5 +52,5 @@ tests: +59 lines (files: 1)
 
 第 1 轮提交审核: 修复 spec 的机器相关句, 简称, 缺少的 User Stories 与 Further Notes, Testing Decisions 的逐项列举, 代码缩进, 长期规范补写新客户端遇到已安装旧版本的两种结果.
 
-台账: .scratch/0145-control-port-below-ephemeral/issues/01-control-port.md `## What to build` 第 2 段起的文件路径 记录不修 受审 subject 措辞, 本 issue 的 `## What to build` 沿用本仓库既有 issue 逐文件列出改动的写法, 不改变范围或验收含义.
-台账: .scratch/0145-control-port-below-ephemeral/issues/01-control-port.md `## What to build` 与验收项中的 "旧控制端口" 记录不修 subject 措辞一致性, spec 已统一写 "此前版本的控制端口", 含义相同.
+ledger: .scratch/0145-control-port-below-ephemeral/issues/01-control-port.md `## What to build` 第 2 段起的文件路径 not-fixed 受审 subject 措辞, 本 issue 的 `## What to build` 沿用本仓库既有 issue 逐文件列出改动的写法, 不改变范围或验收含义.
+ledger: .scratch/0145-control-port-below-ephemeral/issues/01-control-port.md `## What to build` 与验收项中的 "旧控制端口" not-fixed subject 措辞一致性, spec 已统一写 "此前版本的控制端口", 含义相同.

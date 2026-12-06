@@ -52,5 +52,5 @@ Main Agent 指派本 effort (任务 `ARW/f15design`): F1 与 F5 均已复现, �
 未经验证的推断: spec 中 "Windows 不会在已被占用的端口上新增排除范围" 未在本机实测; 它只影响 "旧版本已持有兼容维护端口后, 该端口才被划入排除范围" 这一极少见的情形.
 
 Commit Audit 第 1 轮: 要求符合审核 `No problems.`; Code Standards 2 条. 绑定结果的命名 (`resolveListen`, `error`, `invalid`) 已改为表达绑定结果的名称并加注释.
-台账: `lib/background-agent/client.mjs` 启动 lease 中 `listen` Promise 的 `.catch(thrown=>thrown)` 冲突裁决 本 effort spec 的 Testing Decisions 与本 issue 验收项要求以无效端口 65536 观察两个端口的其他绑定错误原样拒绝且释放已绑定端口, 去掉它会使维护端口遗留占用 (该用例挂住), 改测试设计需改 subject 并重跑就绪审核.
-台账: `lib/background-agent/client.mjs` 的 `maintenancePorts` 有序数组参数 (维护端口在先) 冲突裁决 本 effort spec 的 Interfaces 与 Module Design Rationale 选定有序数组并记录了 "数组位置带有含义" 的代价; 生产调用方都使用默认值, 改为具名对象属于 spec 接口变更.
+ledger: `lib/background-agent/client.mjs` 启动 lease 中 `listen` Promise 的 `.catch(thrown=>thrown)` arbitration 本 effort spec 的 Testing Decisions 与本 issue 验收项要求以无效端口 65536 观察两个端口的其他绑定错误原样拒绝且释放已绑定端口, 去掉它会使维护端口遗留占用 (该用例挂住), 改测试设计需改 subject 并重跑就绪审核.
+ledger: `lib/background-agent/client.mjs` 的 `maintenancePorts` 有序数组参数 (维护端口在先) arbitration 本 effort spec 的 Interfaces 与 Module Design Rationale 选定有序数组并记录了 "数组位置带有含义" 的代价; 生产调用方都使用默认值, 改为具名对象属于 spec 接口变更.

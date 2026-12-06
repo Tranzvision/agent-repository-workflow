@@ -44,5 +44,5 @@ wizard Skill 的一次性脚本使用 docs/agents/environment.md 的会话临时
 - Claude 更正误路由回复: 人工用户本次运行不可参与引用审核, 明确要求不启动 code --wait 或 apply. 分发副本同步及依赖它的完整验证和提交保持阻塞, 源候选及就绪记录保留未提交, 由维护者随后在主检出运行同步. 317/333 已独立复核完成, 无需修改现有例外.
 - 后续 (2026-10-30, 主检出): 用户参与 review (两份审核文件均为空, 用户关闭编辑器) 并在对话中确认 planDigest ee72adcd3f832b859dbdabaa4c65905dede3e73baa93112adf3030c9d261dedf 后执行 apply, 上面两条阻塞记录已解除; Validation 中的同步与检查结果即此次实际运行.
 - 本 effort 由 codex20 克隆中的 0009 改号为 0010 后并入主检出; What to build 中的 issue:0009:03 指改号后的 issue:0010:03, 为保持就绪 subject 字节不变未改写.
-- 台账: .agents/skills/wizard/SKILL.md 三份副本中新改的段落为英文 转入后续 issue 整份 Skill 原为英文, 本 issue 沿用文档原语言, 不引入新的语言违规; 整份翻译已在待办 (Skill 中文化, d5dc25c 提交说明), 本次交付不依赖它.
-- 台账: 04-align-wizard-workflow.md 第 7 行 issue:0009:03 冲突裁决 issue-tracking 要求编号稳定, spec-readiness 的 Authorization timing 规定已开始实施后的一致性处置不改 subject 并记入 Comments; 按后者保留 subject 字节, 此处 issue:0009:03 指本 effort 改号后的 issue:0010:03.
+- ledger: .agents/skills/wizard/SKILL.md 三份副本中新改的段落为英文 follow-up 整份 Skill 原为英文, 本 issue 沿用文档原语言, 不引入新的语言违规; 整份翻译已在待办 (Skill 中文化, d5dc25c 提交说明), 本次交付不依赖它.
+- ledger: 04-align-wizard-workflow.md 第 7 行 issue:0009:03 arbitration issue-tracking 要求编号稳定, spec-readiness 的 Authorization timing 规定已开始实施后的一致性处置不改 subject 并记入 Comments; 按后者保留 subject 字节, 此处 issue:0009:03 指本 effort 改号后的 issue:0010:03.

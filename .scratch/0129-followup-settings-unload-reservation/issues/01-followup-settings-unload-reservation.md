@@ -8,7 +8,7 @@ Status: completed
 
 最终状态: 带 `ignoreCurrentTask` 的卸载 (只有 `prepareTask` 使用) 在 `unload` 因核验期间 `entry.work` 变化而返回 `false` 时, 重新做安全空闲核验并再试, 最多 3 次, 不再直接失败. 理由: 规格 Capacity and recovery 节要求 "核验期间登记的新占用使本次核验不能作为停止依据", 所以不能跳过 `entry.work` 重核, 但 follow-up 自己的任务已持有该根线程, 其他调用方 (轮询的 `inspect`, 原生通知的刷新) 的预留只排在它之后, 重核后的新核验是新鲜的停止依据; 真正的新占用 (排队的工作, 保护) 仍被 `availableForSafeUnload` 拒绝. 容量回收, 维护和 `unload_agent` 不带 `ignoreCurrentTask`, 行为不变 (既有测试 `safe eviction and maintenance cannot unload work reserved during native idle verification` 守护). 不改公开 Interface, 持久状态和规格.
 
-预计净增: 代码 +5 行 (非测试); 测试约 +35 行 (含把既有测试的夹具提为共用函数).
+est-net: 代码 +5 lines (非测试); 测试~+35 lines (含把既有测试的夹具提为共用函数).
 
 预期验证: 新增 mock 测试 (`tests/background-agent/manager.test.mjs`, 与既有核验期间预留的测试共用夹具): 已结束的运行, 持有一个预留, `acceptTask` 带不同设置, `prepareForTask` 期间 (原生 `idleFacts` 被门挡住) 另一个调用方 `holdManagedWork`, 放行后 `prepareForTask` 成功, 原生根线程卸载并重开一次; 修复前以 `Native root is not safely idle for new task settings.` 失败. `pnpm typecheck`, `pnpm test`, `arw text check`, `arw terms check --include .scratch/0129-followup-settings-unload-reservation/`, `git diff --check`.
 

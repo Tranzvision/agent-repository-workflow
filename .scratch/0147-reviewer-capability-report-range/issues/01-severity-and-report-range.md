@@ -18,7 +18,7 @@ Status: completed
 
 不做: 重跑任何 A/B; 改 `run`, `export` 的输出; 改盲裁 `brief.md`.
 
-预计净增: 非测试代码约 60 到 80 行 (`summary` 重算与比较约 40 到 50, 计分约 10 到 15, 答案键校验与入口约 10 到 15); 文档约 +3500 字符 (源码规则, Skill 两份副本, 开发长期规格约 +2500, 开发手册两种语言约 +1000); 测试约 80 行; 答案键数据 110 处严重度与 1 道新题; 基线归档 5 次运行.
+est-net: 非测试代码~60 to 80 lines (`summary` 重算与比较~40 to 50, 计分~10 to 15, 答案键校验与入口~10 to 15); 文档~+3500 chars (源码规则, Skill 两份副本, 开发长期规格~+2500, 开发手册两种语言~+1000); 测试~80 lines; 答案键数据 110 处严重度与 1 道新题; 基线归档 5 次运行.
 
 预期验证: `pnpm test`; `pnpm typecheck`; `node scripts/project-claude-skills.mjs --check`; `node scripts/check-workflow-distribution.mjs`; `node scripts/generate-install-arw.mjs --check`; `node arw.mjs text check`; `node arw.mjs terms check --include .scratch/0147-reviewer-capability-report-range/`; `git diff --check`; 对四个计分单元运行 `node scripts/reviewer-capability.mjs baseline <unit>` 都返回 `succeeded`.
 
@@ -58,4 +58,4 @@ tests: +357 lines (files: 30)
 - 来源: Main Agent 分配本 effort (报告范围计分, 答案键严重度, D1 决定现在补 `code-standards` 高级题, 并入规则整理复核发现 C16 与 F4). 按根 `AGENTS.md` 的 `rule-and-design-changes` 例外, Main Agent 的确认即为用户确认, 本 issue 对规则, Skill 与开发长期规格的改动以此为确认依据.
 - 体积: 预计代码约 +60 到 80 行, 文档约 +3500 字符, 测试约 80 行; 实测代码 +72 行, 文档 +5929 字符, 测试 +357 行. 文档超出约 2430 字符: 预计把约 3500 字符全部分给开发长期规格 (+2500) 与开发手册 (+1000), 没有给源码规则与 Skill 两份副本留量, 实测这三份共 +2557 (Skill 严重度表, 评级方法, 两种比较口径与新基线登记规则, 每份副本 +1128), 规格 +1939 与手册 +1433 合计与预计相近. 测试行数中 +88 是测试代码 (与预计相近), 其余是四个答案键的严重度与新题 (+139) 和新旧归档的替换.
 - 基线变化: `code-standards` 的 pBase 由 0.0803571 降到 0.0392157, 新值低于旧 bootstrap 90% 区间下限 0.0429185; 5 次中 3 次 r 为 0. 该单元同样的格式错误率 p 现在得到约两倍的格式罚 f (到 p 等于 2 倍 pBase 时封顶), 以后与旧基线下的 `final` 不可直接比较 (场景 SHA-256 已变, `summary --compare` 本就 `blocked`).
-- 台账: .agents/skills/reviewer-capability/SKILL.md Run 第 1 步 "两格报告范围相同时判定用含范围外扣分的分数, ..." 一句 冲突裁决 Code Standards 第 1 轮建议删去该句 (与第 8 步重复), 要求符合审核第 2 轮要求保留; effort spec Rules 节 `$reviewer-capability` Skill 条目要求 Run 第 1 步写明两种比较口径, 按 spec 保留该句.
+- ledger: .agents/skills/reviewer-capability/SKILL.md Run 第 1 步 "两格报告范围相同时判定用含范围外扣分的分数, ..." 一句 arbitration Code Standards 第 1 轮建议删去该句 (与第 8 步重复), 要求符合审核第 2 轮要求保留; effort spec Rules 节 `$reviewer-capability` Skill 条目要求 Run 第 1 步写明两种比较口径, 按 spec 保留该句.

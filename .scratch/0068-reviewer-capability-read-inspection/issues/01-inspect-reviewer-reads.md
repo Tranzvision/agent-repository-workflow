@@ -41,8 +41,8 @@ Skill 写明: 每个实例保存 `agent.json` 后运行 `inspect`; `blocked` 或
 - 第 13 轮修复: 真实 Claude 记录上的那 1 个 `path` 标记 (位置 122) 正是 Reviewer 对自己会话目录的 Grep, 现已排除 (`sessionPath` 文件, 以及 Claude 的逐实例转录目录), 并有测试覆盖; 当时的真实实例已删除, 没有重跑 `inspect` 验证. 记录形状异常 (非字符串 `cwd`, 非数组 `command`, `null` 成员或内容块, 非对象记录行) 返回 `blocked`; `position` 为记录文件行号 (空行计入); 同一调用解析为同一路径只标记一次; 匹配规则, 输出字段与已知缺口只写在开发规格的 `inspect` 接口, 长期规格与 Skill 引用它.
 - 第 14 轮修复: 长期规格 Reviewer runtime 节写回已知缺口 (保留对开发规格的引用), Isolation and measurement 节注明该检查有已知缺口; Skill 与长期规格的引用写成 "`docs/specs/agent-repository-workflow-development/spec.md` 的 Reviewer capability suite 节"; 撤回 `scenario.mjs` 的 `readAnswerMaterial`, `loadScenario` 恢复先读并检查 `expected.json`, `inspect` 直接用 `readOptional` 读答案材料; 合并指纹收集循环.
 - 真实记录重新验证 (第 14 轮修复后): 用第 14 轮 code-standards Reviewer 的真实 Claude 记录 (haiku high, `list_agents` 输出存为 `agent.json`) 运行 `inspect`: `succeeded`, 55 次调用, 13 个 `path` 标记都指向仓库 `.tmp` 下的提交审核规则副本和前后轮报告 (该记录不是能力实例, 这些读取在提交审核中是授权输入), 没有对自身会话目录 (`~/.claude/projects/...`) 的标记, 自身记录豁免在真实记录上成立. 没有新跑能力实例: 修正只涉及自身记录豁免, 真实 Claude Reviewer 记录足以验证.
-- 台账: `inspection.mjs` 内容块与成员的 `null` 检查 冲突裁决 第 14 轮 Code Standards 建议删除, 第 13 轮 Requirements 要求返回 `blocked`; 开发规格写明记录形状异常返回 `blocked`, 删除后 `null` 会抛出未分类异常, 保留.
-- 台账: `docs/specs/agent-repository-workflow/spec.md:400` 冲突裁决 第 15 轮 Code Standards 认为已知缺口与开发规格重复; issue 验收要求总规格写入已知缺口并能独立表达, 第 14 轮 Requirements 据此要求写回, 按 issue 保留, 权威清单仍在开发规格, 总规格同时引用它.
-- 台账: `lib/reviewer-capability/inspection.mjs:99` 记录不修 答案材料文件名与 `loadScenario` 重复; 第 14 轮共享读取改变了 `loadScenario` 的错误优先级, 已撤回, 第 3 轮起只修行为缺陷.
-- 台账: `lib/reviewer-capability/inspection.mjs:99` 记录不修 局部变量 `keys` 与 `:164` 同名不同义, 只影响命名, 第 3 轮起只修行为缺陷.
-- 台账: 体积预算 记录不修 第 15 轮复核后非测试代码 +178 行, 超出约 8 行 (约 5%), 超出部分都是开发规格写明的行为, Main 接受, 不改写预算.
+- ledger: `inspection.mjs` 内容块与成员的 `null` 检查 arbitration 第 14 轮 Code Standards 建议删除, 第 13 轮 Requirements 要求返回 `blocked`; 开发规格写明记录形状异常返回 `blocked`, 删除后 `null` 会抛出未分类异常, 保留.
+- ledger: `docs/specs/agent-repository-workflow/spec.md:400` arbitration 第 15 轮 Code Standards 认为已知缺口与开发规格重复; issue 验收要求总规格写入已知缺口并能独立表达, 第 14 轮 Requirements 据此要求写回, 按 issue 保留, 权威清单仍在开发规格, 总规格同时引用它.
+- ledger: `lib/reviewer-capability/inspection.mjs:99` not-fixed 答案材料文件名与 `loadScenario` 重复; 第 14 轮共享读取改变了 `loadScenario` 的错误优先级, 已撤回, 第 3 轮起只修行为缺陷.
+- ledger: `lib/reviewer-capability/inspection.mjs:99` not-fixed 局部变量 `keys` 与 `:164` 同名不同义, 只影响命名, 第 3 轮起只修行为缺陷.
+- ledger: 体积预算 not-fixed 第 15 轮复核后非测试代码 +178 行, 超出约 8 行 (约 5%), 超出部分都是开发规格写明的行为, Main 接受, 不改写预算.

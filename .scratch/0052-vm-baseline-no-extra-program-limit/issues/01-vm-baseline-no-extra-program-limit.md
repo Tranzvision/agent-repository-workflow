@@ -34,4 +34,4 @@ Status: completed
 ## Comments
 
 - 提交审核第 1 轮 2 条均修复: guest 检查不调用工具的规则只留在 vm.md, 发布 spec 第 15 行和 release Skill 第 8 步不再复述; `## Validation` 自查记录改为如实描述. `## What to build` 随之调整, 已重新记录 `not-applicable`.
-- 台账: .scratch/0052-vm-baseline-no-extra-program-limit/issues/01-vm-baseline-no-extra-program-limit.md:10 冲突裁决 第 1 轮 code-standards 要求单一权威来源, 规则只留 vm.md, 其他处删去复述而非改写; Main 接受范围调整
+- ledger: .scratch/0052-vm-baseline-no-extra-program-limit/issues/01-vm-baseline-no-extra-program-limit.md:10 arbitration 第 1 轮 code-standards 要求单一权威来源, 规则只留 vm.md, 其他处删去复述而非改写; Main 接受范围调整

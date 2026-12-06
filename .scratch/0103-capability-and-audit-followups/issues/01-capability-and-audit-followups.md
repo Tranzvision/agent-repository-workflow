@@ -41,4 +41,4 @@ Status: completed
 
 第 1 轮提交审核: 要求符合 Reviewer 指出 spec 句把 `agent.json` 读取失败也归为 `fixture-read` 不准确, 实现与测试中 `agent.json` 为 `report-read`; 已改句并同步改 What to build 的措辞. 两个 Reviewer 都指出文档体积超出 "文档不增" 的初始预算; 该句必须多表达 `fixture-read` 的适用范围与 `agent.json` 例外, 无法在不增字符下表达, 已把预算改为约 +22 字符, 实测 spec.md +22 字符.
 
-台账: docs/specs/agent-repository-workflow-development/spec.md:325 文档净增 22 字符超出初始 "文档不增" 估计 记录不修 初始估计只按改写 "夹具为" 三个字计, 漏计 `agent.json` 例外 (第 1 轮要求符合审核证实 `agent.json` 读取失败为 `report-read`); 句中 "夹具与 `agent.json` 以外的实例文件" 是表达该范围的最短写法, 原句其余部分是既有合同文字, 删减会改变 spec 含义. 根 AGENTS.md 体积预算规则允许无法再削减时记录超出量, 已在 What to build 与 Validation 同步为 +22 字符.
+ledger: docs/specs/agent-repository-workflow-development/spec.md:325 文档净增 22 字符超出初始 "文档不增" 估计 not-fixed 初始估计只按改写 "夹具为" 三个字计, 漏计 `agent.json` 例外 (第 1 轮要求符合审核证实 `agent.json` 读取失败为 `report-read`); 句中 "夹具与 `agent.json` 以外的实例文件" 是表达该范围的最短写法, 原句其余部分是既有合同文字, 删减会改变 spec 含义. 根 AGENTS.md 体积预算规则允许无法再削减时记录超出量, 已在 What to build 与 Validation 同步为 +22 字符.

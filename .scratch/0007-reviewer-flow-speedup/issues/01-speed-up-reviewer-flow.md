@@ -61,21 +61,21 @@ Status: completed
 
 提交审核第 1 轮 (round 69) 处置:
 
-- 台账: docs/specs/agent-repository-workflow/spec.md 第 45 行 D1 句 记录不修 spec 是规范来源, Skill 是操作副本, 二者有意各持一份.
-- 台账: lib/spec-readiness/precheck.mjs 复用 `createScopedFilesystem` 与测试用 `createTemporaryDirectory` 已修正, 行数少算一行与警告标签用 subject.filePath 已修正并补测试.
+- ledger: docs/specs/agent-repository-workflow/spec.md 第 45 行 D1 句 not-fixed spec 是规范来源, Skill 是操作副本, 二者有意各持一份.
+- ledger: lib/spec-readiness/precheck.mjs 复用 `createScopedFilesystem` 与测试用 `createTemporaryDirectory` 已修正, 行数少算一行与警告标签用 subject.filePath 已修正并补测试.
 - 其余问题已修正: SR Skill 自检条款与 Respond to findings 的 D1 引用, ADR 0023 恢复原句并另加台账句, spec 第 128/428/525 行改动见 Main Agent 应用的补丁.
 
 提交审核第 2 轮 (round 70) 处置:
 
-- 台账: docs/specs/agent-repository-workflow/spec.md 第 428 行与第 525 行 冲突裁决 Code Standards 要求 428 只引用 reviewer.md, 要求符合审核要求 525 保留处置种类与轮次规则, 两处位置不同, 两者都按各自要求处理.
+- ledger: docs/specs/agent-repository-workflow/spec.md 第 428 行与第 525 行 arbitration Code Standards 要求 428 只引用 reviewer.md, 要求符合审核要求 525 保留处置种类与轮次规则, 两处位置不同, 两者都按各自要求处理.
 - 其余已修正: precheck 对符号链接路径按存在处理并补测试, ADR 0023 补台账两项成本, Validation 行数更新.
 
 提交审核第 3 轮 (round 71) 处置:
 
-- 台账: docs/specs/agent-repository-workflow/spec.md 第 525 行括注中第 3 轮规则的复述 记录不修 第 2 轮要求符合审核要求保留处置种类与轮次规则, 此为文档去重类问题, 第 3 轮起不开修复轮.
+- ledger: docs/specs/agent-repository-workflow/spec.md 第 525 行括注中第 3 轮规则的复述 not-fixed 第 2 轮要求符合审核要求保留处置种类与轮次规则, 此为文档去重类问题, 第 3 轮起不开修复轮.
 - 已修正 (行为缺陷): precheck 以普通文件为父级的路径现在告警; 经符号链接的路径仓库不支持, 仍按存在处理并写明.
 
 提交审核第 4 轮 (round 72) 处置:
 
-- 台账: lib/spec-readiness/precheck.mjs 经符号链接的缺失路径按存在处理 冲突裁决 第 2 轮 Code Standards 要求链接路径不得误报不存在, 第 4 轮要求符合审核要求告警, 仓库不支持符号链接, 按第 2 轮结论保留跳过.
+- ledger: lib/spec-readiness/precheck.mjs 经符号链接的缺失路径按存在处理 arbitration 第 2 轮 Code Standards 要求链接路径不得误报不存在, 第 4 轮要求符合审核要求告警, 仓库不支持符号链接, 按第 2 轮结论保留跳过.
 - 已修正: Validation 行数更新为 precheck.mjs 39, 合计约 +44.

@@ -89,8 +89,8 @@ next ADR number: 0041
 ### Commit Audit round 2
 
 - Code Standards 五项报告逐项独立核对: 默认 git diff --check 不覆盖暂存差异属实, 在作者自查保留工作树检查并增加 --cached 检查, Main 按仓库例外确认三份文字修改. ruleFiles 过滤过宽属实, 新增根规则及固定 Reviewer 指令被忽略的反例先失败, 改为始终保留根和固定指令, 嵌套 AGENTS.md 仅按实际受审路径选择. 尾随空格属实, 同时清理本 issue 的记录行尾.
-- 台账: lib/repository-workflow/workflow-lock.mjs 的 normalizeLegacyLock 路径排序后 canonicalObjectId 比较 记录不修 唯一路径使后备条件无效, 问题成立; 本次下一次 prepare 已是第 3 轮, 按 fix-rounds 规则不再为重复清理开修复轮, 保留该局部清理余项.
-- 台账: lib/arw-common/artifacts.mjs 的 firstHeading 中 if (!fenced) 条件 记录不修 continue 后条件恒真, 问题成立; 第 3 轮起仅修行为缺陷, 保留该局部冗余条件.
+- ledger: lib/repository-workflow/workflow-lock.mjs 的 normalizeLegacyLock 路径排序后 canonicalObjectId 比较 not-fixed 唯一路径使后备条件无效, 问题成立; 本次下一次 prepare 已是第 3 轮, 按 fix-rounds 规则不再为重复清理开修复轮, 保留该局部清理余项.
+- ledger: lib/arw-common/artifacts.mjs 的 firstHeading 中 if (!fenced) 条件 not-fixed continue 后条件恒真, 问题成立; 第 3 轮起仅修行为缺陷, 保留该局部冗余条件.
 
 - 复审修复验证: 两平台规则反例先失败, 修复后单回调 60.1 毫秒通过; 完整 pnpm test 再次 982 项全部通过, typecheck, 分发, 投影, 引导脚本, 语法, text, terms 及两种 git diff --check 均通过.
 
@@ -104,7 +104,7 @@ next ADR number: 0041
 ### Commit Audit round 3
 
 - 两个原 Reviewer 线程均正常结束为 ready. 要求符合报告为 No problems. Code Standards 仅报告锁排序后备比较; 上轮台账位置因本轮清除尾随空格而被触及, 本轮重新独立确认其无效但不影响可接受输入.
-- 台账: lib/repository-workflow/workflow-lock.mjs:320-323 的 normalizeLegacyLock 排序表达式中 canonicalObjectId 后备比较 记录不修 第 3 轮仅修行为缺陷; 此比较只影响随后被 assertUniquePaths 拒绝的输入, 属重复清理, 不再开修复轮. 原 firstHeading 冗余条件的台账未被本轮变化触及, 继续有效.
+- ledger: lib/repository-workflow/workflow-lock.mjs:320-323 的 normalizeLegacyLock 排序表达式中 canonicalObjectId 后备比较 not-fixed 第 3 轮仅修行为缺陷; 此比较只影响随后被 assertUniquePaths 拒绝的输入, 属重复清理, 不再开修复轮. 原 firstHeading 冗余条件的台账未被本轮变化触及, 继续有效.
 - 本轮回归抽查: 已恢复 deleteJsonPath 及其原型路径测试, 已恢复 Native Session Adapter 公开消息合同; 冻结规则选择保留根和固定指令并按实际受审路径保留嵌套指令. Reviewer 暂停退出仍保留原有未知 finishedAt 恢复语义. 没有发现使本轮结果失效的漏检.
 - 最终检查结果由提交前运行的 commit-audit verify 与 spec-readiness verify --subject-only 取得; 全部实现和验收状态在受审树内固定, 本次收尾只补充记录.
 

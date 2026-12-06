@@ -46,6 +46,6 @@ Status: completed
 - Spec Readiness 共 3 轮: 补就绪豁免范围, ADR 0035 (部分取代 ADR-0006 与 ADR-0023), 理由, 限制与被拒绝替代方案; `adoptions.md` 本地化记录归 Upstream Sync 维护, 移出本 issue, 留待下次上游采用一并提交.
 - Commit Audit 第 1 轮 7 个问题全部修复: 有就绪记录的 `wontfix` 改 `completed` 漏检, ADR-0023 旧路由描述, spec-readiness 与 triage Skill 未提及豁免, JSDoc, 就绪记录路径重复拼接 (抽出 `readinessRecordPath`), 总规格重复表述改为引用 ADR 0035.
 - Commit Audit 第 2 轮: 修复 Gate 1 漏掉终态到另一终态的转换 (既有缺口), 去掉重复的旧状态判断, `readinessRecordPath` 别名包装和测试名不符; 总长期规格恢复限制与被拒绝替代方案的简述并保留 ADR 0035 引用.
-- 台账: `.scratch/0013-rule-gate-alignment/spec.md:5` 记录不修 理由与替代方案与 ADR 0035 重复, 但该 spec 是就绪审核所依据的短期设计记录, 改动会使就绪记录的治理 Input 失效, 长期权威已在 ADR 0035.
-- 台账: `docs/specs/agent-repository-workflow/spec.md:858` 冲突裁决 第 3 轮 Code Standards 要求只链接 ADR 0035, 第 2 轮要求符合审核依据验收条件 "总长期规格含理由, 限制与被拒绝替代方案" 要求保留简述; 以已就绪的验收条件为准, 保留一句简述加 ADR 0035 链接.
-- 台账: `lib/commit-audit/commit-audit.mjs:249` 记录不修 非实施循环可改为遍历 `terminalTransitions`, 属第 3 轮起的非行为建议, 现有判断结果相同.
+- ledger: `.scratch/0013-rule-gate-alignment/spec.md:5` not-fixed 理由与替代方案与 ADR 0035 重复, 但该 spec 是就绪审核所依据的短期设计记录, 改动会使就绪记录的治理 Input 失效, 长期权威已在 ADR 0035.
+- ledger: `docs/specs/agent-repository-workflow/spec.md:858` arbitration 第 3 轮 Code Standards 要求只链接 ADR 0035, 第 2 轮要求符合审核依据验收条件 "总长期规格含理由, 限制与被拒绝替代方案" 要求保留简述; 以已就绪的验收条件为准, 保留一句简述加 ADR 0035 链接.
+- ledger: `lib/commit-audit/commit-audit.mjs:249` not-fixed 非实施循环可改为遍历 `terminalTransitions`, 属第 3 轮起的非行为建议, 现有判断结果相同.

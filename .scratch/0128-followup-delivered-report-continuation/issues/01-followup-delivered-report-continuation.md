@@ -10,7 +10,7 @@ Status: completed
 
 最终状态: 新任务 (`followup_task`, 或 `spawn_agent` 的 `newThread: true` 且身份已有受管运行) 的准入检查不续做旧任务: 旧任务由新任务取代, 不会因旧报告为空而被程序催促. 做法: `refresh` 和 `observe` 增加可选 `allowContinuation` (默认 `true`), 这两处准入检查传 `false`, 只跳过 `continueTask` 分支, 其余观察 (状态, 清理, 完成判定) 不变; 之后若原线程真的在执行, 仍以 `reviewer-busy` 拒绝. 不改变 `inspect`, 原生通知和其他路径的续做行为, 不改持久格式和公开 Interface. 长期规格该节第一段末尾加一句 (文字见 effort spec), 说明新任务取代旧任务, 准入检查不续做旧任务.
 
-预计净增: 代码 +6 行 (非测试); 测试约 +35 行; 文档约 +230 字符.
+est-net: 代码 +6 lines (非测试); 测试~+35 lines; 文档~+230 chars.
 
 预期验证: 新增 mock 测试 (`tests/reviewer-runtime/reviewer-runtime.test.mjs`), 用带 `continueTask` 的假原生会话: 已交付 (`ready`) 的审核清空报告后发 `followup_task`, 以及已结束而未经 `inspect` 的审核清空报告后发 `newThread` 的 `spawn_agent`, 都被受理且 `continueTask` 调用 0 次; 修复前这两处分别以 `reviewer-busy` 失败. `pnpm typecheck`, `pnpm test`, `arw text check`, `arw terms check --include .scratch/0128-followup-delivered-report-continuation/`, `git diff --check`.
 

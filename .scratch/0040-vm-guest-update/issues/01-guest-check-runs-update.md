@@ -25,11 +25,11 @@ Status: completed
 
 ## Comments
 
-- 台账: `.agents/skills/release/SKILL.md:37` 记录不修 第 3 轮代码规范审核认为第 6 步对 fixture update 的说明重复 spec 第 48 行; 该句是第 2 轮要求审核要求恢复的操作者须知, 已注明以 spec 为准, 第 3 轮起措辞与重复类问题不再修.
-- 台账: issue `## What to build` 第 2 段 "同步为 Node.js >=24" 冲突裁决 与第 2 轮台账同一冲突: 版本只在 spec 第 48 行写明, Skill 引用; What to build 的 "同步" 按此理解, 验收标准已写明单一来源.
-- 台账: `## Validation` Windows EPERM 转入后续 issue 失败发生在 update 之前的安装步骤, 安装器与 6a53534 相同, 是既有缺陷而非本候选引入; 本 issue 不是发布, 发布 spec 第 4 步约束的是发布候选. 修复建为后续 issue (Windows 上替换 manifest 的 rename 加短暂重试), 下一次发布前完成, 届时发布验证对含修复的候选重跑三台 VM. 本 issue 验收的 fixture update 步骤在三台 VM 两个基线上都已运行并通过.
-- 台账: `docs/specs/agent-repository-workflow-release/spec.md:15` 冲突裁决 要求审核第 2 轮要求第 3 步复述 fixture update, 第 1 轮代码规范审核要求只在第 48 行陈述一次; 按单一权威来源保留第 48 行, 第 3 步不复述.
-- 台账: `.agents/skills/release/SKILL.md:36`, `references/vm.md` Guest requirements 节 冲突裁决 要求审核第 2 轮要求 Skill 直接写 ">=24", 第 1 轮代码规范审核要求版本只在一处陈述; 按单一权威来源只在 spec 第 48 行写明, 验收标准已同步改写.
+- ledger: `.agents/skills/release/SKILL.md:37` not-fixed 第 3 轮代码规范审核认为第 6 步对 fixture update 的说明重复 spec 第 48 行; 该句是第 2 轮要求审核要求恢复的操作者须知, 已注明以 spec 为准, 第 3 轮起措辞与重复类问题不再修.
+- ledger: issue `## What to build` 第 2 段 "同步为 Node.js >=24" arbitration 与第 2 轮台账同一冲突: 版本只在 spec 第 48 行写明, Skill 引用; What to build 的 "同步" 按此理解, 验收标准已写明单一来源.
+- ledger: `## Validation` Windows EPERM follow-up 失败发生在 update 之前的安装步骤, 安装器与 6a53534 相同, 是既有缺陷而非本候选引入; 本 issue 不是发布, 发布 spec 第 4 步约束的是发布候选. 修复建为后续 issue (Windows 上替换 manifest 的 rename 加短暂重试), 下一次发布前完成, 届时发布验证对含修复的候选重跑三台 VM. 本 issue 验收的 fixture update 步骤在三台 VM 两个基线上都已运行并通过.
+- ledger: `docs/specs/agent-repository-workflow-release/spec.md:15` arbitration 要求审核第 2 轮要求第 3 步复述 fixture update, 第 1 轮代码规范审核要求只在第 48 行陈述一次; 按单一权威来源保留第 48 行, 第 3 步不复述.
+- ledger: `.agents/skills/release/SKILL.md:36`, `references/vm.md` Guest requirements 节 arbitration 要求审核第 2 轮要求 Skill 直接写 ">=24", 第 1 轮代码规范审核要求版本只在一处陈述; 按单一权威来源只在 spec 第 48 行写明, 验收标准已同步改写.
 - 净增: 非测试代码约 +33 / -9 (`release-guest-check.mjs` +21 / -5, `release-vm.mjs` +12 / -4), 在预算内. 未改其他文档中已表示 ">=24" 的 Node 版本表述.
 - 必需的 VM 运行用规则规定的上一发布版 0.5.1 (`6a5353468bbc9792d5df0f5594109da84ae20bfb`, fixture 有 `arw-0.5.1` 标签). 在 0.5.1 上 update 输出 "No changes." (0.5.1 到 0.5.2 的 Workflow Distribution 相同), 只覆盖受管状态和 CRLF 路径. 因此另对每台机器再运行一次 `--previous e30ada61c3539671fc79f1690f111e92f7a95631` (0.5.0, fixture 有 `arw-0.5.0` 标签) 作为附加证据, 让 update 有真实改动; 0.5.0 的安装器写坏非 ASCII PATH 项的问题已由 0037 的写入顺序规避, 0.5.1 发布验证已用它在三台 VM 上升级通过. 附加运行不改变 Skill 的基线规则.
 

@@ -14,7 +14,7 @@ Status: wontfix
 
 **(3) 无设计决定 issue 的常设确认原文不在仓库内.** 这类 issue 记 Spec Readiness `not-applicable`, `exception.reason` 引用的用户常设确认 (2026-11-02, 不含设计决定且不依赖共用 spec 的 issue 不需要治理设计) 原文在本机用户规则里, 要求符合审核每个这类 issue 都报一次 "确认原文不在仓库树内", 作者只能在 `## Comments` 记录不修 (0126, 0130 各一次). 最终状态: 在 `AGENTS.md` 的 `Source Checkout Baseline 例外` 节加一条, 写明该常设确认的内容和日期, 之后 `exception.reason` 引用这一条. 依据: 该节已有 `rule-and-design-changes` 的 User confirmation 例外, 同样把用户确认落成仓库内文字.
 
-预计净增: 代码约 +3 行 (非测试; 抽函数后重复的拆除语句合并, 部分抵消); 测试约 +25 行; 文档约 +400 字符 (规格 +80, `AGENTS.md` +320).
+est-net: 代码~+3 lines (非测试; 抽函数后重复的拆除语句合并, 部分抵消); 测试~+25 lines; 文档~+400 chars (规格 +80, `AGENTS.md` +320).
 
 预期验证: `tests/reviewer-runtime/reviewer-runtime.test.mjs` 新增 mock 测试 (不起真进程, 回调不超过 100 毫秒): 对已 `ready` 的 Reviewer 运行用 `newThread: true` 再 `spawn`, 旧 runId 触发一次 `onRetired`, `interrupt_agent` 旧 runId 得到 `turn-mismatch` (修复前得到 `run-not-found`); 现有 `retireIfTerminal` 测试继续通过. `arw text check`, `arw terms check --include .scratch/0131-daily-small-fixes-1116/`, `git diff --check`, 完整 `pnpm test` 通过.
 

@@ -14,7 +14,7 @@ Effect Log 合同 (`docs/specs/agent-repository-workflow/spec.md` 的 `## Effect
 
 不含设计决定 (Spec Readiness 记 `not-applicable`): 补上合同已规定的 "离开 `working` 的每条路径都写一条".
 
-预计净增: 代码约 +14 行, 测试约 +40 行, 文档约 +120 字符.
+est-net: 代码~+14 lines, 测试~+40 lines, 文档~+120 chars.
 
 ## Acceptance criteria
 
@@ -43,5 +43,5 @@ tests: +51 lines (files: 4)
 
 - 来源任务: 总层 `ARW/0136gap`.
 - 体积: 预计代码约 +14 行, 文档约 +120 字符; 实测代码 +29 行, 文档 +428 字符, 超出 15 行与约 310 字符: 第 1 轮审核采纳了三项 (安装进程中记录后须重读配置 `forgetConfiguration`, 记录在 `flush` 之后, 两个调用点共用 `recorderFor` 和 `agentTaskFields`), 卸载程序补入规格三处依赖说明; 提交审核判断能否删减.
-- 台账: lib/background-agent/client.mjs:391-396 冲突裁决 Code Standards 建议记录放回 flush 之前, 与要求符合审核第 1 轮 (记录不得推迟状态持久化) 冲突, 按 effort 规格 "以免记录写入延迟状态转换" 保留 flush 之后记录.
-- 台账: lib/background-agent/client.mjs:396 记录不修 保存的任务行来自 `isBackgroundAgentSettings` 已要求 `modelProvider` 为非空文本的启动设置, 离线路径读到缺失值不可达, 属理论分叉, 第 3 轮起不为此改.
+- ledger: lib/background-agent/client.mjs:391-396 arbitration Code Standards 建议记录放回 flush 之前, 与要求符合审核第 1 轮 (记录不得推迟状态持久化) 冲突, 按 effort 规格 "以免记录写入延迟状态转换" 保留 flush 之后记录.
+- ledger: lib/background-agent/client.mjs:396 not-fixed 保存的任务行来自 `isBackgroundAgentSettings` 已要求 `modelProvider` 为非空文本的启动设置, 离线路径读到缺失值不可达, 属理论分叉, 第 3 轮起不为此改.

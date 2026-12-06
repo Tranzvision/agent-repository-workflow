@@ -13,7 +13,7 @@ Status: completed
 
 不做: Reviewer 能力 A/B; 改审核关卡, `reviewer-launch` Skill 或运行时代码; 核对 `## Validation` 数字 (已有 (a)) 和 `## Comments` 数字.
 
-预计净增: 非测试代码约 8 到 12 行; 文档约 +1900 字符 (`implementation-workflow.md` 三份副本约 +900, `agent-writes.md` 两份副本约 +300, 长期规范约 +700); 测试约 15 行.
+est-net: 非测试代码~8 to 12 lines; 文档~+1900 chars (`implementation-workflow.md` 三份副本~+900, `agent-writes.md` 两份副本~+300, 长期规范~+700); 测试~15 lines.
 
 预期验证: 定向测试 `node --test tests/commit-audit/cli.test.mjs`, 再跑 `docs/agents/source-checkout-validation.md` 所列的源码仓库验证.
 
@@ -48,5 +48,5 @@ tests: +3 lines (files: 1)
 - 来源: Main Agent 分配 (revspeed 独立 Opus 分析候选 2, 4, 5 的合并). 按根 `AGENTS.md` 的 `rule-and-design-changes` 例外, Main Agent 的确认即为用户确认, 本 issue 对规则, Skill 与长期规范的改动以此为确认依据.
 - 与分析报告的出入: 候选 4 的 "Validation 数字与实测不符" 一半已由 `prepare` 摘要警告 (a) 实现, 只补预计净增分项之和; 候选 5 原方案不做, 改在 Issue concurrency 节设约 1000 行上界.
 - 体积: 预计代码约 8 到 12 行, 文档约 +1900 字符, 测试约 15 行; 实测代码 +6 行, 文档 +1220 字符, 测试 +3 行, 都在预算内 (测试复用既有用例, 文档三份副本每份 +187 字符).
-- 台账: lib/commit-audit/commit-audit.mjs (d) 块中总量正则与分项正则各写一次 "约 <数字>" 模式 记录不修 第 3 轮起措辞与重复类问题不再开修复轮, 两个正则各自只在本函数内使用, 无行为缺陷.
-- 台账: tests/commit-audit/cli.test.mjs 既有警告测试名缺少连接词 记录不修 第 3 轮起措辞类问题不再开修复轮, 名称仍列出三类断言.
+- ledger: lib/commit-audit/commit-audit.mjs (d) 块中总量正则与分项正则各写一次 "约 <数字>" 模式 not-fixed 第 3 轮起措辞与重复类问题不再开修复轮, 两个正则各自只在本函数内使用, 无行为缺陷.
+- ledger: tests/commit-audit/cli.test.mjs 既有警告测试名缺少连接词 not-fixed 第 3 轮起措辞类问题不再开修复轮, 名称仍列出三类断言.

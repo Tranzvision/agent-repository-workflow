@@ -34,4 +34,4 @@ Status: completed
 ## Comments
 
 - 提交审核第 1 轮 3 条: ADR 0016 第 31 行 "整批文件" 与第 29 行不一致 (两份报告都提出), 已改为 "每个残留类别整体"; 产品 spec 新增句缺理由, 已补一句防止的风险和理由 (按用户级规则不逐处预先确认, 由用户复核整体 diff). 因 `## What to build` 改动, 已重新记录 `not-applicable`.
-- 台账: .scratch/0051-remove-choices-spec/issues/01-remove-choices-spec.md:10 冲突裁决 第 1 轮 code-standards 要求补理由, 范围与预算 (300 字符) 的调整经 Main 接受
+- ledger: .scratch/0051-remove-choices-spec/issues/01-remove-choices-spec.md:10 arbitration 第 1 轮 code-standards 要求补理由, 范围与预算 (300 字符) 的调整经 Main 接受

@@ -35,4 +35,4 @@ Status: completed
 - 就绪记录为 `not-applicable` 例外 (无设计决定的单 issue, 用户 2026-11-02 在 projects AGENTS 中对此类 issue 的常设确认), 在修改实现文件前生成.
 - Agent 规则与设计文档的改动由 Main Agent 确认等同用户确认 (Source Checkout Baseline 例外).
 - 体积: 净增约 +111 字符 (publication.md +94, spec +17), 超出预估约 21 字符. 原因是 issue 规定的互跳链接, 英文 title 与两段标题无法再删.
-- 台账: docs/specs/agent-repository-workflow-release/spec.md:22 冲突裁决 要求符合审核要求 spec 与 publication.md 语言描述一致, Code Standards 第 1 轮要求缩短; 按 issue 验收保留一致的完整描述, 超出的 17 字符已在上条记录.
+- ledger: docs/specs/agent-repository-workflow-release/spec.md:22 arbitration 要求符合审核要求 spec 与 publication.md 语言描述一致, Code Standards 第 1 轮要求缩短; 按 issue 验收保留一致的完整描述, 超出的 17 字符已在上条记录.

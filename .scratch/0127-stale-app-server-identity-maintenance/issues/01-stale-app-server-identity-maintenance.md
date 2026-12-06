@@ -13,7 +13,7 @@ Status: completed
 - Codex 适配器 `close()` (`lib/background-agent/codex-app-server.mjs`) 对连接已退出的共享进程不再自行抛 `exited outside normal closure`, 走既有清理路径 (等待退出回调的模型目录清理, 错误照常抛出并可重试), 并保留身份文件 (连接在调用时已退出的, 无论 `retainProcessIdentity` 取值). 保留 key 的责任由 `closeSharedServer` 承担.
 - 长期规格该句改为 "除下一句外, 原有在线维护的资源归还和退出核验保持不变" 并加上例外句 (见 effort spec).
 
-预计净增: 代码约 -1 行 (manager +1 -1 加注释一行, 适配器 -2); 测试约 +35 行; 文档约 +130 字符.
+est-net: 代码~-1 lines (manager +1 -1 加注释一行, 适配器 -2); 测试~+35 lines; 文档~+130 chars.
 
 预期验证: `tests/background-agent/manager.test.mjs` 新增一个 mock 案例 (冷启动已退出和运行中意外退出, 均无 key 时 `prepareMaintenance` 返回 `ready`, 并以 `retainProcessIdentity:true` 关闭; 修复前失败), 既有案例 "the idle timer does not treat an unexpected empty App Server exit as normal key release" 末尾加持有 Strata key 时维护仍返回 `unknown` 且未归还 key; `tests/background-agent/codex-app-server.test.mjs` 把既有案例中对 `close()` 的拒绝断言改为成功 (`close({retainProcessIdentity:true})`), 并新增一个案例: 意外退出后普通 `close()` 成功且身份文件保留, 模型目录清理失败时抛错并可重试, 重试后身份文件仍保留. `pnpm test`, `pnpm typecheck`, `arw text check`, `arw terms check --include .scratch/0127-stale-app-server-identity-maintenance/`, `git diff --check`; 新案例回调耗时不超过 100 毫秒. 不做真进程测试, 不在本机共享安装上验证 (后台 Agent 测量占用中).
 
@@ -56,6 +56,6 @@ next ADR number: 0041
 - 同一报告的 `recovery-identity-mismatch` 不同源: 它由 `lib/reviewer-runtime/reviewer-runtime.mjs` 在 Reviewer 恢复记录 (run, role, identity, 托管绑定) 与原线程不符时抛出, 不读取共享 App Server 进程状态.
 - 体积: 预计代码 -1 行, 实际 +1 行 (适配器 `unexpected` 标志抵消删除, 管理进程多一行注释); 测试预计 +35 行, 实际 +39 行 (管理进程案例加清理失败重试段); 文档预计 +130 字符, 实际 +708 字符 (Spec Readiness 反复要求把理由, 成本和适用范围写进长期规格). 超出已无可再削.
 - 历程: 起初按 "不改规范行为" 记 `not-applicable`; 提交审核两轮指出安装规范明写 "原有在线维护的资源归还和退出核验保持不变" 与放行字面冲突, 且删除身份文件违反规范的删除时机, 故改写 effort spec 与规范例句并走 Spec Readiness (12 轮, 最后一轮因 Reviewer 引用已不存在的措辞按质疑规则重核后 `No problems.`).
-- 台账: issue `## What to build` 最终状态第一条与 `spec.md` Implementation Decisions 管理进程条目的 "仅在 ... 时抛该错误 / 拒绝" 记录不修: 措辞只写了被本变更改变的 `ended` 加凭据情形, 同一条末句 "其余分支 (除 `ended` 且无 key 外的全部既有分支) 不变" 已明确 `unknown`, `absent` 等分支行为不变, 实现与之一致 (`lib/background-agent/manager.mjs` 的条件只改 `ended` 一项).
-- 台账: issue `## Acceptance criteria` 末条的观察 "`git diff HEAD -- lib` 只有 `closeSharedServer` 的条件与适配器 `close()` 删去两行" 记录不修: 该条守护的目标是没有为测试增加注入接缝, 实际生产改动 (`closeSharedServer` 条件与关闭参数, 适配器 `unexpected` 标志与身份保留条件) 都是功能所需, 不是测试专用接缝, 已在 `## Validation` 的自查和 effort spec Interfaces 中写明.
-- 台账: `lib/background-agent/codex-app-server.mjs` 的 `unexpected` 标志 (及 `codex-app-server.test.mjs` 对应案例) 冲突裁决: Code Standards 要求删除该标志并视其为窄竞态的额外复杂度; effort spec 的 Interfaces 段经 Spec Readiness 要求 "连接调用时已退出的无论 `retainProcessIdentity` 取值都保留身份文件, 不依赖调用方的观察时点", 理由是长期规格 (安装规范身份文件段) 规定意外退出的身份文件只在下一次启动恢复中删除, 观察与关闭之间退出的窗口会提前删除它; 标志只有一个赋值与一个条件, 不是新的竞态防护机制, 按 effort spec 保留. 预算超出已在上一条体积说明记录.
+- ledger: issue `## What to build` 最终状态第一条与 `spec.md` Implementation Decisions 管理进程条目的 "仅在 ... 时抛该错误 / 拒绝" not-fixed: 措辞只写了被本变更改变的 `ended` 加凭据情形, 同一条末句 "其余分支 (除 `ended` 且无 key 外的全部既有分支) 不变" 已明确 `unknown`, `absent` 等分支行为不变, 实现与之一致 (`lib/background-agent/manager.mjs` 的条件只改 `ended` 一项).
+- ledger: issue `## Acceptance criteria` 末条的观察 "`git diff HEAD -- lib` 只有 `closeSharedServer` 的条件与适配器 `close()` 删去两行" not-fixed: 该条守护的目标是没有为测试增加注入接缝, 实际生产改动 (`closeSharedServer` 条件与关闭参数, 适配器 `unexpected` 标志与身份保留条件) 都是功能所需, 不是测试专用接缝, 已在 `## Validation` 的自查和 effort spec Interfaces 中写明.
+- ledger: `lib/background-agent/codex-app-server.mjs` 的 `unexpected` 标志 (及 `codex-app-server.test.mjs` 对应案例) arbitration: Code Standards 要求删除该标志并视其为窄竞态的额外复杂度; effort spec 的 Interfaces 段经 Spec Readiness 要求 "连接调用时已退出的无论 `retainProcessIdentity` 取值都保留身份文件, 不依赖调用方的观察时点", 理由是长期规格 (安装规范身份文件段) 规定意外退出的身份文件只在下一次启动恢复中删除, 观察与关闭之间退出的窗口会提前删除它; 标志只有一个赋值与一个条件, 不是新的竞态防护机制, 按 effort spec 保留. 预算超出已在上一条体积说明记录.
