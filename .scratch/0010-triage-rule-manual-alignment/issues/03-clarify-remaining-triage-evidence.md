@@ -43,9 +43,9 @@ Status: completed
 - Claude 将 ADR 0014 的 Context, Decision 和 Consequences 修改及其 Reviewer 争议标为 ESCALATE, 不提供逐处批准. 保留拟议修改和争议, 当前提交继续阻断, 未豁免任何审核.
 
 - Claude 更正误路由回复, 明确批准 adr-0014-proposal.md 的 Context, Decision 和 Consequences, 已按准确提案更新.
-- 台账: docs/adr/0014-use-operation-neutral-platform-adapters.md 的 Context, Decision 和 Consequences 逐处预确认要求 冲突裁决 Claude 确认根 AGENTS.md 的 Autonomous Working Mode 明确以按实施 issue 复核整体差异取代逐处预确认; 本次同时取得准确提案的显式批准. 请要求符合 Reviewer 据固定规则和本裁决重新核对; 若仍有争议则继续阻断本提交.
+- ledger: docs/adr/0014-use-operation-neutral-platform-adapters.md 的 Context, Decision 和 Consequences 逐处预确认要求 arbitration Claude 确认根 AGENTS.md 的 Autonomous Working Mode 明确以按实施 issue 复核整体差异取代逐处预确认; 本次同时取得准确提案的显式批准. 请要求符合 Reviewer 据固定规则和本裁决重新核对; 若仍有争议则继续阻断本提交.
 
-- 台账: .agents/skills/upstream-sync/SKILL.md:22,61 及 .claude/skills/upstream-sync/SKILL.md:22,61 的会话身份说明与完整路径重复 记录不修 第 9 轮 Code Standards 提出的文档去重问题, 按 commit Skill 第 3 轮起只修行为缺陷的规定保留; 身份来源与路径未改变, 不再声称已消除全部重复.
+- ledger: .agents/skills/upstream-sync/SKILL.md:22,61 及 .claude/skills/upstream-sync/SKILL.md:22,61 的会话身份说明与完整路径重复 not-fixed 第 9 轮 Code Standards 提出的文档去重问题, 按 commit Skill 第 3 轮起只修行为缺陷的规定保留; 身份来源与路径未改变, 不再声称已消除全部重复.
 - 第 9 轮要求符合 Reviewer 正常结束并返回 No problems., ADR 逐处授权争议已解除. Code Standards 的新责任边界意见待复核: ADR 第 13 行为可以完成的纯计算责任列表, 未称全部职责仅限此列表; getCurrentAgentIdentity 早已读取运行环境, 主规范第 278, 684, 692 行也明确身份职责. 本改动仅使上游同步消费现有能力, 未新增 Adapter 的身份责任.
 
 - 第 10 轮 Code Standards 原 Reviewer 核对现有身份能力与主规范后返回 No problems.; 第 9 轮要求符合的 No problems. 复用, 两轮差异仅为本 issue 记录章节, 未改变实现, 授权或治理规则. 报告位于当前会话 _commit-audit/9/requirements-reviewer 和 _commit-audit/10/code-standards-reviewer.

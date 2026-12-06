@@ -53,4 +53,4 @@ A/B 中的运行情况: `control-sr-1` 的 `agent.json` 缺快照 (Reviewer 已�
 
 加载量 (字符, report-1105 第 3 节口径, 基线 `e533841` 到候选): 常驻 B 8156 到 8156; P1 实施 29943 到 28324; P2 提交审核 28620 到 28812; P3a 就绪 (无问题) 23559 到 23650; P3b 就绪 (修一轮) 35582 到 34146; P4 非实施 24640 到 23021, 含编辑 32049 到 30430.
 
-台账: `docs/agents/roles/code-standards-reviewer.md:24` 的适用范围与根 `AGENTS.md:49` Output Text 指向 `docs/agents/writing.md` 的关系 冲突裁决 要求符合审核按本 issue What to build 第 1 项要求 Code Standards 不另读它们指向的其他文档 (含 `writing.md`), Code Standards 要求把 `writing.md` 列为适用指令; 取前者, 因为这是本 issue 要建立的读取范围, 仓库文本的格式由 `node arw.mjs text check` 机械检查.
+ledger: `docs/agents/roles/code-standards-reviewer.md:24` 的适用范围与根 `AGENTS.md:49` Output Text 指向 `docs/agents/writing.md` 的关系 arbitration 要求符合审核按本 issue What to build 第 1 项要求 Code Standards 不另读它们指向的其他文档 (含 `writing.md`), Code Standards 要求把 `writing.md` 列为适用指令; 取前者, 因为这是本 issue 要建立的读取范围, 仓库文本的格式由 `node arw.mjs text check` 机械检查.

@@ -47,11 +47,11 @@ Status: completed
 
 ## Comments
 
-- 台账: docs/adr/0039 冲突裁决 0038 已分配给并行 effort 0046, 由紧随本提交的 0046 提交补上, 历史不留空号.
+- ledger: docs/adr/0039 arbitration 0038 已分配给并行 effort 0046, 由紧随本提交的 0046 提交补上, 历史不留空号.
 - 提交审核第 1 轮处置: 三处中文 H3 改英文并重新投影; 配置顶层不是对象 (含 `null`) 按 spec 退出 2, 本地 `release` 非对象报 `No release config`; 测试补区分度 (`--config` 用例的工作目录不同于配置目录, `ssh` 整体替换断言共用字段不出现, `minimum` 运行).
 - 第 2 轮处置: 顶层数组同样判为不是对象并补测试; 合并 `shared` 的声明与 if, 失败文本只保留一处; 删除 `lib/` 导入和测试里的符号链接.
-- 台账: scripts/release-vm.mjs 冲突裁决 第 1 轮建议复用 lib/common/json.mjs 与 spec/ADR 0039 的单文件要求冲突, 按 spec 保持单文件, 用 fatal TextDecoder 保留拒绝非法 UTF-8 的行为.
+- ledger: scripts/release-vm.mjs arbitration 第 1 轮建议复用 lib/common/json.mjs 与 spec/ADR 0039 的单文件要求冲突, 按 spec 保持单文件, 用 fatal TextDecoder 保留拒绝非法 UTF-8 的行为.
 - 体积: `git diff --cached --numstat` 显示 `scripts/release-vm.mjs` +40/-19 (净 +21), `.gitignore` +3, 非测试代码净增 +24, 在预算 25 之内, 无需超出说明.
 - 第 3 轮处置: `release` 是数组时同样报 `No release config` 并补测试.
-- 台账: scripts/release-vm.mjs:47 记录不修 TextDecoder 默认剥离 UTF-8 BOM, 带 BOM 的配置被接受; 方便 Windows 编辑器保存的文件, 不影响其他错误分支
+- ledger: scripts/release-vm.mjs:47 not-fixed TextDecoder 默认剥离 UTF-8 BOM, 带 BOM 的配置被接受; 方便 Windows 编辑器保存的文件, 不影响其他错误分支
 - 完成记录 (11-03 补, 实施已在 `f851b16` 提交): 补记审核第 1 轮要求符合审核指出 `spec.md:20` 与本 issue 的 `check` 用法缺 `--archive <arw.tar.gz>`; 该参数由后续 effort 0049 加入, 不是本次变更引入, 按 Triage by origin 不阻断, `spec.md:20` 另以非实施提交补齐, issue 文字保留 0047 交付时的用法.

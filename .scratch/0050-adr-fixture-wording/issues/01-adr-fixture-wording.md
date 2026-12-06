@@ -36,4 +36,4 @@ Status: completed
 ## Comments
 
 - ADR 0031 与 0018 的 "临时 Git 基线 / 临时提交" 叙述随旧方案删除, 改为 "压缩包自带的提交不证明原项目身份".
-- 台账: docs/adr/0018-use-bounded-mechanical-trust-for-initial-arw-security.md:11 冲突裁决 0018 经链接指向 0031, 键名只在 0031 陈述, 按单一权威来源满足验收第 1 条
+- ledger: docs/adr/0018-use-bounded-mechanical-trust-for-initial-arw-security.md:11 arbitration 0018 经链接指向 0031, 键名只在 0031 陈述, 按单一权威来源满足验收第 1 条

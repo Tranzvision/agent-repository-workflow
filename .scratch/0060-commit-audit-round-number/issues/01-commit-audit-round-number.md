@@ -36,4 +36,4 @@ Status: completed
 - Spec Readiness: 本 effort 只含这一个不含设计决定的 issue, 按用户 2026-11-02 对这类 issue 的常设确认记为 `not-applicable` 例外, 不跑就绪审核; `exception.confirmedAt` 写该常设确认的用户原话时刻 2026-11-01T17:01:05Z (提交审核第 1 轮要求符合审核指出原先写的当日零点不是确认时间, Main 按会话记录改正并重新 generate 与 promote).
 - 同类写法核查: 仓库中只有 `prepareCommitAudit` 按目录个数给轮目录编号; Spec Readiness 的轮目录以 `requestId` 命名, 无需修改.
 - 第 2 轮处置: `## What to build` 的 "预期验证" 中 "不新增真实进程或 Git 运行" 一句不准确; `prepare` 与 `verify` 只读已暂存的真实 Git 候选, 没有注入点, 新测试与同文件其他 `prepare` 测试一样用 `stagedRepository` 建临时仓库并运行真实 Git (回调实测 43 毫秒). 按 spec-readiness Skill, 已开始实施后的措辞与一致性问题不修改 subject, 在此记录; 验收含义不变.
-- 台账: .scratch/0060-commit-audit-round-number/issues/01-commit-audit-round-number.md:11 "预期验证" 中 "不新增真实进程或 Git 运行" 一句 记录不修 第 3 轮的措辞一致性问题; 实际做法与理由见上条第 2 轮处置, 验收含义不变, 不改 subject.
+- ledger: .scratch/0060-commit-audit-round-number/issues/01-commit-audit-round-number.md:11 "预期验证" 中 "不新增真实进程或 Git 运行" 一句 not-fixed 第 3 轮的措辞一致性问题; 实际做法与理由见上条第 2 轮处置, 验收含义不变, 不改 subject.

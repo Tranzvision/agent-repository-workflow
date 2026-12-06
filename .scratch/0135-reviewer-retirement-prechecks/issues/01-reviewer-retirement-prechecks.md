@@ -45,8 +45,8 @@ next ADR number: 0041
 - 本轮 Main 预授权裁定: 可修改指定 Reviewer 运行时和测试, 规格指定章节与 AGENTS.md; 控制面拆除不涉及工具, 权限, 沙盒, 上下文或默认模型设置, 不运行能力 A/B 或 judge. 本条常设确认仅落盘已有确认, 不新增 Reviewer 检查项.
 - 本轮 Main 预授权裁定: 审核发现 issue 自身矛盾时可改写并按正常命令刷新例外, 原 Reviewer 下一轮仅审措辞; 若验收依赖提交则先提交已审核实现, 再以非实施提交补记实际提交号; 线程无法恢复时新建线程对完整候选做两轴审核并记录; 第 1 项未复现时仅交付第 2, 3 项及记录.
 - 第 1 项未复现, 记录不修: 在未改生产代码的版本新增临时 mock 测试, 依次执行 spawn, inspect, 写报告, finish, inspect 确认 ready, 清空报告, newThread 替换, 断言回调恰好一次及旧 runId 中断为 turn-mismatch, 未知 runId 为 run-not-found. `node --test --test-isolation=none --test-reporter=spec --test-name-pattern='replacing a ready run' tests/reviewer-runtime/reviewer-runtime.test.mjs` 通过, 回调 12.587322 毫秒. 代码核对确认 inspect 在返回 ready 前调用 retireIfTerminal, 因而旧运行已正常退役. 撤去临时测试, 保留原有退役测试覆盖; 生产代码和持久状态均未改动. 本轮交付第 2, 3 项及本记录.
-- 台账: `lib/spec-readiness/precheck.mjs` 的验收项扫描范围 记录不修 既有实现从验收标题扫描到文件末尾; 本轮仅补录第四项警告, 未引入或影响该范围. 修复会改变 CLI 警告输出, 未获本轮例外授权, 按用户要求跳过并记入 `.tmp/triage.md`, 不新增本轮实施 issue.
+- ledger: `lib/spec-readiness/precheck.mjs` 的验收项扫描范围 not-fixed 既有实现从验收标题扫描到文件末尾; 本轮仅补录第四项警告, 未引入或影响该范围. 修复会改变 CLI 警告输出, 未获本轮例外授权, 按用户要求跳过并记入 `.tmp/triage.md`, 不新增本轮实施 issue.
 - 审核处置: 首轮实际运行使用第 2 次 prepare 的候选. Code Standards 两条问题均由恢复验收, Validation 和 Comments 的正确章节边界解决; 验收清单只保留一份. 要求符合的一条扫描范围问题按上条来源分流. 第 1 次 prepare 仅用于补录体积摘要, 未运行 Reviewer.
-- 台账: `docs/specs/agent-repository-workflow/spec.md` 的 Prepare and independent review 第四项中 "该节中" 记录不修 第 3 轮起按措辞类处置; 本轮补录既有预检警告的意图范围, 第三项原已使用相同范围表述, 未授权改变 CLI 扫描边界, 代码差异为零. 未把该既有边界缺口当成已修复.
+- ledger: `docs/specs/agent-repository-workflow/spec.md` 的 Prepare and independent review 第四项中 "该节中" not-fixed 第 3 轮起按措辞类处置; 本轮补录既有预检警告的意图范围, 第三项原已使用相同范围表述, 未授权改变 CLI 扫描边界, 代码差异为零. 未把该既有边界缺口当成已修复.
 - 第 3 次 prepare 的原线程复审完成, Code Standards 和要求符合报告均为 `No problems.`. Main 抽查 `retireIfTerminal` 与 inspect 的退役调用顺序, 以及预检循环与规格第四项, 保留既有 CLI 行为. 最终仅补充 Validation 和 Comments 记录, 完整验证结果有效复用.
 - 体积核对: 预计代码 +3 行, 测试 +25 行, 交付文档 +400 字符, issue 记录 +2500 字符. 实际代码 0 行, 测试 0 行, 交付文档 +241 字符 (新增 3 行, 删除 1 行), issue 文本 +4111 字符 (新增 52 行), 超预算 1611 字符. 超出来自未复现证据, 用户要求的预授权裁定和审核处置记录; 已合并重复叙述, 保留可核查记录.

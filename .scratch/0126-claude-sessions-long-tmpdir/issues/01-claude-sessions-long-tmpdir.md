@@ -8,7 +8,7 @@ Status: completed
 
 最终状态: 该案例在路径不超过 208 个字符的临时目录下都通过 (更长时公式的计数小于 1, 不在支持范围), 并且名称始终处于 "超过 200 个字符, 不超过 255 个字符" 的区间, 仍然覆盖缩短分支. 做法: 工作目录最后一级的长度由临时目录路径长度算出, 使项目目录名长度恒为 210 个字符 (`'w'.repeat(209 - f.directory.length)`), 不再用固定 220. 只改该测试案例, 不改生产代码, 不改假 Claude, 不加注入接缝 (本仓库 Baseline 例外).
 
-预计净增: 代码 0 行; 测试 0 行 (改一行).
+est-net: 代码 0 lines; 测试 0 lines (改一行).
 
 预期验证: 修复前后在 `TMPDIR=/tmp/ARW/sesspathloop/t` (同样已知会卡住的长路径) 下只跑 `tests/background-agent/claude-sessions.test.mjs`, 加 `timeout`, 修复前超时, 修复后通过; 默认 `/tmp` 下该文件通过; 修复后在 `TMPDIR` 为较长路径下完整 `pnpm test` 不卡死; `pnpm typecheck`; `arw text check`; `arw terms check --include .scratch/0126-claude-sessions-long-tmpdir/`; 改动案例的回调耗时不超过 100 毫秒.
 
@@ -43,4 +43,4 @@ next ADR number: 0041
 - Spec Readiness 记 `not-applicable`: 不含设计决定的测试修复, 按 `~/projects/docs/ARW.md` 单独成 effort, 不写 spec.
 - 体积: 代码预计 0 行, 实际 0 行; 测试预计 0 行 (改一行), 实际 +1 行 (一行说明注释, 替换原有一行).
 - 来源: `0124` 的 Comments 记录了此案例在长 `TMPDIR` 下无限循环, `0125` 的验证环境因此改用默认 `TMPDIR`; 本 issue 修复后两者都可用较长 `TMPDIR` 跑完整套件.
-- 台账: `01.spec-readiness.json` 的 `exception.reason` 记录 记录不修 常设确认的原文在本机用户规则 (`~/projects/docs/ARW.md` 的 "ARW 自主工作方式" 拆分工作条, 不在仓库树内): "不含设计决定且不依赖共用 spec 的 issue (清理, 改测试数据, 机械修复等) ... 用户已确认这类 issue 不需要治理设计 (2026-11-02)". 记录里的 "清理类" 是该类的简称 (`0124`, `0125` 的记录同样写法), `confirmedAt` 是该日期; 本 issue 只改一个测试案例的路径长度, 属 "改测试数据, 机械修复" 一类, 不含设计决定. 原文不在树内是设计如此, 不是缺陷.
+- ledger: `01.spec-readiness.json` 的 `exception.reason` 记录 not-fixed 常设确认的原文在本机用户规则 (`~/projects/docs/ARW.md` 的 "ARW 自主工作方式" 拆分工作条, 不在仓库树内): "不含设计决定且不依赖共用 spec 的 issue (清理, 改测试数据, 机械修复等) ... 用户已确认这类 issue 不需要治理设计 (2026-11-02)". 记录里的 "清理类" 是该类的简称 (`0124`, `0125` 的记录同样写法), `confirmedAt` 是该日期; 本 issue 只改一个测试案例的路径长度, 属 "改测试数据, 机械修复" 一类, 不含设计决定. 原文不在树内是设计如此, 不是缺陷.

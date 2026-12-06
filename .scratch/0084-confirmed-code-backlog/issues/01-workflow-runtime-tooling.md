@@ -145,7 +145,7 @@ Claude 明确授权按模块规划一个 effort 的两个 issue, 本 issue 是 I
 
 M1 原草稿称四个缺陷, 本 issue 按授权排除 lib/background-agent/** 项后实际交付三个. 安装器原本已复用读取器, 本次只把其缓冲实现移到公共模块并由工作流共用. 新公共文件同步登记 release-manifest.json, 并更新隔离卸载测试的载荷.
 
-- 台账: Windows 实机验证转入后续 issue; 下次发布验证的 win11 guest 检查覆盖
+- ledger: Windows 实机验证follow-up; 下次发布验证的 win11 guest 检查覆盖
 
 就绪例外已针对 Claude 接受的验证文字重新 generate, promote, verify 并通过. Commit Audit 第 1 轮准备输出: `code: -41 lines (files: 25)`, `documents: 0 characters (files: 0)`, `tests: +207 lines (files: 16)`. 后者是 Engine 净增口径, 与上文新增及删除合计口径不同.
 
@@ -159,10 +159,10 @@ M1 原草稿称四个缺陷, 本 issue 按授权排除 lib/background-agent/** �
 
 第 1 轮 (并入后): Requirements 与 Code Standards Reviewer 均返回 ready. 一项要求问题经核实为行为缺陷并已修复: Node 的 execFile 超时错误只携带命令文本, 不含超时原因, 现由 `runPowerShell` 统一转换为 `PowerShell did not finish within 60 seconds.`, 测试改用与 Node 同形的错误 (`killed: true`, `signal: 'SIGTERM'`). 其余问题均非行为缺陷, 按台账记录:
 
-- 台账: lib/spec-readiness/spec-readiness.mjs:438-446 与 docs/specs/agent-repository-workflow/spec.md:409 记录不修 M1 授权明确要求跳过未暂存删除的指令文件, 本 issue 禁止修改长期规范, 偏差记录于此, 留待后续规范变更补充该情形
-- 台账: lib/arw-common/text-policy.mjs:160-178 记录不修 M4 的祖先目录判定与 issue 开头所述 Git 及 ARW 其他命令的规定一致, `arw text check` 与 `arw text fix` 随之对齐是预期结果, tests/arw-common/text-policy.test.mjs 已覆盖
-- 台账: lib/repository-workflow/workflow-lock.mjs:426 记录不修 JSDoc 与四处调用方残留的 `repositoryRoot` 不影响行为, 不是行为缺陷
-- 台账: lib/reviewer-capability/format-penalty.mjs:5 记录不修 保留 `sha256` 再导出避免改动 operations.mjs 导入, 不影响行为
-- 台账: lib/commit-audit/commit-audit.mjs:217 记录不修 报告目录字面量与角色常量取值相同, 不影响行为
+- ledger: lib/spec-readiness/spec-readiness.mjs:438-446 与 docs/specs/agent-repository-workflow/spec.md:409 not-fixed M1 授权明确要求跳过未暂存删除的指令文件, 本 issue 禁止修改长期规范, 偏差记录于此, 留待后续规范变更补充该情形
+- ledger: lib/arw-common/text-policy.mjs:160-178 not-fixed M4 的祖先目录判定与 issue 开头所述 Git 及 ARW 其他命令的规定一致, `arw text check` 与 `arw text fix` 随之对齐是预期结果, tests/arw-common/text-policy.test.mjs 已覆盖
+- ledger: lib/repository-workflow/workflow-lock.mjs:426 not-fixed JSDoc 与四处调用方残留的 `repositoryRoot` 不影响行为, 不是行为缺陷
+- ledger: lib/reviewer-capability/format-penalty.mjs:5 not-fixed 保留 `sha256` 再导出避免改动 operations.mjs 导入, 不影响行为
+- ledger: lib/commit-audit/commit-audit.mjs:217 not-fixed 报告目录字面量与角色常量取值相同, 不影响行为
 
 第 2, 3 轮 (并入后): 超时修复后 Requirements Reviewer 返回 No problems; Code Standards Reviewer 指出新增注释使用全角句号, 改为 ASCII 句号后第 3 轮返回 No problems. 并入后最终准备输出: `code: -6 lines (files: 24)`, `documents: 0 characters (files: 0)`, `tests: +207 lines (files: 16)`; 与并入前第 2 轮相比代码多 14 行, 来自 `runPowerShell` 统一超时转换, 合计仍为净减.

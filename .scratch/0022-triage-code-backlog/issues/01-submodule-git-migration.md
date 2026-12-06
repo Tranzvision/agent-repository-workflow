@@ -47,9 +47,9 @@ Status: completed
 - 提交审核第 1 轮: 要求符合 Reviewer 报告 No problems.; Code Standards Reviewer 指出两个规划 issue 的普通英文用词, 已改为中文. 修改不改变实施范围和验收语义, 复用要求符合轴结果, 仅复审 Code Standards 轴.
 - Main Agent 回归抽查: referenceExists 对 code 为 null 或其他非 0/1 值仍失败, 0/1 仍分别表示存在或缺失; createUpdatePlan 仍保留 inventoryFilesystem 为 undefined 时的默认文件系统分支, 唯一调用方提供四个参数. 未发现漏检.
 - 提交审核第 2 轮: Code Standards Reviewer 确认英文用词已翻译, 仍指出中文词组空格和审核结果复用措辞问题. 以下逐项保留定位; 第 3 轮起按 commit 规则记录不修, 不因措辞再次修改候选.
-台账: .scratch/0022-triage-code-backlog/issues/07-common-filesystem.md:11 中的 "临时文件 尽力清理" 记录不修 第 3 轮起只处理行为缺陷; 当前为空格与措辞问题, 不影响清理范围或行为.
-台账: .scratch/0022-triage-code-backlog/issues/11-repository-workflow.md:10 中的 "前置元数据 结束定位" 记录不修 第 3 轮起只处理行为缺陷; 当前为空格与措辞问题, 不影响定位语义.
-台账: .scratch/0022-triage-code-backlog/issues/11-repository-workflow.md:18 中的 "前置元数据 缺失和闭合" 记录不修 第 3 轮起只处理行为缺陷; 当前为空格与措辞问题, 不影响边界情境.
-台账: .scratch/0022-triage-code-backlog/issues/01-submodule-git-migration.md:47 中的 "复用要求符合轴结果" 记录不修 第 3 轮起只处理行为缺陷; 当前为审核记录措辞问题, 要求符合审核的输入与实施语义未变.
+ledger: .scratch/0022-triage-code-backlog/issues/07-common-filesystem.md:11 中的 "临时文件 尽力清理" not-fixed 第 3 轮起只处理行为缺陷; 当前为空格与措辞问题, 不影响清理范围或行为.
+ledger: .scratch/0022-triage-code-backlog/issues/11-repository-workflow.md:10 中的 "前置元数据 结束定位" not-fixed 第 3 轮起只处理行为缺陷; 当前为空格与措辞问题, 不影响定位语义.
+ledger: .scratch/0022-triage-code-backlog/issues/11-repository-workflow.md:18 中的 "前置元数据 缺失和闭合" not-fixed 第 3 轮起只处理行为缺陷; 当前为空格与措辞问题, 不影响边界情境.
+ledger: .scratch/0022-triage-code-backlog/issues/01-submodule-git-migration.md:47 中的 "复用要求符合轴结果" not-fixed 第 3 轮起只处理行为缺陷; 当前为审核记录措辞问题, 要求符合审核的输入与实施语义未变.
 - 提交审核第 3 轮: Code Standards Reviewer 正常结束并报告 No problems.; 要求符合审核复用第 1 轮通过结果. `node arw.mjs commit-audit verify` 返回 `errors: []`. 报告位于 `.tmp/codex/01a194af-0c64-7241-a32e-934034df450b/_commit-audit/` 的第 1 轮与第 3 轮目录.
 - 最终抽查: 八个失败构造仍保留原有诊断代码, 消息, stage 与 state; 三个 RemoteInput 输入类型内容未变; 未修改命令输出, 公开 Interface 或持久状态. 相比第 3 轮受审版本只补充本章审核记录.

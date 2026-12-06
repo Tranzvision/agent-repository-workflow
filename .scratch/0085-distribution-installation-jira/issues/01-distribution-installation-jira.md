@@ -70,6 +70,6 @@ Status: completed
 
 第 1 轮 (主仓库) 两个 Reviewer 均返回 ready. Code Standards 指出同一无效 Skill 目录下每个文件都生成一条相同的 `skill-source-path-invalid` 诊断, 绕过了 `skillNames` 的按身份去重, 核实为行为回归并已修复: 无效名称收集到 `invalidNames` 集合后每个身份只报告一次, 诊断构造抽为 `invalidPath`, 并在同步测试中为同一无效 Skill 写入两个文件且断言只有一条诊断. 要求符合审核指出的诊断码与长期规范冲突按台账记录:
 
-- 台账: docs/specs/agent-repository-workflow-development/spec.md:87 记录不修 本 issue 的 What to build 明确要求无效身份目录报告 `skill-source-path-invalid`, 本 issue 不修改长期规范; 规范句 "未登记的 Skill 得到 `skill-unregistered`" 对身份无效的目录不再成立, 留待后续规范变更补充 (第 2 轮要求符合审核再次指出, 重新判断结果不变; Main Agent 可裁决是否另开 issue)
+- ledger: docs/specs/agent-repository-workflow-development/spec.md:87 not-fixed 本 issue 的 What to build 明确要求无效身份目录报告 `skill-source-path-invalid`, 本 issue 不修改长期规范; 规范句 "未登记的 Skill 得到 `skill-unregistered`" 对身份无效的目录不再成立, 留待后续规范变更补充 (第 2 轮要求符合审核再次指出, 重新判断结果不变; Main Agent 可裁决是否另开 issue)
 
 第 2 轮 Code Standards 指出同步测试按用例显示名分支断言, 以及上一段并入说明含只在本机成立的目录名, 均已修正 (计数断言改为对所有用例统一, 并入说明只保留仓库内可核对的事实); 要求符合审核重复指出规范诊断码问题, 台账结论不变. 第 3 轮两个 Reviewer 均返回 `No problems.`. 主仓库最终准备输出: `code: +26 lines (files: 12)`, `documents: 0 characters (files: 0)`, `tests: +2 lines (files: 2)`; 与第 1 轮相比代码多 4 行, 来自无效名称按身份去重.

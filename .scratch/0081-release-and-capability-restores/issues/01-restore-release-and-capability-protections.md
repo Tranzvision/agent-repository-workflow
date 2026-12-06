@@ -48,8 +48,8 @@ Status: completed
 - Spec Readiness: 新线程共 3 轮 (第 1 轮 9 条, 第 2 轮 1 条 (项数计数), 第 3 轮 `No problems.`); 先前 7 轮因线程过期被放弃.
 - 本改动改变能力测试流程的规则 (A/B 判定, 运行故障不计 0 分, 漂移检查) 和 `AGENTS.md` 的能力测试触发, 但不改变 Reviewer 角色指令, `docs/agents/reviewer.md`, Reviewer 交接或 Request 内容, 不触发能力 A/B.
 - 发布规格 `Not release gates` 的 "初始化 issue 生命周期" 一行按 spec 保持原文. 接受的限制与各项成本见 `spec.md` 对应章节.
-- 台账: AGENTS.md:92 "评分不降低才接受改动" 一句与 .agents/skills/reviewer-capability/SKILL.md:24 两阶段 A/B 接受规则 冲突裁决 用户 2026-11-04 已采纳 F3 两阶段判定; 授权规格要求 AGENTS.md 该条其余文字不变, 故本提交保留原句, 紧接本提交另作规则提交把 AGENTS.md:92 改为引用该判定
-- 台账: docs/specs/agent-repository-workflow-release/spec.md Reviewer capability tests 段与 Optional checks 引言 各一句 冲突裁决 effort spec 要求发布规格承载维护者决定权与 skip 记录, 保留这两句, 其余重复按第 1 轮删去
-- 台账: issue What to build 预算 记录不修 Main 接受超出: 恢复的规则与 --compare 比预估多, 已删去重复段落
-- 台账: .agents/skills/release/SKILL.md:43 (及 .claude 投影) 与发布规格 spec.md:30, :105 重复的维护者决定与 skip 记录两句 记录不修 第 3 轮的重复类问题
-- 台账: scripts/release-guest-check.mjs:131 载荷侧文件缺失 冲突裁决 第 2 轮 Code Standards 要求只查安装侧; 载荷侧缺失时脚本以未捕获异常非零退出, 检查不会误判通过, 满足 spec 发现安装后写坏的目的, 不来回改
+- ledger: AGENTS.md:92 "评分不降低才接受改动" 一句与 .agents/skills/reviewer-capability/SKILL.md:24 两阶段 A/B 接受规则 arbitration 用户 2026-11-04 已采纳 F3 两阶段判定; 授权规格要求 AGENTS.md 该条其余文字不变, 故本提交保留原句, 紧接本提交另作规则提交把 AGENTS.md:92 改为引用该判定
+- ledger: docs/specs/agent-repository-workflow-release/spec.md Reviewer capability tests 段与 Optional checks 引言 各一句 arbitration effort spec 要求发布规格承载维护者决定权与 skip 记录, 保留这两句, 其余重复按第 1 轮删去
+- ledger: issue What to build 预算 not-fixed Main 接受超出: 恢复的规则与 --compare 比预估多, 已删去重复段落
+- ledger: .agents/skills/release/SKILL.md:43 (及 .claude 投影) 与发布规格 spec.md:30, :105 重复的维护者决定与 skip 记录两句 not-fixed 第 3 轮的重复类问题
+- ledger: scripts/release-guest-check.mjs:131 载荷侧文件缺失 arbitration 第 2 轮 Code Standards 要求只查安装侧; 载荷侧缺失时脚本以未捕获异常非零退出, 检查不会误判通过, 满足 spec 发现安装后写坏的目的, 不来回改

@@ -8,7 +8,7 @@ Status: completed
 
 不含设计决定 (Spec Readiness 记 `not-applicable`): 使实现符合已有规格.
 
-预计净增: 代码约 +1 行, 测试约 +1 行.
+est-net: 代码~+1 lines, 测试~+1 lines.
 
 ## Acceptance criteria
 

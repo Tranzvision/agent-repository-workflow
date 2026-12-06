@@ -45,5 +45,5 @@ next ADR number: 0041
 ## Comments
 
 - 来源: 任务 `ARW/g56fix`, 依据 0099 issue 23 待修清单. 无设计决定, 单 effort 单 issue, 使用 Spec Readiness `not-applicable` 例外 (用户 2026-11-02 对这类 issue 的常设确认). 因含对 Reviewer 检查项的改动, 能力 A/B 不在本任务做, 登记待测.
-- 台账: .agents/skills/commit/fix-rounds.md:5, .agents/skills/commit/implementation-workflow.md:11, .agents/skills/spec-readiness/SKILL.md:14, docs/specs/agent-repository-workflow/spec.md:533 记录不修 四处各自陈述同一处置规则, 它们分别是所属工作流的入口, 语义与情态已统一, 同类重复在本次变更前已存在, 抽成单一权威句会扩大范围.
-- 台账: lib/spec-readiness/precheck.mjs:36 冲突裁决 Code Standards 要求不为未被测试用例支撑的措辞加选项, 要求符合审核要求逐轮补全更多措辞, 二者对同一正则互相冲突; 按本 issue 的目标 (自查警告, 识别审核名称后紧跟 通过 或 无问题 的固定搭配, 含 结果为, 已, 全部) 保持现状, 其余措辞由要求符合审核在提交审核中报为 issue 问题.
+- ledger: .agents/skills/commit/fix-rounds.md:5, .agents/skills/commit/implementation-workflow.md:11, .agents/skills/spec-readiness/SKILL.md:14, docs/specs/agent-repository-workflow/spec.md:533 not-fixed 四处各自陈述同一处置规则, 它们分别是所属工作流的入口, 语义与情态已统一, 同类重复在本次变更前已存在, 抽成单一权威句会扩大范围.
+- ledger: lib/spec-readiness/precheck.mjs:36 arbitration Code Standards 要求不为未被测试用例支撑的措辞加选项, 要求符合审核要求逐轮补全更多措辞, 二者对同一正则互相冲突; 按本 issue 的目标 (自查警告, 识别审核名称后紧跟 通过 或 无问题 的固定搭配, 含 结果为, 已, 全部) 保持现状, 其余措辞由要求符合审核在提交审核中报为 issue 问题.

@@ -34,10 +34,10 @@ tests: +54 lines (files: 5)
 
 ## Comments
 
-- 台账: `lib/reviewer-capability/pool.mjs` 的 `lineEnd: null` 被 `??` 当作缺省 记录不修 显式 null 端点不是本工具产生的定位, 属假设输入, 本次只处理极大, 小数, 0 和负数端点.
-- 台账: `lib/application-jira/submodule-git-adapter.mjs` 的 `fastForward` 状态读不到时返回 failed 加空状态 记录不修 改前这里直接抛错且不产生任何报告, 现在至少给出失败诊断, 协调器不记录 fast-forward effect 的缺口属于既有结果处理, 不是本次引入.
-- 台账: `lib/application-jira/submodule-git-adapter.mjs:79-131` 三个 mutation 方法的结果映射重复 记录不修 抽共用函数会多于净省的行数, 且 restore 另有命令序列.
+- ledger: `lib/reviewer-capability/pool.mjs` 的 `lineEnd: null` 被 `??` 当作缺省 not-fixed 显式 null 端点不是本工具产生的定位, 属假设输入, 本次只处理极大, 小数, 0 和负数端点.
+- ledger: `lib/application-jira/submodule-git-adapter.mjs` 的 `fastForward` 状态读不到时返回 failed 加空状态 not-fixed 改前这里直接抛错且不产生任何报告, 现在至少给出失败诊断, 协调器不记录 fast-forward effect 的缺口属于既有结果处理, 不是本次引入.
+- ledger: `lib/application-jira/submodule-git-adapter.mjs:79-131` 三个 mutation 方法的结果映射重复 not-fixed 抽共用函数会多于净省的行数, 且 restore 另有命令序列.
 
 - 净增超出: 预计 +12 行非测试代码, 实际 +28. 原因: Jira 适配器四处兜底与哨兵状态, 协调器恢复未读到状态的模块, 命令退出宽限计时.
-- 台账: `lib/reviewer-capability-cli.mjs` 的 `--work` 检出限制 记录不修 只比较词法路径, 符号链接绕过需要用户有意构造, 防止的是模型输出带自己 cwd 的误判泄漏, 不是对抗场景; 加规范路径会多一次文件系统调用.
-- 台账: C-2 `followup_task` 的 Claude 设置分支 记录不修 没有 Claude 运行夹具, 无法加不依赖外部的测试.
+- ledger: `lib/reviewer-capability-cli.mjs` 的 `--work` 检出限制 not-fixed 只比较词法路径, 符号链接绕过需要用户有意构造, 防止的是模型输出带自己 cwd 的误判泄漏, 不是对抗场景; 加规范路径会多一次文件系统调用.
+- ledger: C-2 `followup_task` 的 Claude 设置分支 not-fixed 没有 Claude 运行夹具, 无法加不依赖外部的测试.

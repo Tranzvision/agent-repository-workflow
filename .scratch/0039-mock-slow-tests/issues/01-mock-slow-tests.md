@@ -126,7 +126,7 @@ Git 句柄随仓库一次决定: `tests/helpers/arw-cli.mjs` 的 `createReposito
 接近阈值 (隔离口径中位数): `format-penalty` 的 code-standards haiku-1 96.8, haiku-3 93.7, haiku-4 90.6 (评分计算的纯 CPU 成本, 并行化无收益, 已回退), `spec readiness CLI covers immutable request...` 93.9, `production Submodule Coordination fast-forwards a real configured submodule from a bare remote` 93.5, `a Claude Code Main starts, waits for ...` 93.3, `Codex configuration lifecycle preserves user bytes ...` 91.9.
 
 整套件墙钟从 3.12 降到 2.73 秒, 因为瓶颈是 32 核上各测试文件加载模块的 CPU 争用和最长文件 (`format-penalty`, `installation`), 而不是 Git 进程; 效果主要体现在回调数和逐文件耗时上.
-- 台账: `.scratch/0039-mock-slow-tests/issues/01-mock-slow-tests.md` What to build 范围 转入后续 issue 提交审核第 3 轮要求符合审核认为 commit-audit 与 spec-readiness 保留真实 Git 未获维护者确认; 不改生产代码时只能用 `mock.module` 替换, 测量与评估转入 `02-mock-module-git.md`.
-- 台账: `## Comments` spec-readiness 库案例表 记录不修 第 3 轮要求逐案列出 24 个经 `prepare` 的案例名称; 属记录完整性, 不影响测试行为, 案例均在 `tests/spec-readiness/spec-readiness.test.mjs`.
-- 台账: What to build "有注入点" 的范围 记录不修 第 3 轮指出范围列举未含 `deriveEffortStart` 的 `git`, 且与保留的少数真实案例 (module correction check, artifact-migration 两例, effort-start) 的口径不一致; 这些保留案例的理由已在本节逐条写明, 属措辞, 不影响行为.
+- ledger: `.scratch/0039-mock-slow-tests/issues/01-mock-slow-tests.md` What to build 范围 follow-up 提交审核第 3 轮要求符合审核认为 commit-audit 与 spec-readiness 保留真实 Git 未获维护者确认; 不改生产代码时只能用 `mock.module` 替换, 测量与评估转入 `02-mock-module-git.md`.
+- ledger: `## Comments` spec-readiness 库案例表 not-fixed 第 3 轮要求逐案列出 24 个经 `prepare` 的案例名称; 属记录完整性, 不影响测试行为, 案例均在 `tests/spec-readiness/spec-readiness.test.mjs`.
+- ledger: What to build "有注入点" 的范围 not-fixed 第 3 轮指出范围列举未含 `deriveEffortStart` 的 `git`, 且与保留的少数真实案例 (module correction check, artifact-migration 两例, effort-start) 的口径不一致; 这些保留案例的理由已在本节逐条写明, 属措辞, 不影响行为.
 - Main 处置 (第 2, 3 轮要求符合审核关于超过 100 毫秒案例的批准): 不采纳. 维护者 2026-11-02 的原话 "绝对不要因为测试耗时问题而改生产. 如果实在做不到 100ms 以下, 那么就让它超过算了" 就是对这类案例的决定, 用户级规则优先于 ARW 规则 (根 `AGENTS.md` Rule Conflicts); 五个案例和中位数已列在上面, 也已在状态页告知维护者.

@@ -50,4 +50,4 @@ Status: completed
 
 第 2 轮提交审核: 要求符合审核指出删去 `port` 字段超出 "复原".
 
-台账: lib/background-agent/client.mjs:309-317 `acquireBackgroundAgentStartupLease` 不返回 `port` 字段 冲突裁决 Code Standards 第 1 轮以无调用方读取为由要求删除, 要求符合审核第 2 轮要求恢复; 该字段只在端口传 0 时与请求值不同, 生产调用不传 0, 测试用自己的辅助函数取端口, 按效率原则第 3 条与 `AGENTS.md` 先删后加保留删除, 不改回.
+ledger: lib/background-agent/client.mjs:309-317 `acquireBackgroundAgentStartupLease` 不返回 `port` 字段 arbitration Code Standards 第 1 轮以无调用方读取为由要求删除, 要求符合审核第 2 轮要求恢复; 该字段只在端口传 0 时与请求值不同, 生产调用不传 0, 测试用自己的辅助函数取端口, 按效率原则第 3 条与 `AGENTS.md` 先删后加保留删除, 不改回.

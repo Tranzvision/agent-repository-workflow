@@ -34,7 +34,7 @@ Status: completed
 
 偏离: (1) 对照没有用 `d37aec5^`, 而是当前工作树只还原表中 4 句 (Main 2026-11-05 裁定; `d37aec5^` 与 HEAD 之间含已测过的 `aa20600`, 旧版套件, 且 CS 场景无根 `AGENTS.md`, 两组场景不同). (2) 没有重测 haiku 格式基线: 套件的 `baseline` 命令要求场景变化后重测, 这里只把 CS 的 `scenarioSha256` 改成新值; pBase 只校准报告格式错误率, 两组共用同一值, 本次 CS 阶段 2 的格式错误只有 control-cs-5 修复 2 处, 其余为 0, 对结论无影响. (3) CS 判定用扣除 2 个新用例的答案键 (`pruned`, 由同一工作树复制并从 `expected.json` 去掉最后两个问题用例, 同步 registry 的 sha; 在其中新代码上有依据的 finding 被盲裁判 supported, 不加不扣): 这两个用例只有带新规则的候选组能命中, 计入会给候选组白送分; Main 2026-11-05 裁定. 真实答案键下的命中数单列, 不参与判定. (4) 以后 CS 分数与本次之前的历史分数不可直接比较 (场景仓库新增根 `AGENTS.md`, 候选新增两处改动).
 
-台账: `tests/fixtures/reviewer-capability/format-baseline/registry.json:100` 不重测 pBase、只更新 `scenarioSha256` 记录不修: 与 `reviewer-capability` Skill 步骤 4 "场景答案键改动后须重测基线" 的字面要求冲突, Main Agent 2026-11-05 看过该偏离及理由 (pBase 只校准格式错误率, 两组共用同一值, 本次格式错误几乎为 0, 对 A/B 判定无影响) 后裁定接受, 属 Main Agent 对 Skill 规则的例外, 不修订 Skill.
+ledger: `tests/fixtures/reviewer-capability/format-baseline/registry.json:100` 不重测 pBase、只更新 `scenarioSha256` not-fixed: 与 `reviewer-capability` Skill 步骤 4 "场景答案键改动后须重测基线" 的字面要求冲突, Main Agent 2026-11-05 看过该偏离及理由 (pBase 只校准格式错误率, 两组共用同一值, 本次格式错误几乎为 0, 对 A/B 判定无影响) 后裁定接受, 属 Main Agent 对 Skill 规则的例外, 不修订 Skill.
 
 ## Validation
 

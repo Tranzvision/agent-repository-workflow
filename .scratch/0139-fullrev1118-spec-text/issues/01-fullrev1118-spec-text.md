@@ -14,7 +14,7 @@ Status: completed
 - S2-2 `agent-repository-workflow/spec.md` 的 `workflow update` 摘要规则 (约 :576) 没写 `migratedRuleDocuments`: 新分发不再包含旧锁文件记录的某个 `baseline-major` 规则文档, 而该文档去掉受管区域后仍有仓库自有内容时, `workflow update` 把这些内容追加到 `AGENTS.md` 的仓库自有区域并删除原文件, 更新后输出一空行, 一行 `Repository-owned content of these removed rule documents was moved into the repository-owned region of AGENTS.md; review it there:` 和每个原路径一行 `- <path>`. 行为来自 effort 0001 issue 13 的验收项, 代码与测试已有, 在角色种子提示之前补这条行为与提示的说明. 只改 spec, 约 +350 字符.
 - S3-2 `agent-repository-workflow-installation/spec.md` (约 :193, :348) 只写了维护端口范围, 没写控制端口 30000-49999 及其取舍, :348 的 "(其端口规则不变)" 指向不明. 在维护端口那句之后补控制端口范围, 与 Linux 临时段 (32768-49999), Windows 动态段 (49152-49999) 的重叠, 启动时绑定失败为明确失败, 保留的理由 (改它会使新安装器无法经控制端口停止旧管理进程) 和接受的代价 (Linux 偶发启动失败重试即可, Windows 保留块盖住时重启前无法启动); :348 改为 "(30000-49999, 端口规则不变)". 选项 A: 只改 spec, 不改端口代码. 约 +300 字符.
 
-预计净增: 文档约 -150 字符 (Strata 重复 约 -500, 其余删句 约 -300, S2-2 约 +350, S3-2 约 +300).
+est-net: 文档~-150 chars (Strata 重复 ~-500, 其余删句 ~-300, S2-2 ~+350, S3-2 ~+300).
 
 ## Acceptance criteria
 

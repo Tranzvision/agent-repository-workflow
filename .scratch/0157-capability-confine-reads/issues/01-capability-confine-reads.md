@@ -38,4 +38,4 @@ tests: +32 lines (files: 4)
 
 - 范围 (本机工作方式): 不含设计决定, 单 effort 单实施 issue, Spec Readiness 按用户 2026-11-02 常设确认记录 `not-applicable`. 本 issue 取代 0156 的 `hiddenPaths` 机制 (0156 的提交保留在历史里).
 - 旧恢复记录: 本 issue 取代的 `hiddenPaths` 只存在于未并入主工作区的 0156 提交 `a15f927`, 从未安装或发布, 不存在带该字段的真实恢复记录, 所以不迁移. 缺少 `confineReads` 的记录 (本改动之前的所有记录) 按 false, 即与以前相同.
-- 台账: `lib/reviewer-session-record.mjs:26,192,234` (旧恢复记录的读取限制) 记录不修: 被取代的 `hiddenPaths` 只存在于未并入主工作区的 0156 提交, 从未安装, 没有带该字段的真实恢复记录; 缺少 `confineReads` 的记录就是本改动之前的所有记录, 按 false 保持原行为.
+- ledger: `lib/reviewer-session-record.mjs:26,192,234` (旧恢复记录的读取限制) not-fixed: 被取代的 `hiddenPaths` 只存在于未并入主工作区的 0156 提交, 从未安装, 没有带该字段的真实恢复记录; 缺少 `confineReads` 的记录就是本改动之前的所有记录, 按 false 保持原行为.

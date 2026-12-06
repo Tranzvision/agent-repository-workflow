@@ -29,4 +29,4 @@ Status: completed
 ## Comments
 
 - 净增: 非测试代码 +17 / -10 (净 +7, `scripts/release-guest-check.mjs`, 相对 `1b8118c`), 在 +10 预算内. `fresh()` 新增第三个参数 `shell` (`cmd` 默认, 或 `powershell`), 共用同一份 Path 读取与环境; `checkResolved` 供 cmd 与 PowerShell 共用 (原步骤名不变, PowerShell 步骤加前缀), PowerShell 用 `(Get-Command arw).Source` 与 `arw --version`; `where powershell.exe` 一步保留, 只折成一行.
-- 台账: `scripts/release-guest-check.mjs` `checkResolved` 的 `prefix` 与 `resolveLabel` 两个参数 冲突裁决 第 2 轮要求符合审核要求 cmd/bash 分支保留原步骤标签 (验收 "非 Windows 行为不变", `references/vm.md` 排障条目引用原标签), 合并为单一 label 会改回带前缀的标签; 第 3 轮起非行为问题不再修.
+- ledger: `scripts/release-guest-check.mjs` `checkResolved` 的 `prefix` 与 `resolveLabel` 两个参数 arbitration 第 2 轮要求符合审核要求 cmd/bash 分支保留原步骤标签 (验收 "非 Windows 行为不变", `references/vm.md` 排障条目引用原标签), 合并为单一 label 会改回带前缀的标签; 第 3 轮起非行为问题不再修.

@@ -12,7 +12,7 @@ Status: completed
 
 不做: 改 `outcome` 的其他取值, 改记录字段, 读取方统计.
 
-预计净增: 代码约 +3 行, 测试约 +25 行, 文档约 +350 字符.
+est-net: 代码~+3 lines, 测试~+25 lines, 文档~+350 chars.
 
 预期验证 (边界: 不改 `startTurn`/`steer`/接续的行为): `pnpm typecheck`, `pnpm test`, `arw text check`, `arw terms check --include .scratch/0146-effect-log-all-failures/`, `git diff --check`. 边界情况: 原状态为 `working` 时 `dispatch` 失败仍记 `unknown` 而不是 `failed`; 同一任务不因之后由 `unknown` 转 `ended` 再记.
 
@@ -49,6 +49,6 @@ tests: +27 lines (files: 1)
 - 来源任务: 总层 `ARW/taskfail-all`, 用户 2026-11-18 的口径 "本来就应该记录所有失败, 而不仅仅是开始运行后的失败". 分析见总层 `ARW/0136fix2` 报告.
 - 已知边界 (不另立 issue): `refreshSnapshot` 在 `dispatch` 之外把未工作的任务置 `unknown` 时不记; 无受理中任务的卸载与停止不记.
 - 体积: 代码预计约 +3 行, 实测见摘要, 未超. 文档预计约 +350 字符, 实测 334, 未超 (三处 `unknown` 限定各自所在权威段必须写, 已把读取方事实段对触发条件的复述改为引用), 测试预计约 +25 行, 实测见摘要.
-- 台账: docs/specs/agent-repository-workflow/spec.md:583 记录不修 读取方事实一段保留 `unknown` 映射的一句, 因为它是读取方对 `unknown` 记录形状的陈述, 删去会让读取方只能回头拼接两处, 且 Spec Readiness 第 2 轮要求三处都限定; 重复在第 3 轮才作此处置.
-- 台账: docs/specs/agent-repository-workflow/spec.md:568 记录不修 `agent-task` 行, `outcome` 一段与读取方事实一段各写一次 `unknown` 的限定, 因为三处各自是自己字段或取值的权威陈述, 只在一处限定会使另两处自相矛盾 (Spec Readiness 第 2 轮要求三处都限定); 触发条件只留在 `agent-task` 行.
+- ledger: docs/specs/agent-repository-workflow/spec.md:583 not-fixed 读取方事实一段保留 `unknown` 映射的一句, 因为它是读取方对 `unknown` 记录形状的陈述, 删去会让读取方只能回头拼接两处, 且 Spec Readiness 第 2 轮要求三处都限定; 重复在第 3 轮才作此处置.
+- ledger: docs/specs/agent-repository-workflow/spec.md:568 not-fixed `agent-task` 行, `outcome` 一段与读取方事实一段各写一次 `unknown` 的限定, 因为三处各自是自己字段或取值的权威陈述, 只在一处限定会使另两处自相矛盾 (Spec Readiness 第 2 轮要求三处都限定); 触发条件只留在 `agent-task` 行.
 - 已知未测: 受理任务在启动前被停止而启动失败的竞态由 `failAcceptedTask` 的 `neverTried` 判断覆盖, 测试里 `stop` 与阻塞的 `start` 会互相等待, 无法在不改生产代码的前提下构造, 故只由代码审查确认.

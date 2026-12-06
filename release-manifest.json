@@ -116,6 +116,7 @@
     "lib/common/url.mjs",
     "lib/common/windows-command-line.mjs",
     "lib/common/windows-powershell.mjs",
+    "lib/common/wording.mjs",
     "lib/document-terms/document-terms-repository.mjs",
     "lib/document-terms/document-terms.mjs",
     "lib/effect-log/effect-log.mjs",

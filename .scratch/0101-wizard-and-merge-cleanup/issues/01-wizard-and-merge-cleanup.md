@@ -70,6 +70,6 @@ Commit Audit 两个 Reviewer 均正常返回 `ready`. Code Standards 报告 `No 
 
 合并入主仓库后的提交审核 (克隆审核不可复用, 基线与上下文已变) 第 1 轮, 两个 Reviewer 均 ready. 要求符合 Reviewer 指出修复只落在 distribution 派生副本, 属实, 已把同样改动落到 `.agents/skills/wizard/template.sh` 和 `.agents/skills/improve-codebase-architecture/SKILL.md`, 并重新投影 `.claude/skills/`, 三处字节一致, 交该 Reviewer 复审. 其余问题按台账处置:
 
-台账: tests/wizard-template.test.mjs 位于 tests/ 根目录 记录不修 目录归属偏好, 不改变行为.
-台账: tests/commit-audit/cli.test.mjs:450,460-464 否定规则未被区分 转入后续 issue 测试覆盖补强, 生产代码行为未变.
-台账: lib/commit-audit/commit-audit.mjs:196,204 排除策略无测试 转入后续 issue 既有问题, 本次未改该规则.
+ledger: tests/wizard-template.test.mjs 位于 tests/ 根目录 not-fixed 目录归属偏好, 不改变行为.
+ledger: tests/commit-audit/cli.test.mjs:450,460-464 否定规则未被区分 follow-up 测试覆盖补强, 生产代码行为未变.
+ledger: lib/commit-audit/commit-audit.mjs:196,204 排除策略无测试 follow-up 既有问题, 本次未改该规则.

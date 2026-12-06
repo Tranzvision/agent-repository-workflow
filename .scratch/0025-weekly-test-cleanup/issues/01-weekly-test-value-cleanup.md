@@ -38,4 +38,4 @@ Status: completed
 
 遗留: 其余前 10 名 (init blocks configured targets excluded, pool view of Spec Readiness, a Claude Code Main starts and waits, Spec Readiness CLI lifecycle, archived code-standards haiku-1, workflow update 的真实 Git 案例等) 的成本来自生产代码自身启动的 Git 或子进程和真实边界, 单文件隔离约 95 到 140 毫秒; 共享模板仓库对 `workflow.test.mjs` 与 `repository-workflow/cli.test.mjs` 收益不足 0.1 秒, 已回退. 进一步降低需要改生产代码, 不在本次 "只改测试准备" 的范围.
 
-台账: `.scratch/0025-weekly-test-cleanup/issues/01-weekly-test-value-cleanup.md` What to build 第 1 段 "把最慢的回调优化到 100 毫秒以下" 转入后续 issue 其余前 10 名的耗时来自生产代码启动的 Git 与子进程, 只改测试准备无法降到 100 毫秒, 是否授权改生产代码交维护者决定, 见 `02-slow-production-bound-tests.md`.
+ledger: `.scratch/0025-weekly-test-cleanup/issues/01-weekly-test-value-cleanup.md` What to build 第 1 段 "把最慢的回调优化到 100 毫秒以下" follow-up 其余前 10 名的耗时来自生产代码启动的 Git 与子进程, 只改测试准备无法降到 100 毫秒, 是否授权改生产代码交维护者决定, 见 `02-slow-production-bound-tests.md`.

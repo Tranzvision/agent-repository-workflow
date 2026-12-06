@@ -39,4 +39,4 @@ Status: completed
 - Spec Readiness 共 6 轮: 前 5 轮依次补完整 Module Design, ADR 0034, 保留 `reviewEditor` 的兼容理由, I/O 与 `blocked` 测试边界和逐行判断的责任方, 第 6 轮 No problems..
 - 实施偏离: `review --complete` 不保存原始候选副本, 而是按 `review` 的同一规则从当前 Git 输入重新计算, 与 `prepare` 一致; 输入变化即删除式校验失败. 已据此更新 spec:0012 Interfaces 的措辞, 行为边界 (缺失时 `blocked`, 变化时拒绝) 不变, 不改 subject.
 - 提交审核第 2 轮: 要求符合 No problems.; Code Standards 指出 `writeReviewFile` 对常量路径的解析与抛出不可达, 已删除, 路径改由调用处按工作区拼接, 测试桩去掉 `resolve`; 修正后 `pnpm test` 803 通过, `pnpm typecheck`, 三个生产检查脚本, text check 与 `git diff --check` 通过.
-- 台账: lib/workflow-distribution/skill-reference-review.mjs:267 记录不修 提交审核第 3 轮 Code Standards 建议改回 `filesystem.resolve` 取路径, 与第 1, 2 轮要求删除该解析的结论相反; 第 3 轮起只修行为缺陷, 此项不影响行为 (路径由同一绝对工作区与常量文件名拼接), 保留现状.
+- ledger: lib/workflow-distribution/skill-reference-review.mjs:267 not-fixed 提交审核第 3 轮 Code Standards 建议改回 `filesystem.resolve` 取路径, 与第 1, 2 轮要求删除该解析的结论相反; 第 3 轮起只修行为缺陷, 此项不影响行为 (路径由同一绝对工作区与常量文件名拼接), 保留现状.

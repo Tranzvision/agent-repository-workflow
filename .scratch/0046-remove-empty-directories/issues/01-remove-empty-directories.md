@@ -30,11 +30,11 @@ Status: completed
 ## Comments
 
 - 提交审核第 1 轮处置: (1) 与 `removeEmptyManagedDirectories` 重复的祖先收集与删除算法: 已修, 抽成 `lib/common/filesystem.mjs` 的 `removeEmptyParentDirectories`, installation 与 workflow 各自保留策略 (installation 抛出, workflow 记为残留); (2) 冗余的 `inspectPath` 与 `listDirectory` 预检查: 已修, 改用底层非递归 `remove` 的结果 (不存在则成功, 非空视为正常保留, 其余拒绝记为残留), 可观察行为与 subject 描述一致, 上文 What to build 中对 `inspectPath`, `listDirectory` 的措辞只是旧实现步骤, 按 Spec Readiness 的措辞一致性规则只在此记录, 不修改 subject; (3) 净增数字: 已削减并更正, 非测试代码相对基线合计 +55 / -30, 净 +25 (含 installation 被替换旧算法的删除), 超出预算 +22 共 3 行, 原因: 共享 helper 的文档注释与适配器对非目录的拒绝 (见第 2 轮); 剩余超出由提交审核判断; (4) ADR 编号: 审核建议改 0040, 经 Main 裁决保持 0038 (见下条台账); (5) 检查, 列举失败分支无测试: 已修, 预检查删除后该分支不复存在, 底层拒绝与删除失败由新测试观察; (6) 目录只处理一次无观察: 已修, 测试断言每个目录只尝试删除一次; (7) `arw.config.json` 保留无观察: 已修, 测试断言其字节不变; (8) effort spec 称 `readWorkflowResult` 只接受字符串数组与代码不符: 已修, spec 改为元素按字符串规范化.
-- 台账: docs/adr/0038 冲突裁决 已提交的 0047 占用 0039 并约定 0038 由 0046 补上, 保持 0038 使历史连续.
+- ledger: docs/adr/0038 arbitration 已提交的 0047 占用 0039 并约定 0038 由 0046 补上, 保持 0038 使历史连续.
 - 关于第 (2) 条: 符号链接, 目录联接和越界路径仍由底层 `remove` (`inspectExistingChain`) 拒绝, 不会被删除, 并作为残留报告; 测试以底层拒绝代码 `filesystem-link-unsupported` 的替身覆盖残留报告, 底层拒绝由 `tests/common/filesystem.test.mjs` 的链接测试 (现含 `remove` 断言, 链接目标未被删除) 覆盖.
 - 提交审核第 2 轮处置: (1) 净增超预算 已更正数字并削减 (去掉 workflow 里的 try/catch 伪结果转换, 适配器 `removeEmptyDirectory` 改为返回文件系统结果), 剩余超出 3 行见上; (2) 清理不再调用 `inspectPath`/`listDirectory` 与 subject 措辞不符: 记录不修, subject 不改: 非空由底层非递归 `rmdir` 原子判定 (避免列举后再删的竞态), 不存在, 非目录与链接的判定移入适配器 `removeEmptyDirectory`, 可观察行为与验收一致, 属实现步骤措辞; (3) 普通文件作为祖先时会被底层 `remove` 删除: 已修, 适配器先 `inspect`, 非目录或链接一律拒绝并记为残留, 新测试用真实临时目录观察普通文件保留; (4) 安装卸载改为失败后继续: 已修, helper 增加 `stopOnFailure`, 安装侧保持首个失败即抛错且消息不变.
-- 台账: .scratch/0046-remove-empty-directories/issues/01-remove-empty-directories.md:7 记录不修 What to build 中 `inspectPath`, `listDirectory` 的旧实现措辞, 理由同上第 (2) 条, 可观察行为不变.
-- 台账: lib/repository-workflow/workflow.mjs:2136 记录不修 第 3 轮起只修行为缺陷, 内联不改变行为.
-- 台账: lib 记录不修 非测试净增 +25 超预算 22 共 3 行, 原因: 非目录拒绝和 stopOnFailure 为第 2 轮真实缺陷所需, Main 接受.
-- 台账: issue What to build 冲突裁决 非空判定交给底层原子 rmdir, 比先 list 再删少一次竞态, 行为与 spec 结果一致; issue 措辞保留以免使就绪记录失效.
-- 台账: issue Acceptance criteria 第 4 条 记录不修 实施已无列举步骤; inspect 失败分支只原样返回 ScopedFilesystem 的结果, 由其自身测试覆盖; 第 3 轮起只修行为缺陷.
+- ledger: .scratch/0046-remove-empty-directories/issues/01-remove-empty-directories.md:7 not-fixed What to build 中 `inspectPath`, `listDirectory` 的旧实现措辞, 理由同上第 (2) 条, 可观察行为不变.
+- ledger: lib/repository-workflow/workflow.mjs:2136 not-fixed 第 3 轮起只修行为缺陷, 内联不改变行为.
+- ledger: lib not-fixed 非测试净增 +25 超预算 22 共 3 行, 原因: 非目录拒绝和 stopOnFailure 为第 2 轮真实缺陷所需, Main 接受.
+- ledger: issue What to build arbitration 非空判定交给底层原子 rmdir, 比先 list 再删少一次竞态, 行为与 spec 结果一致; issue 措辞保留以免使就绪记录失效.
+- ledger: issue Acceptance criteria 第 4 条 not-fixed 实施已无列举步骤; inspect 失败分支只原样返回 ScopedFilesystem 的结果, 由其自身测试覆盖; 第 3 轮起只修行为缺陷.

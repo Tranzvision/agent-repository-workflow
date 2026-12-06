@@ -369,7 +369,7 @@ test('prepare warns about a recorded net growth that differs from the measuremen
     await mkdir(join(repository.root, 'tests'));
     await writeFile(join(repository.root, 'tests/x.test.mjs'), 'a\nb\nc\n', 'utf8');
     await runGit(repository.root, ['add', 'tests']);
-    const budget = '预计净增: 代码约 8 行 (约 3, 约 4), 文档约 5 到 7 字符 (约 2 到 3, 约 3 到 5), 测试约 3 行 (约 1, 约 2), 约 9 行 (约 8), 不超过 14 行 (约 7, 约 8).\n\n';
+    const budget = 'est-net: code ~8 lines (~3, ~4), docs ~5 to 7 chars (~2 to 3, ~3 to 5), tests ~3 lines (~1, ~2), ~9 lines (~8), at most 14 lines (~7, ~8).\n\n';
     await stageIssue(repository.root, issueText('ready-for-agent').replace('Implement.\n\n', `Implement.\n\n${budget}`).replace('- [ ] Complete.', [
         '- [x] Run `pnpm test` and `node ok.mjs`.', '* [x] Run `node missing.mjs`.', '  + [X] Run `git diff --check`.', '- [ ] Run `arw unchecked`.', '-[x] Run `arw no-space`.',
         '```', '- [x] Run `arw fenced`.', '```',
@@ -593,7 +593,7 @@ test('commit-audit commands append Effect Log records for rounds and the passing
     await runGit(repository.root, ['add', 'implementation.mjs']);
     const second = await run(['commit-audit', 'prepare', '--input', await writeInput(repository.root, input)], repository);
     await writeReports(second.events[0].message);
-    await stageIssue(repository.root, `${issueText('ready-for-agent')}\n## Comments\n\n- 台账: 转入后续 issue 0002\n- 台账: 记录不修 a\n- 台账: 记录不修 b\n- 台账: 冲突裁决 c\n- 普通评论\n`);
+    await stageIssue(repository.root, `${issueText('ready-for-agent')}\n## Comments\n\n- ledger: follow-up 0002\n- ledger: not-fixed a\n- ledger: not-fixed b\n- ledger: arbitration c\n- 普通评论\n`);
     assert.equal((await run(['commit-audit', 'verify'], repository)).result, 0);
     assert.equal((await run(['commit-audit', 'verify'], repository)).result, 0);
 

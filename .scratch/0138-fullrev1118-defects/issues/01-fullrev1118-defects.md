@@ -51,9 +51,9 @@ documents 的 -104 是净增: 三份 `synchronization.md` 各删去 17 个字符
 
 - 实施记录: 高 3 (`removeManagedRegion`) 无法复现: remove, update, verify 都经 `verifyManagedTargets` 以 `invalid-managed-region` 阻断区外有用户文本的 baseline-major 文档, 按"无法复现不改代码"未改, 也未加测试. C1-2 只收紧 strict 路径 (`- None garbage`, `- None-of-it` 报错), 宽松形式保持原样以免改变合法输入的既有输出. 其余各项均先写失败测试再修.
 
-预计净增: 非测试代码约 +35 行, 测试约 +250 行; 实际代码 +21 行 (低于预计 14 行), 测试 +187 行 (低于预计 63 行).
-- 台账: tests/application-jira/cli.test.mjs BOM 测试只覆盖 `application-jira-cli.mjs` 的 spec 路径 记录不修 三处共用 `decodeGitText` 一个 helper, 只有这一处行为 (`ignoreBOM: true`), 已由 check-correction 路径的失败测试证明; 另两处需要为 committed issue 构造带 BOM 的 Git 快照, 为同一 helper 再加两份 fixture 重复覆盖.
-- 台账: `lib/arw-common/issue-documents.mjs:457` 与 `:547-552` 两套 `None` 文法 记录不修 `:457` 的宽松正则被迁移与宽松读取路径使用, 把它换成严格正则会让迁移路径 (`:855`) 对 `None garbage` 一类宽松形式由接受改为抛错, 即改变既有迁移输出 (全部测试在替换后仍通过, 说明该行为没有测试固定, 但本 issue 范围限定为 strict 读取); 严格检查只放在 strict 读取路径, 这是 C1-2 的有意收窄.
-- 台账: `lib/document-terms/document-terms-repository.mjs:186-191` 分批循环与 `workflow-distribution.mjs` 重复 记录不修 分发那一处在每批之后立刻处理结果并可提前返回, 与"全部读完再汇总"形状不同, 合并要改动分发代码的早退行为; 两处共 5 行, 不抽公共模块.
-- 台账: `lib/application-jira/application-association.mjs:74` 的 `Object.hasOwn` 与对应用例 冲突裁决 第 1 轮 requirements-reviewer 按本 issue 点名 `application-association.mjs:74-75` 要求加该守卫, 第 2 轮 code-standards-reviewer 要求撤销; issue 的修法明确列出两处, 保留守卫与用例.
-- 台账: `## Validation` 的 documents -104 记录不修 数字取自 `commit-audit prepare` 的实测摘要, Reviewer 把三份 `synchronization.md` 的净增按 -17 计, 漏计同一句中补入的 "以及", 实际净 -15 (见 Validation 的说明).
+est-net: 非测试代码~+35 lines, 测试~+250 lines; 实际代码 +21 lines (低于预计 14 lines), 测试 +187 lines (低于预计 63 lines).
+- ledger: tests/application-jira/cli.test.mjs BOM 测试只覆盖 `application-jira-cli.mjs` 的 spec 路径 not-fixed 三处共用 `decodeGitText` 一个 helper, 只有这一处行为 (`ignoreBOM: true`), 已由 check-correction 路径的失败测试证明; 另两处需要为 committed issue 构造带 BOM 的 Git 快照, 为同一 helper 再加两份 fixture 重复覆盖.
+- ledger: `lib/arw-common/issue-documents.mjs:457` 与 `:547-552` 两套 `None` 文法 not-fixed `:457` 的宽松正则被迁移与宽松读取路径使用, 把它换成严格正则会让迁移路径 (`:855`) 对 `None garbage` 一类宽松形式由接受改为抛错, 即改变既有迁移输出 (全部测试在替换后仍通过, 说明该行为没有测试固定, 但本 issue 范围限定为 strict 读取); 严格检查只放在 strict 读取路径, 这是 C1-2 的有意收窄.
+- ledger: `lib/document-terms/document-terms-repository.mjs:186-191` 分批循环与 `workflow-distribution.mjs` 重复 not-fixed 分发那一处在每批之后立刻处理结果并可提前返回, 与"全部读完再汇总"形状不同, 合并要改动分发代码的早退行为; 两处共 5 行, 不抽公共模块.
+- ledger: `lib/application-jira/application-association.mjs:74` 的 `Object.hasOwn` 与对应用例 arbitration 第 1 轮 requirements-reviewer 按本 issue 点名 `application-association.mjs:74-75` 要求加该守卫, 第 2 轮 code-standards-reviewer 要求撤销; issue 的修法明确列出两处, 保留守卫与用例.
+- ledger: `## Validation` 的 documents -104 not-fixed 数字取自 `commit-audit prepare` 的实测摘要, Reviewer 把三份 `synchronization.md` 的净增按 -17 计, 漏计同一句中补入的 "以及", 实际净 -15 (见 Validation 的说明).
